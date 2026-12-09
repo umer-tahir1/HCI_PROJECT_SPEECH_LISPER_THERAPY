@@ -1,0 +1,67 @@
+# SoundSprout — Progress
+
+> **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
+> The steps match the **Build** lists in `CLAUDE.md`.
+
+## Overall: **0%**
+
+How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
+Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
+
+| Phase | Who | Status | Steps done | Phase % | Finished on |
+|---|---|---|---|---|---|
+| 1 | Umer | Not started | 0 / 12 | 0% | — |
+| 2 | Haris | Waiting for Phase 1 | 0 / 6 | 0% | — |
+| 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
+
+Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
+
+---
+
+## Phase 1 — Umer: Foundation + practice session
+- [ ] 1. Project setup (Expo, TS strict, Expo Router, all packages, config files, dev build runs)
+- [ ] 2. Every file from master plan §3 exists (placeholders + final props)
+- [ ] 3. Contracts: `src/types/*`, `src/config/tracks.ts`, `env.ts`
+- [ ] 4. Theme (`src/theme/*`, full §4.6 API)
+- [ ] 5. Basic UI components (ScreenContainer, BigButton, PictureCard, MicButton, ProgressDots, working ParentalGate)
+- [ ] 6. Services: Supabase + migrations/RLS + mocks + local-first sync + mock children per track
+- [ ] 7. Speech: TTS + on-device STT + volume + calibrate
+- [ ] 8. Engine + unit tests (evaluator, adaptive, frustration, sessionPlanner, mastery)
+- [ ] 9. Stores (auth, child, settings, session)
+- [ ] 10. Starter content (seed words, §4.5 API)
+- [ ] 11. Session screen: full loop works
+- [ ] 12. Navigation: redirect logic, layouts, Home placeholder with Play
+
+## Phase 2 — Haris: Child world, content, rewards, calm, parent area
+- [ ] 1. Full content library (fetch-cards script, images, words, categories, 10 levels)
+- [ ] 2. Child components (VisualSchedule, LevelNode, LevelMap, StickerTile, SproutGrowth, StarBurst, BreathingBubble, StatCard)
+- [ ] 3. Rewards logic (stars, stickers, Sprout growth, level unlocks)
+- [ ] 4. Child screens (home, levels, stickers, profile, reward, calm)
+- [ ] 5. Parent area (dashboard, children, child detail, settings, account)
+- [ ] 6. Tests (rewards + content integrity)
+
+## Phase 3 — Abbas: Onboarding, look & feel, real backend, release
+- [ ] 1. Auth screens (sign-up, sign-in, forgot-password)
+- [ ] 2. Onboarding (11 screens + store/steps/strings)
+- [ ] 3. Design system polish (Mascot, MouthGuide, Celebration, AnimatedBackground, ChoiceTile, upgraded components, assets)
+- [ ] 4. Go live on real Supabase + offline test
+- [ ] 5. Final HCI sweep on every screen
+- [ ] 6. Release: APK on 2 phones + demo rehearsal
+
+---
+
+## Work log
+Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+_No work yet._
+
+---
+
+## Handoff notes
+When you finish a phase, write here: what is done, what is not done or has known issues, any earlier-phase files you edited, and anything the next person must know (for example: "Supabase keys were shared privately; put them in `.env`").
+
+### Phase 1 → Phase 2 (Umer writes)
+_Not yet._
+
+### Phase 2 → Phase 3 (Haris writes)
+_Not yet._
