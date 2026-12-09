@@ -3,14 +3,14 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **19%**
+## Overall: **22%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
-| 1 | Umer | In progress | 7 / 12 | 58% | — |
+| 1 | Umer | In progress | 8 / 12 | 67% | — |
 | 2 | Haris | Waiting for Phase 1 | 0 / 6 | 0% | — |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
@@ -24,7 +24,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 - [x] 3. Contracts: `src/types/*`, `src/config/tracks.ts`, `env.ts`
 - [x] 4. Theme (`src/theme/*`, full §4.6 API)
 - [x] 5. Basic UI components (ScreenContainer, BigButton, PictureCard, MicButton, ProgressDots, working ParentalGate)
-- [ ] 6. Services: Supabase + migrations/RLS + mocks + local-first sync + mock children per track
+- [x] 6. Services: Supabase + migrations/RLS + mocks + local-first sync + mock children per track
 - [x] 7. Speech: TTS + on-device STT + volume + calibrate
 - [x] 8. Engine + unit tests (evaluator, adaptive, frustration, sessionPlanner, mastery)
 - [ ] 9. Stores (auth, child, settings, session)
@@ -53,6 +53,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
 
+2026-12-10 · Umer · Step 6 services: local-first repos (MMKV) + offline sync queue, Supabase client/auth/remote, migration 0001 (7 tables + RLS), mocks with 4 seeded children + history, services/index. Migration NOT yet applied and real services NOT yet tested on live Supabase (needs keys) · see git log
 2026-12-10 · Umer · Step 7 speech: tts.ts (expo-speech, speakSyllables), stt.ts (on-device first, online only if allowed, onVolume, calibrate, no recording) + helper tests. Native behaviour NOT yet tested on a device · see git log
 2026-12-09 · Umer · Step 8 engine: evaluator (lisp patterns, track thresholds), adaptive, frustration, mastery, sessionPlanner + 37 unit tests · see git log
 2026-12-09 · Umer · Step 10 starter content: 13 words, levels 1–2, Fluent Emoji 3D images (MIT), §4.5 API + tests · see git log
