@@ -53,7 +53,8 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
 
-2026-12-09 · Umer · Phase 1 started, branch umer/phase-1 created · (see next push)
+2026-12-09 · Umer · Step 1 project setup (Expo SDK 58, all packages, configs; android build not yet verified, no SDK) · see git log
+2026-12-09 · Umer · Phase 1 started, branch umer/phase-1 created · cade1f0
 
 ---
 
