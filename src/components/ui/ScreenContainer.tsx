@@ -1,15 +1,20 @@
 import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { AnimatedBackground } from './AnimatedBackground';
+import { useTheme } from '../../theme';
 import type { ScreenContainerProps } from '../../types';
+import { AnimatedBackground } from './AnimatedBackground';
 
-// Placeholder body: Phase 1 step 5 / Phase 3 polish. Props are a frozen contract.
-export function ScreenContainer(props: ScreenContainerProps) {
-  const body = props.scroll ? <ScrollView contentContainerStyle={{ flexGrow: 1 }}>{props.children}</ScrollView> : <View style={{ flex: 1 }}>{props.children}</View>;
+export function ScreenContainer({ children, background, scroll }: ScreenContainerProps) {
+  const { spacing, colors } = useTheme();
+  const pad = { padding: spacing(4) };
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <AnimatedBackground variant={props.background} />
-      {body}
+    <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+      <AnimatedBackground variant={background} />
+      {scroll ? (
+        <ScrollView contentContainerStyle={[{ flexGrow: 1 }, pad]}>{children}</ScrollView>
+      ) : (
+        <View style={[{ flex: 1 }, pad]}>{children}</View>
+      )}
     </SafeAreaView>
   );
 }

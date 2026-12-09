@@ -5,7 +5,18 @@ import type { CelebrationProps } from '../../types';
 export function Celebration(props: CelebrationProps) {
   if (!props.visible) return null;
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center' }}>
+    <View
+      pointerEvents="none"
+      style={{
+        position: 'absolute',
+        top: 0,
+        right: 0,
+        bottom: 0,
+        left: 0,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
       <Text>{props.intensity === 'big' ? '🎉' : '✨'}</Text>
     </View>
   );

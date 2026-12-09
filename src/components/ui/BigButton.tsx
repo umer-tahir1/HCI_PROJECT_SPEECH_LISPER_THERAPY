@@ -1,19 +1,51 @@
-import { Pressable, Text } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
+import { useTheme } from '../../theme';
 import type { BigButtonProps } from '../../types';
 
-// Placeholder body: Phase 1 step 5 / Phase 3 polish. Props are a frozen contract.
-export function BigButton(props: BigButtonProps) {
+export function BigButton({
+  label,
+  icon,
+  onPress,
+  variant = 'primary',
+  size = 'lg',
+  disabled,
+  accessibilityLabel,
+}: BigButtonProps) {
+  const { colors, font, radius, spacing, touch } = useTheme();
+  const minHeight = size === 'md' ? touch.min : size === 'lg' ? touch.child : touch.child + 16;
+  const bg =
+    variant === 'primary'
+      ? colors.primary
+      : variant === 'secondary'
+        ? colors.secondary
+        : colors.surface;
+  const fg = variant === 'soft' ? colors.text : '#FFFFFF';
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={props.accessibilityLabel}
-      accessibilityState={{ disabled: !!props.disabled }}
-      disabled={props.disabled}
-      onPress={props.onPress}
-      style={{ minHeight: 64, minWidth: 64, alignItems: 'center', justifyContent: 'center' }}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        minHeight,
+        minWidth: touch.min,
+        paddingHorizontal: spacing(6),
+        borderRadius: radius.lg,
+        backgroundColor: bg,
+        borderWidth: variant === 'soft' ? 2 : 0,
+        borderColor: colors.border,
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexDirection: 'row',
+        gap: spacing(2),
+        opacity: disabled ? 0.5 : pressed ? 0.85 : 1,
+      })}
     >
-      {props.icon}
-      {props.label ? <Text>{props.label}</Text> : null}
+      {icon ? <View>{icon}</View> : null}
+      {label ? (
+        <Text style={{ color: fg, fontFamily: font.heading, fontSize: font.size.lg }}>{label}</Text>
+      ) : null}
     </Pressable>
   );
 }

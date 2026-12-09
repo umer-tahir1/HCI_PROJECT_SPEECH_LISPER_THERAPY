@@ -1,8 +1,15 @@
 import { View } from 'react-native';
+import { useTheme } from '../../theme';
 import type { AnimatedBackgroundProps } from '../../types';
 
-// Placeholder body: Phase 1 step 5 / Phase 3 polish. Props are a frozen contract.
-export function AnimatedBackground(props: AnimatedBackgroundProps) {
-  void props;
-  return <View pointerEvents="none" style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }} />;
+// Static for now. Phase 3 adds gentle animation (respecting theme.motion).
+export function AnimatedBackground({ variant = 'default' }: AnimatedBackgroundProps) {
+  const { colors } = useTheme();
+  const color = variant === 'calm' ? colors.calm : colors.background;
+  return (
+    <View
+      pointerEvents="none"
+      style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: color }}
+    />
+  );
 }
