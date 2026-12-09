@@ -1,2 +1,4 @@
-// Placeholder: Phase 1 step 4
-export {};
+export { useTheme } from './useTheme';
+export type { Theme } from './useTheme';
+export type { Palette } from './palettes';
+export { fontFamilies } from './typography';
