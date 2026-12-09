@@ -61,7 +61,7 @@ export function createMockStt(delayMs = 400): { stt: SttService; control: MockSt
           : next === 'lisp'
             ? [lispVersion(targetWord)]
             : next === 'wrong'
-              ? ['banana']
+              ? ['xylophone']
               : [];
       return { transcripts, durationMs: delayMs };
     },

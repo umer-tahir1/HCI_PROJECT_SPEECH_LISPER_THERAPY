@@ -8,6 +8,8 @@ export interface FrustrationState {
 
 export const RAPID_TAP_COUNT = 3;
 export const RAPID_TAP_WINDOW_MS = 1500;
+/** A burst of fast taps is a strong signal: one burst opens Calm on the autism tracks (trigger 2). */
+export const RAPID_TAP_POINTS = 2;
 
 export function initialFrustration(): FrustrationState {
   return { score: 0, tapTimes: [], calmTriggers: 0 };
@@ -22,10 +24,11 @@ export function recordAttempt(state: FrustrationState, result: AttemptResult): F
   return { ...state, score: Math.max(0, state.score + delta) };
 }
 
-/** Fast repeated taps (3 within 1.5 s) count as one frustration point. */
+/** Fast repeated taps (3 within 1.5 s) add RAPID_TAP_POINTS frustration points. */
 export function recordTap(state: FrustrationState, nowMs: number): FrustrationState {
   const taps = [...state.tapTimes, nowMs].filter((t) => nowMs - t <= RAPID_TAP_WINDOW_MS);
-  if (taps.length >= RAPID_TAP_COUNT) return { ...state, score: state.score + 1, tapTimes: [] };
+  if (taps.length >= RAPID_TAP_COUNT)
+    return { ...state, score: state.score + RAPID_TAP_POINTS, tapTimes: [] };
   return { ...state, tapTimes: taps };
 }
 

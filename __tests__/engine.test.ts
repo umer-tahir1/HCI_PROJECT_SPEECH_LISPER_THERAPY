@@ -129,12 +129,14 @@ describe('frustration', () => {
     s = recordAttempt(s, 'correct');
     expect(s.score).toBe(0);
   });
-  it('three fast taps add a point; slow taps do not', () => {
+  it('three fast taps add 2 points (one burst calms autism, lisp needs two); slow taps add none', () => {
     let s = initialFrustration();
     s = recordTap(s, 0);
     s = recordTap(s, 300);
     s = recordTap(s, 600);
-    expect(s.score).toBe(1);
+    expect(s.score).toBe(2);
+    expect(isFrustrated(s, TRACKS.autism.calmTriggerScore)).toBe(true);
+    expect(isFrustrated(s, TRACKS.lisp.calmTriggerScore)).toBe(false);
     let slow = initialFrustration();
     for (const t of [0, 2000, 4000, 6000]) slow = recordTap(slow, t);
     expect(slow.score).toBe(0);

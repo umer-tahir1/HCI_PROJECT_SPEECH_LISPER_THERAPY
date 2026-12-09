@@ -3,14 +3,14 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **28%**
+## Overall: **31%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
-| 1 | Umer | In progress | 10 / 12 | 83% | — |
+| 1 | Umer | In progress | 11 / 12 | 92% | — |
 | 2 | Haris | Waiting for Phase 1 | 0 / 6 | 0% | — |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
@@ -29,7 +29,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 - [x] 8. Engine + unit tests (evaluator, adaptive, frustration, sessionPlanner, mastery)
 - [x] 9. Stores (auth, child, settings, session)
 - [x] 10. Starter content (seed words, §4.5 API)
-- [ ] 11. Session screen: full loop works
+- [x] 11. Session screen: full loop works
 - [x] 12. Navigation: redirect logic, layouts, Home placeholder with Play
 
 ## Phase 2 — Haris: Child world, content, rewards, calm, parent area
@@ -53,6 +53,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
 
+2026-12-10 · Umer · Step 11 session screen: React-free controller (speak → listen → score → feedback → retry/help/next, Calm via silence or rapid taps, parent assist + fallback, press-and-hold exit, autosave per attempt, review words) + 24 end-to-end tests on mocks; Android bundle OK. Not yet run on a device · see git log
 2026-12-10 · Umer · Step 12 navigation: root layout (fonts, providers, bootstrap), §4.7 redirect, all group layouts, gated (parent), placeholder Home/Calm/Reward; `expo export --platform android` bundles OK · see git log
 2026-12-10 · Umer · Step 9 stores: auth/child/settings/session wired to services, useBootstrap hook, tests · see git log
 2026-12-10 · Umer · Step 6 services: local-first repos (MMKV) + offline sync queue, Supabase client/auth/remote, migration 0001 (7 tables + RLS), mocks with 4 seeded children + history, services/index. Migration NOT yet applied and real services NOT yet tested on live Supabase (needs keys) · see git log
