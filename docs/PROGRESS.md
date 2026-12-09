@@ -3,14 +3,14 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **14%**
+## Overall: **17%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
-| 1 | Umer | In progress | 5 / 12 | 42% | — |
+| 1 | Umer | In progress | 6 / 12 | 50% | — |
 | 2 | Haris | Waiting for Phase 1 | 0 / 6 | 0% | — |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
@@ -26,7 +26,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 - [x] 5. Basic UI components (ScreenContainer, BigButton, PictureCard, MicButton, ProgressDots, working ParentalGate)
 - [ ] 6. Services: Supabase + migrations/RLS + mocks + local-first sync + mock children per track
 - [ ] 7. Speech: TTS + on-device STT + volume + calibrate
-- [ ] 8. Engine + unit tests (evaluator, adaptive, frustration, sessionPlanner, mastery)
+- [x] 8. Engine + unit tests (evaluator, adaptive, frustration, sessionPlanner, mastery)
 - [ ] 9. Stores (auth, child, settings, session)
 - [x] 10. Starter content (seed words, §4.5 API)
 - [ ] 11. Session screen: full loop works
@@ -53,6 +53,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
 
+2026-12-09 · Umer · Step 8 engine: evaluator (lisp patterns, track thresholds), adaptive, frustration, mastery, sessionPlanner + 37 unit tests · see git log
 2026-12-09 · Umer · Step 10 starter content: 13 words, levels 1–2, Fluent Emoji 3D images (MIT), §4.5 API + tests · see git log
 2026-12-09 · Umer · Step 5 UI components: ScreenContainer, BigButton, PictureCard (5 states, no red), MicButton (volume ring), ProgressDots, working ParentalGate (adult question) + tests · see git log
 2026-12-09 · Umer · Step 4 theme (bright+soft palettes, tokens, useTheme, contrast tests), minimal stores, jest working (types, @react-native/jest-preset) · see git log
