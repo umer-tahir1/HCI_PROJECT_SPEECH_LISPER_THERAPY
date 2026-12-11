@@ -1,0 +1,55 @@
+{
+  "expo": {
+    "name": "SoundSprout",
+    "slug": "soundsprout",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand/icon.png",
+    "scheme": "soundsprout",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.soundsprout.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/brand/android-icon-foreground.png",
+        "backgroundImage": "./assets/brand/android-icon-background.png",
+        "monochromeImage": "./assets/brand/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "RECORD_AUDIO"
+      ],
+      "blockedPermissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#208AEF",
+          "image": "./assets/brand/splash-icon.png",
+          "imageWidth": 76
+        }
+      ],
+      "expo-audio",
+      "expo-font",
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "SoundSprout listens to your child say words. Audio stays on the phone and is never saved.",
+          "speechRecognitionPermission": "SoundSprout uses speech recognition on the phone to check practice words.",
+          "androidSpeechServicePackages": [
+            "com.google.android.tts",
+            "com.google.android.googlequicksearchbox"
+          ]
+        }
+      ],
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
