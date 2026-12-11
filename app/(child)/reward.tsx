@@ -36,7 +36,7 @@ export default function Reward() {
           flexGrow: 1,
           alignItems: 'center',
           justifyContent: 'center',
-          gap: spacing(4),
+          gap: spacing(2),
         }}
       >
         <Text

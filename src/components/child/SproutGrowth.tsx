@@ -45,7 +45,7 @@ export function SproutGrowth({ stage, animateTo }: SproutGrowthProps) {
       accessibilityLabel={`Your sprout is ${STAGE_NAMES[shown]}${grew ? ', it grew!' : ''}`}
       style={{ alignItems: 'center', gap: spacing(2) }}
     >
-      <View style={{ height: 150, justifyContent: 'flex-end' }}>
+      <View style={{ height: 96 + 5 * 10, justifyContent: 'flex-end' }}>
         <Animated.Image
           key={shown}
           entering={entering}

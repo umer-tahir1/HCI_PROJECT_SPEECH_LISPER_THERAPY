@@ -18,12 +18,14 @@ export function StarBurst({ stars }: StarBurstProps) {
       style={{ alignItems: 'center', justifyContent: 'center' }}
     >
       {stars === 3 && motion.enabled ? (
-        <Animated.Image
-          entering={FadeIn.delay(900).duration(600)}
-          source={CHILD_IMAGES.sparkles}
-          style={{ position: 'absolute', width: 180, height: 180, opacity: 0.25 }}
-          resizeMode="contain"
-        />
+        // The fade runs on the wrapper; the picture keeps its own low opacity.
+        <Animated.View entering={FadeIn.delay(900).duration(600)} style={{ position: 'absolute' }}>
+          <Image
+            source={CHILD_IMAGES.sparkles}
+            style={{ width: 180, height: 180, opacity: 0.25 }}
+            resizeMode="contain"
+          />
+        </Animated.View>
       ) : null}
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing(2) }}>
         {[0, 1, 2].map((i) => {

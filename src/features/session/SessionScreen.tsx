@@ -53,8 +53,9 @@ function SessionRunner({ child, settings }: { child: Child; settings: ChildSetti
 
   const reader = child.ageBand === '6-10'; // 6–10: text and hints too. 1–5: spoken + pictured only.
   // Big card only on tall screens, so the mascot, card, hint and mic never overlap.
-  const cardSize = height < 860 ? 'md' : 'lg';
   const assisting = ui.phase === 'assist';
+  // The grown-up's three buttons need room too: the card is a size smaller while they show.
+  const cardSize = height < 860 ? (assisting ? 'sm' : 'md') : assisting ? 'md' : 'lg';
 
   return (
     <ScreenContainer background={ui.phase === 'break' ? 'calm' : 'default'}>

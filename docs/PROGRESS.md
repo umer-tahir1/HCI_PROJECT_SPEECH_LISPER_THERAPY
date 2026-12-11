@@ -3,7 +3,7 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **56%**
+## Overall: **61%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
@@ -11,7 +11,7 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
-| 2 | Haris (done by Abbas) | In progress | 4 / 6 | 67% | — |
+| 2 | Haris (done by Abbas) | In progress | 5 / 6 | 83% | — |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
@@ -37,7 +37,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 - [x] 2. Child components (VisualSchedule, LevelNode, LevelMap, StickerTile, SproutGrowth, StarBurst, BreathingBubble, StatCard)
 - [x] 3. Rewards logic (stars, stickers, Sprout growth, level unlocks)
 - [x] 4. Child screens (home, levels, stickers, profile, reward, calm)
-- [ ] 5. Parent area (dashboard, children, child detail, settings, account)
+- [x] 5. Parent area (dashboard, children, child detail, settings, account)
 - [ ] 6. Tests (rewards + content integrity)
 
 ## Phase 3 — Abbas: Onboarding, look & feel, real backend, release
@@ -52,6 +52,8 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-11 · Abbas · Phase 2 step 5 parent area (behind the gate): dashboard (headline, stat cards, said-clearly meters per sound with 'not practised yet', 7-day minutes bar chart with tap-to-read, disclaimer), children (play as / details), child/[id] (stats, mastered words, words to practise), settings (every ChildSettings field, track change and reset with confirm steps), account (privacy, disclaimer, sign out with confirm). Checked on phone: soft colours + grown-up decides carried into the next session; Ali (autism) session -> new stickers + level 2 -> sticker book and level map updated; track change and reset. Session screen: card shrinks while the grown-up buttons show · see git log
 
 2026-12-11 · Abbas · Phase 2 step 4 child screens: Home (Sprout, level, schedule preview, 3 choices: Play / Levels / Me, grown-ups button, spoken greeting for ages 1-5), Levels (garden path map, tap a level to see its words, Play on the current one), Me (avatar, name, Sprout, stars, stickers), Stickers (book by category, 3 per row, grey word on locked ones), Reward (praise, StarBurst, Sprout grows, new stickers, level opened, all spoken), Calm (src/features/calm: breathing bubble with spoken breaths, I am ready goes back). Checked on phone with Mia: Home -> Play -> session -> Reward, fast taps -> Calm -> back to the same session. Mock lisp child now opens level 3 consistently (mocks/index.ts) · see git log
 
