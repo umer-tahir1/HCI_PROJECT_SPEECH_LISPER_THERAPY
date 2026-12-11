@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 import { BigButton, ScreenContainer } from '../../src/components/ui';
 import { avatarEmoji } from '../../src/features/child';
+import { useOnboardingStore } from '../../src/features/onboarding';
 import { BodyText, ParentHeader, Section, TRACK_LABELS } from '../../src/features/parent';
 import { useChildStore } from '../../src/store/childStore';
 import { useTheme } from '../../src/theme';
@@ -60,7 +61,17 @@ export default function Children() {
             </Section>
           );
         })}
-        <BodyText muted>New children are added during sign-up (onboarding).</BodyText>
+        <BigButton
+          label="Add a child"
+          icon={<Text style={{ fontSize: font.size.lg }}>➕</Text>}
+          size="md"
+          variant="soft"
+          onPress={() => {
+            useOnboardingStore.getState().start('add');
+            router.push('/(onboarding)/child-name');
+          }}
+          accessibilityLabel="Add a child"
+        />
       </View>
     </ScreenContainer>
   );

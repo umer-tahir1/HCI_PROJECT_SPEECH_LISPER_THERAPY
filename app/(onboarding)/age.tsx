@@ -1,10 +1,38 @@
-import { Text, View } from 'react-native';
+import { ChoiceTile } from '../../src/components/ui';
+import {
+  OnboardingStep,
+  ONBOARDING,
+  TileGrid,
+  useNextStep,
+  useOnboardingStore,
+} from '../../src/features/onboarding';
 
-// Placeholder: Age. Owner fills in the body (see docs/00_MASTER_PLAN.md §3).
-export default function Screen() {
+const A = ONBOARDING.age;
+
+/** Two big tiles. The age band sets button sizes and how much is read aloud. */
+export default function Age() {
+  const next = useNextStep();
+  const { draft, setAgeBand } = useOnboardingStore();
+  const name = draft.name.trim() || 'your child';
   return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-      <Text accessibilityRole="header">Age</Text>
-    </View>
+    <OnboardingStep
+      step="age"
+      title={A.title(name)}
+      say={A.say(name)}
+      nextDisabled={!draft.ageBand}
+      onNext={() => next('age')}
+    >
+      <TileGrid>
+        {A.options.map((o) => (
+          <ChoiceTile
+            key={o.value}
+            label={o.label}
+            emoji={o.emoji}
+            selected={draft.ageBand === o.value}
+            onPress={() => setAgeBand(o.value)}
+          />
+        ))}
+      </TileGrid>
+    </OnboardingStep>
   );
 }

@@ -27,3 +27,134 @@ export const AUTH = {
   needPassword: 'Please choose a password with at least 6 letters or numbers.',
   needSignInPassword: 'Please type your password.',
 } as const;
+
+/** Screen texts. `say` is what Sprout reads out loud (pictures + voice, not only text). */
+export const ONBOARDING = {
+  splash: { tagline: 'Little voices, growing strong' },
+  welcome: {
+    title: 'Hi! I am Sprout',
+    body: 'I help children practise talking with pictures, kind words and lots of stars.',
+    say: 'Hi! I am Sprout. I help children practise talking with pictures, kind words and lots of stars.',
+    features: [
+      { emoji: '👂', label: 'I say a word' },
+      { emoji: '🗣️', label: 'Your child says it' },
+      { emoji: '⭐', label: 'Stars and stickers' },
+    ],
+    start: 'Let us start',
+    haveAccount: 'I already have an account',
+  },
+  privacy: {
+    title: 'Safe and private',
+    say: 'Your child’s voice stays on this phone. We only save scores.',
+    points: [
+      {
+        emoji: '🔒',
+        text: 'Your child’s voice stays on this phone. It is never recorded or sent.',
+      },
+      {
+        emoji: '📊',
+        text: 'Only scores and which words were practised are saved to your account.',
+      },
+      { emoji: '📷', text: 'No camera. No ads.' },
+    ],
+    agree: 'I understand',
+  },
+  childName: {
+    title: 'What is your child’s name?',
+    say: 'What is your child’s name? Then pick a friendly animal.',
+    nameLabel: 'Child’s first name',
+    avatarLabel: 'Pick an animal friend',
+    needName: 'Please type your child’s first name.',
+  },
+  age: {
+    title: (name: string) => `How old is ${name}?`,
+    say: (name: string) => `How old is ${name}?`,
+    options: [
+      { value: '1-5', emoji: '🧸', label: '1 to 5 years' },
+      { value: '6-10', emoji: '🎒', label: '6 to 10 years' },
+    ],
+  },
+  track: {
+    title: (name: string) => `What would help ${name}?`,
+    say: 'What would help your child? Pick the closest one. You can change it later.',
+    hint: 'Pick the closest one. You can change it later in Settings.',
+    options: [
+      {
+        value: 'lisp',
+        emoji: '👄',
+        label: 'Lisp',
+        about: 'Says “th” for “s” or “z”. Practice uses lots of s, z and th words.',
+      },
+      {
+        value: 'autism',
+        emoji: '🌈',
+        label: 'Autism',
+        about: 'Calm, steady practice with soft colours, a picture schedule and more breaks.',
+      },
+      {
+        value: 'both',
+        emoji: '🤝',
+        label: 'Both',
+        about: 'Calm, steady practice that also works on s, z and th sounds.',
+      },
+      {
+        value: 'general',
+        emoji: '🤔',
+        label: 'Not sure',
+        about: 'General talking practice with everyday words.',
+      },
+    ],
+  },
+  sensory: {
+    title: 'Sounds and colours',
+    say: 'We picked calm settings for your child. You can change them here, or later in Settings.',
+    hint: 'We picked these for your choice. Change anything that does not suit your child.',
+    sound: 'Spoken words and sounds',
+    music: 'Background music',
+    motion: 'Movement on screen',
+    colours: 'Colours',
+    on: 'On',
+    off: 'Off',
+    full: 'Lively',
+    reduced: 'Gentle',
+    none: 'Still',
+    bright: 'Bright',
+    soft: 'Soft',
+  },
+  interests: {
+    title: (name: string) => `What does ${name} love?`,
+    say: 'What does your child love? Pick as many as you like. Their words come first.',
+    hint: 'Pick as many as you like. These words come first.',
+    more: 'Show more',
+    back: 'Show the first ones',
+    picked: (n: number) => (n === 0 ? 'Nothing picked yet, that is fine.' : `${n} picked`),
+  },
+  calibration: {
+    title: 'Let us hear the room',
+    say: 'Let us hear the room. Tap start, then stay quiet for three seconds.',
+    body: 'Tap start, then stay quiet for 3 seconds. This helps Sprout hear your child clearly.',
+    start: 'Tap the microphone',
+    listening: 'Listening… shhh',
+    done: 'All set! Sprout knows how quiet this room is.',
+    noMic:
+      'No problem. Without the microphone, a grown-up taps “Said it” or “Try again” during practice. You can allow it later in the phone settings.',
+    skip: 'Skip for now',
+  },
+  gateIntro: {
+    title: 'Grown-up corner',
+    say: 'The grown-up corner is behind a little maths question, so children stay in their games.',
+    body: 'Tap this button on the home screen to see progress and settings. A little maths question keeps children out.',
+    tryIt: 'Try the question',
+    passed: 'Well done! That is all there is to it.',
+  },
+  ready: {
+    making: 'Getting everything ready…',
+    title: (name: string) => `${name} is ready!`,
+    say: (name: string) => `Hooray! ${name} is ready to play!`,
+    start: 'Start playing',
+    retry: 'Try again',
+  },
+  next: 'Next',
+  back: 'Back',
+  hearAgain: 'Hear it again',
+} as const;

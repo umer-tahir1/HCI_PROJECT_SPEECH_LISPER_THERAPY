@@ -162,7 +162,15 @@ export function Field(
  * A kind message box. `tip` (warm yellow) is for "please fix this"; `info` (calm blue) is for
  * good news. Never red.
  */
-export function Notice({ kind, children }: { kind: 'tip' | 'info'; children: string }) {
+export function Notice({
+  kind,
+  icon,
+  children,
+}: {
+  kind: 'tip' | 'info';
+  icon?: string;
+  children: string;
+}) {
   const { colors, font, radius, spacing } = useTheme();
   return (
     <View
@@ -177,7 +185,7 @@ export function Notice({ kind, children }: { kind: 'tip' | 'info'; children: str
         backgroundColor: kind === 'tip' ? colors.gentle : colors.calm,
       }}
     >
-      <Text style={{ fontSize: font.size.lg }}>{kind === 'tip' ? '💡' : '💌'}</Text>
+      <Text style={{ fontSize: font.size.lg }}>{icon ?? (kind === 'tip' ? '💡' : '💌')}</Text>
       <Text style={{ flex: 1, fontFamily: font.body, fontSize: font.size.md, color: colors.text }}>
         {children}
       </Text>
