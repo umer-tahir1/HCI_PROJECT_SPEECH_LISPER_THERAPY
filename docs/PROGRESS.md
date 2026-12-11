@@ -3,7 +3,7 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **61%**
+## Overall: **67%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
@@ -11,7 +11,7 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
-| 2 | Haris (done by Abbas) | In progress | 5 / 6 | 83% | — |
+| 2 | Haris (done by Abbas) | Done | 6 / 6 | 100% | — |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
@@ -38,7 +38,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 - [x] 3. Rewards logic (stars, stickers, Sprout growth, level unlocks)
 - [x] 4. Child screens (home, levels, stickers, profile, reward, calm)
 - [x] 5. Parent area (dashboard, children, child detail, settings, account)
-- [ ] 6. Tests (rewards + content integrity)
+- [x] 6. Tests (rewards + content integrity)
 
 ## Phase 3 — Abbas: Onboarding, look & feel, real backend, release
 - [ ] 1. Auth screens (sign-up, sign-in, forgot-password)
@@ -52,6 +52,8 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-11 · Abbas · Phase 2 step 6 tests: content integrity (every level word exists with an image file, lisp words contain s/z/th, enough words per level on every track, 10 levels/categories), rewards (13), parent dashboard helpers (6), settings changed in the parent area reach the next session (3). 145 pass · see git log
 
 2026-12-11 · Abbas · Phase 2 step 5 parent area (behind the gate): dashboard (headline, stat cards, said-clearly meters per sound with 'not practised yet', 7-day minutes bar chart with tap-to-read, disclaimer), children (play as / details), child/[id] (stats, mastered words, words to practise), settings (every ChildSettings field, track change and reset with confirm steps), account (privacy, disclaimer, sign out with confirm). Checked on phone: soft colours + grown-up decides carried into the next session; Ali (autism) session -> new stickers + level 2 -> sticker book and level map updated; track change and reset. Session screen: card shrinks while the grown-up buttons show · see git log
 
