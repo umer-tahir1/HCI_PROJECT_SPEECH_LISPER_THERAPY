@@ -21,7 +21,7 @@ export function StarBurst({ stars }: StarBurstProps) {
         <Animated.Image
           entering={FadeIn.delay(900).duration(600)}
           source={CHILD_IMAGES.sparkles}
-          style={{ position: 'absolute', width: 220, height: 220, opacity: 0.5 }}
+          style={{ position: 'absolute', width: 180, height: 180, opacity: 0.25 }}
           resizeMode="contain"
         />
       ) : null}

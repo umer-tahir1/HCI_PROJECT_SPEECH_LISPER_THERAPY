@@ -60,13 +60,7 @@ export interface LevelDef {
 
 export type AttemptResult = 'correct' | 'close' | 'try_again' | 'no_speech';
 export type DetectedIssue =
-  | 's_as_th'
-  | 'z_as_th'
-  | 's_as_sh'
-  | 'th_as_f'
-  | 'th_as_s'
-  | 'missing_syllable'
-  | 'unclear';
+  's_as_th' | 'z_as_th' | 's_as_sh' | 'th_as_f' | 'th_as_s' | 'missing_syllable' | 'unclear';
 
 export interface Evaluation {
   result: AttemptResult;

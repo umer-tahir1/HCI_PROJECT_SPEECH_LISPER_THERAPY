@@ -1,11 +1,5 @@
 import type React from 'react';
-import type {
-  LevelDef,
-  LevelProgress,
-  ScheduleStep,
-  TargetSound,
-  WordCard,
-} from './models';
+import type { LevelDef, LevelProgress, ScheduleStep, TargetSound, WordCard } from './models';
 
 // ABBAS builds, others use
 export interface BigButtonProps {

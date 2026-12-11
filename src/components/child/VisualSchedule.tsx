@@ -18,6 +18,7 @@ const ICONS: Record<ScheduleStep, number> = {
 };
 
 /**
+ * Pass `current={-1}` for a preview with no step highlighted (Home).
  * What happens in a session, in order, always at the top (predictability, HCI rule 7 + 13).
  * Pictures for non-readers; done steps fade, the current step is outlined and bigger.
  */
@@ -29,9 +30,13 @@ export function VisualSchedule({ steps, current }: VisualScheduleProps) {
     <View
       accessible
       accessibilityRole="progressbar"
-      accessibilityLabel={`Plan: ${steps.map((s) => SCHEDULE_LABELS[s]).join(', ')}. Now: ${
-        now ? SCHEDULE_LABELS[now] : 'done'
-      }${next ? `. Next: ${SCHEDULE_LABELS[next]}` : ''}`}
+      accessibilityLabel={
+        current < 0
+          ? `Plan: ${steps.map((s) => SCHEDULE_LABELS[s]).join(', ')}`
+          : `Plan: ${steps.map((s) => SCHEDULE_LABELS[s]).join(', ')}. Now: ${
+              now ? SCHEDULE_LABELS[now] : 'done'
+            }${next ? `. Next: ${SCHEDULE_LABELS[next]}` : ''}`
+      }
       style={{ flexDirection: 'row', gap: spacing(1) }}
     >
       {steps.map((step, i) => {

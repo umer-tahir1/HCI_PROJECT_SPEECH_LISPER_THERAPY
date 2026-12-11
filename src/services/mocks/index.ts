@@ -62,8 +62,12 @@ async function seedHistory(kv: KV, deps: Omit<RepoDeps, 'now'>) {
         newlyMastered: [],
         calmTriggers: daysAgo === 3 ? 1 : 0,
         durationSec: 360,
+        // The lisp child is a little ahead: level 2 opened yesterday, level 3 today. (Every
+        // 2-star session opens the next level, as in a real session.)
         levelUnlocked:
-          child.track === 'lisp' && daysAgo === 1 && unlocksNextLevel(stars) ? 2 : undefined,
+          child.track === 'lisp' && unlocksNextLevel(stars) && daysAgo <= 1
+            ? 3 - daysAgo
+            : undefined,
       };
       await progress.endSession(summary);
     }
