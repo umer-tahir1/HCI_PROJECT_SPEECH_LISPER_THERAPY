@@ -1,2 +1,224 @@
-// Placeholder: Phase 2 downloads Microsoft Fluent Emoji 3D PNGs (MIT) into assets/cards/.
-console.log('fetch-cards: not implemented yet (Phase 2)');
+#!/usr/bin/env node
+/**
+ * Downloads the word-card pictures into assets/cards/ (256 x 256 PNG).
+ *
+ * Source: Microsoft Fluent Emoji, 3D style (MIT license):
+ * https://github.com/microsoft/fluentui-emoji
+ *
+ * Usage:  node scripts/fetch-cards.mjs          (downloads only missing cards)
+ *         node scripts/fetch-cards.mjs --force  (downloads every card again)
+ *
+ * The images are committed to git, so you only need this when you add a word:
+ * add `id: 'Fluent emoji name'` below, run the script, then add the word to
+ * src/content/words.ts and src/content/images.ts.
+ */
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { Buffer } from 'node:buffer';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const BASE = 'https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets';
+const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets', 'cards');
+
+/** card id (file name) -> Fluent emoji folder name */
+export const CARDS = {
+  accordion: 'Accordion',
+  ambulance: 'Ambulance',
+  apple: 'Red apple',
+  avocado: 'Avocado',
+  ball: 'Soccer ball',
+  balloon: 'Balloon',
+  banana: 'Banana',
+  basketball: 'Basketball',
+  bath: 'Bathtub',
+  bear: 'Bear',
+  bed: 'Bed',
+  bicycle: 'Bicycle',
+  birthday: 'Birthday cake',
+  blueberries: 'Blueberries',
+  boat: 'Canoe',
+  brain: 'Brain',
+  broccoli: 'Broccoli',
+  bus: 'Bus',
+  butterfly: 'Butterfly',
+  cactus: 'Cactus',
+  car: 'Automobile',
+  carrot: 'Carrot',
+  cat: 'Cat',
+  caterpillar: 'Bug',
+  cheese: 'Cheese wedge',
+  cherries: 'Cherries',
+  chicken: 'Chicken',
+  coat: 'Coat',
+  cookie: 'Cookie',
+  corn: 'Ear of corn',
+  cow: 'Cow',
+  crocodile: 'Crocodile',
+  cucumber: 'Cucumber',
+  cup: 'Teacup without handle',
+  dice: 'Game die',
+  dinosaur: 'Sauropod',
+  dog: 'Dog',
+  dolphin: 'Dolphin',
+  door: 'Door',
+  dress: 'Dress',
+  drum: 'Drum',
+  duck: 'Duck',
+  ear: 'Ear',
+  earth: 'Globe showing europe-africa',
+  egg: 'Egg',
+  elephant: 'Elephant',
+  elevator: 'Elevator',
+  eyes: 'Eyes',
+  feather: 'Feather',
+  fish: 'Fish',
+  flamingo: 'Flamingo',
+  foot: 'Foot',
+  fox: 'Fox',
+  fries: 'French fries',
+  frog: 'Frog',
+  giraffe: 'Giraffe',
+  glasses: 'Glasses',
+  gloves: 'Gloves',
+  grapes: 'Grapes',
+  guitar: 'Guitar',
+  hamburger: 'Hamburger',
+  hand: 'Hand with fingers splayed',
+  hat: 'Top hat',
+  helicopter: 'Helicopter',
+  hippo: 'Hippopotamus',
+  horse: 'Horse',
+  house: 'House',
+  icecream: 'Soft ice cream',
+  jeans: 'Jeans',
+  juice: 'Beverage box',
+  kangaroo: 'Kangaroo',
+  key: 'Key',
+  kite: 'Kite',
+  ladybug: 'Lady beetle',
+  lemon: 'Lemon',
+  lollipop: 'Lollipop',
+  microscope: 'Microscope',
+  milk: 'Glass of milk',
+  monkey: 'Monkey',
+  moon: 'Crescent moon',
+  mosquito: 'Mosquito',
+  motorcycle: 'Motorcycle',
+  mouse: 'Mouse',
+  mouth: 'Mouth',
+  mushroom: 'Mushroom',
+  nose: 'Nose',
+  octopus: 'Octopus',
+  onion: 'Onion',
+  orangutan: 'Orangutan',
+  pancakes: 'Pancakes',
+  peas: 'Pea pod',
+  penguin: 'Penguin',
+  pig: 'Pig',
+  pineapple: 'Pineapple',
+  pizza: 'Pizza',
+  potato: 'Potato',
+  puzzle: 'Puzzle piece',
+  rabbit: 'Rabbit',
+  rainbow: 'Rainbow',
+  rhino: 'Rhinoceros',
+  rice: 'Cooked rice',
+  robot: 'Robot',
+  rocket: 'Rocket',
+  rose: 'Rose',
+  sailboat: 'Sailboat',
+  salad: 'Green salad',
+  sandwich: 'Sandwich',
+  saxophone: 'Saxophone',
+  scarf: 'Scarf',
+  scissors: 'Scissors',
+  scooter: 'Kick scooter',
+  seal: 'Seal',
+  seashell: 'Spiral shell',
+  skateboard: 'Skateboard',
+  sled: 'Sled',
+  sloth: 'Sloth',
+  snail: 'Snail',
+  snake: 'Snake',
+  snowman: 'Snowman',
+  soap: 'Soap',
+  sock: 'Socks',
+  sofa: 'Couch and lamp',
+  soup: 'Pot of food',
+  spaghetti: 'Spaghetti',
+  spider: 'Spider',
+  sponge: 'Sponge',
+  spoon: 'Spoon',
+  star: 'Star',
+  stethoscope: 'Stethoscope',
+  strawberry: 'Strawberry',
+  sun: 'Sun',
+  sunflower: 'Sunflower',
+  sunglasses: 'Sunglasses',
+  sushi: 'Sushi',
+  swan: 'Swan',
+  teddy: 'Teddy bear',
+  telescope: 'Telescope',
+  thermometer: 'Thermometer',
+  thread: 'Thread',
+  thumb: 'Thumbs up',
+  thunder: 'Cloud with lightning',
+  tiger: 'Tiger',
+  tomato: 'Tomato',
+  tooth: 'Tooth',
+  toothbrush: 'Toothbrush',
+  tractor: 'Tractor',
+  tree: 'Deciduous tree',
+  turtle: 'Turtle',
+  umbrella: 'Umbrella',
+  unicorn: 'Unicorn',
+  watermelon: 'Watermelon',
+  zebra: 'Zebra',
+};
+
+/** People and body-part emoji have skin tones; we use the Default (neutral yellow) one. */
+function candidates(name) {
+  const folder = encodeURIComponent(name);
+  const file = name.toLowerCase().replace(/\s+/g, '_');
+  return [
+    `${BASE}/${folder}/3D/${file}_3d.png`,
+    `${BASE}/${folder}/Default/3D/${file}_3d_default.png`,
+  ];
+}
+
+async function download(id, name) {
+  for (const url of candidates(name)) {
+    const res = await fetch(url);
+    if (res.ok) {
+      writeFileSync(join(OUT, `${id}.png`), Buffer.from(await res.arrayBuffer()));
+      return true;
+    }
+  }
+  return false;
+}
+
+async function main() {
+  const force = process.argv.includes('--force');
+  mkdirSync(OUT, { recursive: true });
+  const todo = Object.entries(CARDS).filter(([id]) => force || !existsSync(join(OUT, `${id}.png`)));
+  const failed = [];
+  let done = 0;
+  // A few at a time, to be polite to GitHub.
+  for (let i = 0; i < todo.length; i += 6) {
+    await Promise.all(
+      todo.slice(i, i + 6).map(async ([id, name]) => {
+        if (await download(id, name)) done += 1;
+        else failed.push(`${id} (${name})`);
+      }),
+    );
+  }
+  console.log(
+    `fetch-cards: ${done} downloaded, ${Object.keys(CARDS).length - todo.length} already there.`,
+  );
+  if (failed.length) {
+    console.error(`fetch-cards: could not download: ${failed.join(', ')}`);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) main();

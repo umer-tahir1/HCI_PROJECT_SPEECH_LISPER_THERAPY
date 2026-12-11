@@ -3,7 +3,7 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **33%**
+## Overall: **39%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
@@ -11,7 +11,7 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
-| 2 | Haris (done by Abbas) | In progress | 0 / 6 | 0% | — |
+| 2 | Haris (done by Abbas) | In progress | 1 / 6 | 17% | — |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
@@ -33,7 +33,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 - [x] 12. Navigation: redirect logic, layouts, Home placeholder with Play
 
 ## Phase 2 — Haris: Child world, content, rewards, calm, parent area
-- [ ] 1. Full content library (fetch-cards script, images, words, categories, 10 levels)
+- [x] 1. Full content library (fetch-cards script, images, words, categories, 10 levels)
 - [ ] 2. Child components (VisualSchedule, LevelNode, LevelMap, StickerTile, SproutGrowth, StarBurst, BreathingBubble, StatCard)
 - [ ] 3. Rewards logic (stars, stickers, Sprout growth, level unlocks)
 - [ ] 4. Child screens (home, levels, stickers, profile, reward, calm)
@@ -52,6 +52,8 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-11 · Abbas · Phase 2 step 1 content library: fetch-cards.mjs downloads 152 Fluent Emoji 3D cards (MIT); words.ts (152 words, 10 categories, s/z/th tagged), categories.ts, levels.ts (10 levels seed/sprout/bloom, 8+ words per list), images.ts; content integrity tests; checked on phone (Mia's lisp session shows new cards) · see git log
 
 2026-12-11 · Abbas · Phase 2 started (Abbas is doing Haris's phase), branch `haris/phase-2` created from `main` · see git log
 
