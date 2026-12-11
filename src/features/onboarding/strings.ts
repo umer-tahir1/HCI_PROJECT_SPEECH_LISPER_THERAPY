@@ -1,2 +1,29 @@
-// Placeholder: Phase 3
-export {};
+// Everything the grown-up reads during sign-up and onboarding, in one place.
+
+export const AUTH = {
+  signUpTitle: 'Make a grown-up account',
+  signUpIntro: 'This keeps your child’s practice safe and lets you see their progress.',
+  signInTitle: 'Welcome back!',
+  signInIntro: 'Sign in to keep practising.',
+  forgotTitle: 'Forgot your password?',
+  forgotIntro: 'Type your email and we will send you a link to make a new password.',
+  nameLabel: 'Your name',
+  emailLabel: 'Email',
+  passwordLabel: 'Password',
+  passwordHint: 'At least 6 letters or numbers',
+  createAccount: 'Create account',
+  signIn: 'Sign in',
+  sendLink: 'Send the link',
+  haveAccount: 'I already have an account',
+  newHere: 'New here? Make an account',
+  forgotLink: 'Forgot password?',
+  backToSignIn: 'Back to sign in',
+  show: 'Show',
+  hide: 'Hide',
+  checkEmail: 'Nearly there! We sent you an email. Tap the link in it, then come back and sign in.',
+  linkSent: 'Done! If this email has an account, a reset link is on its way. Check your inbox.',
+  needName: 'Please tell us your name.',
+  needEmail: 'Please type your email, like name@example.com.',
+  needPassword: 'Please choose a password with at least 6 letters or numbers.',
+  needSignInPassword: 'Please type your password.',
+} as const;
