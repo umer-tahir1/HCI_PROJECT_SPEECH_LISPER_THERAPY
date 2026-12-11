@@ -11,7 +11,7 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
-| 2 | Haris | Not started | 0 / 6 | 0% | — |
+| 2 | Haris (done by Abbas) | In progress | 0 / 6 | 0% | — |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
@@ -52,6 +52,8 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-11 · Abbas · Phase 2 started (Abbas is doing Haris's phase), branch `haris/phase-2` created from `main` · see git log
 
 2026-12-11 · Abbas · Phase 1 marked Done; `umer/phase-1` merged into `main` · see git log
 
