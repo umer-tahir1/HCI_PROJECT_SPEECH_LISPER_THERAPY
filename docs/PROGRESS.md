@@ -3,7 +3,7 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **44%**
+## Overall: **50%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
@@ -11,7 +11,7 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
-| 2 | Haris (done by Abbas) | In progress | 2 / 6 | 33% | — |
+| 2 | Haris (done by Abbas) | In progress | 3 / 6 | 50% | — |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
@@ -35,7 +35,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 ## Phase 2 — Haris: Child world, content, rewards, calm, parent area
 - [x] 1. Full content library (fetch-cards script, images, words, categories, 10 levels)
 - [x] 2. Child components (VisualSchedule, LevelNode, LevelMap, StickerTile, SproutGrowth, StarBurst, BreathingBubble, StatCard)
-- [ ] 3. Rewards logic (stars, stickers, Sprout growth, level unlocks)
+- [x] 3. Rewards logic (stars, stickers, Sprout growth, level unlocks)
 - [ ] 4. Child screens (home, levels, stickers, profile, reward, calm)
 - [ ] 5. Parent area (dashboard, children, child detail, settings, account)
 - [ ] 6. Tests (rewards + content integrity)
@@ -52,6 +52,8 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-11 · Abbas · Phase 2 step 3 rewards logic (src/features/rewards): Sprout stage from mastered words (0/3/8/15/25/40), sticker book pages per category for the child's track, level map states (level 1 always open), total stars, kind praise, rewardView for the Reward screen (spoken summary), useChildProgress hook; 13 tests · see git log
 
 2026-12-11 · Abbas · Phase 2 step 2 child components: VisualSchedule (pictures, current step outlined), LevelNode/LevelMap (garden path by stage, locks, stars), StickerTile (silhouette until won), SproutGrowth (6 stages, grows with animateTo), StarBurst (stars pop in; fade or still when motion is reduced/off), BreathingBubble (4 s in / 4 s out), StatCard; reward pictures in assets/rewards via fetch-cards. Session screen (Phase 1 file): mascot beside the status line and medium card on phones under 860 dp so nothing overlaps · see git log
 

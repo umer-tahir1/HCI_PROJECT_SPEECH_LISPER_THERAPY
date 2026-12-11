@@ -1,2 +1,2 @@
-// Placeholder: Phase 2
-export {};
+export * from './rewards';
+export { useChildProgress, type ChildProgress } from './useChildProgress';
