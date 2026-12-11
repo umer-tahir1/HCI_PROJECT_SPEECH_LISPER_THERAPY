@@ -27,19 +27,24 @@ export function Celebration({ visible, intensity, onDone }: CelebrationProps) {
   if (!visible) return null;
 
   if (!motion.enabled || motion.reduced) {
+    // Sparkles at the screen edges, where they never cover words.
+    const spots = [
+      { top: '22%', left: 8, size: 48 },
+      { top: '40%', right: 8, size: intensity === 'big' ? 64 : 48 },
+      ...(intensity === 'big' ? [{ top: '62%', left: 12, size: 40 }] : []),
+    ] as const;
     return (
-      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { alignItems: 'center' }]}>
-        <Animated.View
-          entering={motion.enabled ? FadeIn.duration(600) : undefined}
-          exiting={motion.enabled ? FadeOut.duration(600) : undefined}
-          style={{ flexDirection: 'row', gap: 48, marginTop: 64, opacity: 0.8 }}
-        >
-          <Image source={SPARKLES} style={{ width: 48, height: 48 }} />
-          {intensity === 'big' ? (
-            <Image source={SPARKLES} style={{ width: 64, height: 64 }} />
-          ) : null}
-          <Image source={SPARKLES} style={{ width: 48, height: 48 }} />
-        </Animated.View>
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        {spots.map((spot, i) => (
+          <Animated.View
+            key={i}
+            entering={motion.enabled ? FadeIn.delay(i * 250).duration(600) : undefined}
+            exiting={motion.enabled ? FadeOut.duration(600) : undefined}
+            style={{ position: 'absolute', ...spot, opacity: 0.85 }}
+          >
+            <Image source={SPARKLES} style={{ width: spot.size, height: spot.size }} />
+          </Animated.View>
+        ))}
       </View>
     );
   }

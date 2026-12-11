@@ -3,7 +3,7 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **83%**
+## Overall: **89%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
@@ -12,7 +12,7 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
 | 2 | Haris (done by Abbas) | Done — on `haris/phase-2`, **not yet merged into `main`** | 6 / 6 | 100% | 2026-12-11 |
-| 3 | Abbas | In progress — on `abbas/phase-3` | 3 / 6 | 50% | — |
+| 3 | Abbas | In progress — on `abbas/phase-3` | 4 / 6 | 67% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
@@ -44,7 +44,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 - [x] 1. Auth screens (sign-up, sign-in, forgot-password)
 - [x] 2. Onboarding (11 screens + store/steps/strings)
 - [x] 3. Design system polish (Mascot, MouthGuide, Celebration, AnimatedBackground, ChoiceTile, upgraded components, assets)
-- [ ] 4. Go live on real Supabase + offline test
+- [x] 4. Go live on real Supabase + offline test
 - [ ] 5. Final HCI sweep on every screen
 - [ ] 6. Release: APK on 2 phones + demo rehearsal
 
@@ -52,6 +52,8 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-11 · Abbas · Phase 3 step 4: live on real Supabase (USE_MOCKS=false): sign-up → onboarding (Ali, 1-5, autism) → session → reward → dashboard, all rows checked in Supabase; offline (Wi-Fi + data off) reload, session and reward work, synced ~20 s after reconnect; second child Zara (lisp) bright with lisp words; fixes: sparkles moved off titles, no Back on Privacy after sign-up · see git log
 
 2026-12-11 · Abbas · Phase 3 step 3: animated Mascot (6 moods + badges), MouthGuide (s snake / z bee / th tongue), confetti Celebration, floating AnimatedBackground, squishy BigButton + light haptics, PictureCard state animations, mic invite ring, restyled ParentalGate, 3D animal avatars, soft generated sounds (scripts/make-sounds.mjs); all respect motion and sound settings; checked on phone · see git log
 

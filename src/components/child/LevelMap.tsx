@@ -7,7 +7,7 @@ import { LevelNode } from './LevelNode';
 export interface LevelMapProps {
   levels: LevelDef[];
   progress: LevelProgress[];
-  onSelect: (level: number) => void;
+  onSelect: (level: number) => void ;
 }
 
 const STAGES: { stage: Stage; label: string; image: number }[] = [

@@ -72,7 +72,8 @@ export function OnboardingStep(props: {
           contentContainerStyle={{ flexGrow: 1, padding: spacing(4), gap: spacing(3) }}
         >
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing(3) }}>
-            {router.canGoBack() ? (
+            {/* Right after sign-up there is nothing to go back to. */}
+            {router.canGoBack() && props.step !== 'privacy' ? (
               <BigButton
                 icon={<Text style={{ fontSize: font.size.lg, color: colors.text }}>←</Text>}
                 size="md"
