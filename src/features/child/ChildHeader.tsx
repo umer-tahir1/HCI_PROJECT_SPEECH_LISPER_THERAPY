@@ -11,7 +11,7 @@ export function ChildHeader({ title }: { title: string }) {
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing(3) }}>
       <BigButton
         icon={<Text style={{ fontSize: font.size.xl }}>🏠</Text>}
-        size="md"
+        size="lg" // 88 dp for ages 1-5 (Fitts's Law)
         variant="soft"
         onPress={() => (router.canGoBack() ? router.back() : router.replace('/(child)/home'))}
         accessibilityLabel="Back to home"
@@ -31,7 +31,7 @@ export function ChildHeader({ title }: { title: string }) {
         {title}
       </Text>
       {/* Keeps the title centred. */}
-      <View style={{ width: touch.min }} />
+      <View style={{ width: touch.child }} />
     </View>
   );
 }

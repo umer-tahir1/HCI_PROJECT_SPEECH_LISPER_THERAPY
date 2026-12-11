@@ -23,6 +23,7 @@ export default function Levels() {
   const { colors, font, radius, spacing } = useTheme();
   const child = useChildStore((s) => s.activeChild);
   const rate = useSettingsStore((s) => s.settings?.ttsRate ?? 0.85);
+  const soundOn = useSettingsStore((s) => s.settings?.soundOn ?? true);
   const progress = useChildProgress(child?.id);
   const states = levelStates(LEVELS, progress.levels);
   const now = currentLevel(progress.levels);
@@ -38,7 +39,7 @@ export default function Levels() {
     setPicked(level);
     const def = LEVELS.find((l) => l.level === level);
     const st = states.find((s) => s.level === level);
-    if (def) {
+    if (def && soundOn) {
       services.tts.stop();
       void services.tts.speak(
         st?.completed

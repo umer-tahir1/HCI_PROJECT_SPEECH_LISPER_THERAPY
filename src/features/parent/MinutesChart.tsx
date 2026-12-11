@@ -56,6 +56,7 @@ export function MinutesChart({ daily }: { daily: ChildStats['dailyMinutes'] }) {
         rulesColor={colors.border}
         rulesType="solid"
         yAxisTextStyle={axisText}
+        formatYLabel={(label: string) => String(Math.round(Number(label)))}
         xAxisLabelTextStyle={axisText}
         disableScroll
         isAnimated={false}

@@ -22,6 +22,7 @@ export function CalmScreen() {
   const router = useRouter();
   const { colors, font, spacing } = useTheme();
   const rate = useSettingsStore((s) => Math.min(s.settings?.ttsRate ?? 0.7, 0.75));
+  const soundOn = useSettingsStore((s) => s.settings?.soundOn ?? true);
   const [breath, setBreath] = useState(0);
 
   // Speak with the bubble: "Breathe in" as it grows, "Breathe out" as it shrinks.
@@ -29,7 +30,8 @@ export function CalmScreen() {
     let alive = true;
     const half = DEFAULT_BREATH_MS / 2;
     const timers: ReturnType<typeof setTimeout>[] = [];
-    const say = (text: string) => alive && void services.tts.speak(text, { rate });
+    // With sounds off the bubble and the words still guide the breathing, silently.
+    const say = (text: string) => alive && soundOn && void services.tts.speak(text, { rate });
     say(t.intro);
     for (let i = 0; i < GUIDED_BREATHS; i++) {
       timers.push(setTimeout(() => say(t.breatheIn), 2500 + i * DEFAULT_BREATH_MS));
@@ -41,7 +43,7 @@ export function CalmScreen() {
       timers.forEach(clearTimeout);
       services.tts.stop();
     };
-  }, [rate]);
+  }, [rate, soundOn]);
 
   return (
     <ScreenContainer background="calm">

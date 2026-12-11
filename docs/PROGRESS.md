@@ -11,7 +11,7 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
-| 2 | Haris (done by Abbas) | Done | 6 / 6 | 100% | — |
+| 2 | Haris (done by Abbas) | Done — on `haris/phase-2`, **not yet merged into `main`** | 6 / 6 | 100% | 2026-12-11 |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
@@ -52,6 +52,8 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-11 · Abbas · Phase 2 HCI sweep: Home button 88 dp for ages 1-5, spoken intros and Calm voice respect Sounds off, whole-number chart scale; sign out checked; handoff note written · see git log
 
 2026-12-11 · Abbas · Phase 2 step 6 tests: content integrity (every level word exists with an image file, lisp words contain s/z/th, enough words per level on every track, 10 levels/categories), rewards (13), parent dashboard helpers (6), settings changed in the parent area reach the next session (3). 145 pass · see git log
 
@@ -119,5 +121,33 @@ When you finish a phase, write here: what is done, what is not done or has known
 
 **Earlier-phase files changed while finishing Phase 1:** `src/services/speech/stt.ts`, `src/services/speech/sttHelpers.ts`, `src/services/local/kv.ts`, `src/services/runtime.ts` (new), `src/features/session/controller.ts`, `src/features/session/SessionScreen.tsx`, `app.json`, `package.json`, `supabase/migrations/0002_grants.sql` (new), tests in `__tests__/`. No contract (types, tracks, content API, theme API, routes, props) was changed.
 
-### Phase 2 → Phase 3 (Haris writes)
-_Not yet._
+### Phase 2 → Phase 3 (Haris's phase, done by Abbas — 2026-12-11)
+
+**Status.** All 6 steps are built, tested and pushed on `haris/phase-2`. It is **not merged into `main` yet**: the team decided to merge Phase 2 only when it is finished and approved.
+
+**Done-when list (CLAUDE.md, Phase 2)** — all checked on a Xiaomi phone (Android 13) with the dev build, on mocks with the scripted child:
+- [x] Home → Play → session → Reward works; the sticker book and level map update. Lisp child (Mia) and autism child (Ali): Ali's 2nd session turned *dog* and *ball* into stickers and opened level 2; both showed in the sticker book and on the map.
+- [x] Calm-Down Mode opens from a session (fast taps) and "I am ready" returns to the same session.
+- [x] The dashboard shows mock stats. Soft colours and "Grown-up decides" changed the next session on the phone; voice speed, adaptive off and grown-up mode are also covered by `__tests__/settingsEffect.test.ts`.
+- [x] HCI checklist (§7) swept on every Phase 2 screen (see notes below).
+- [x] `tsc`, `eslint` and `jest` pass (145 tests, 5 live tests skipped). [ ] Merged into `main` — waiting for approval.
+
+**What is where**
+- Content: `src/content/*` (152 words, 10 categories, 10 levels), pictures in `assets/cards/` and `assets/rewards/`, both from `node scripts/fetch-cards.mjs` (Microsoft Fluent Emoji 3D, MIT). To add a word: add it to `CARDS` in the script, run it, then add it to `words.ts`, `images.ts` and a level.
+- Child world: `src/components/child/*`, `src/features/rewards/` (Sprout stage = mastered words 0/3/8/15/25/40; stickers = mastered words), `src/features/calm/`, `src/features/child/` (shared header, spoken intros, avatar emoji), screens in `app/(child)/`.
+- Parent area: `src/features/parent/` + `app/(parent)/*`, behind the Parental Gate. Settings edit the playing child, or another child via `?childId=`.
+
+**For Phase 3 (Abbas)**
+- **Avatars:** `src/features/child/avatar.ts` maps avatar ids to emoji for now. When `assets/avatars/` exists, only that file needs to change.
+- **Adding a child** is not in the parent area: the Children screen says it happens in onboarding.
+- **Voice setting:** Settings saves `voice` (female/male), but `src/services/speech/tts.ts` does not use it yet (it was not used in Phase 1 either). Pick a matching voice there.
+- **Mascot:** still the Phase 1 placeholder. In the session it now sits next to the status text (small).
+- **Level map and Hick's Law:** the map can show up to 10 open levels. Only the current one is highlighted and has Play; the rest only show their words and stars.
+- **Real microphone:** for testing on mocks set `EXPO_PUBLIC_REAL_SPEECH=false` (scripted child). It is back to `true` in my `.env`.
+- **Dev build only:** Expo's grey floating dev button sits over the top-right corner (the grown-ups button). It does not exist in a release build.
+
+**Earlier-phase files changed in Phase 2 (kept small):**
+- `src/features/session/SessionScreen.tsx`: mascot beside the status line, mouth picture beside its tip, smaller card on phones under 860 dp and while the grown-up buttons show, so nothing overlaps.
+- `src/services/mocks/index.ts`: the mock lisp child opens level 3 too, so the mock level data follows the real rules.
+- Tests: `__tests__/session.test.ts` now uses the full library instead of the 13 starter words.
+- No contract (`src/types/*`, `tracks.ts`, content API, theme API, routes, props) was changed.
