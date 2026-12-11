@@ -33,7 +33,6 @@
           "imageWidth": 76
         }
       ],
-      "expo-speech-recognition",
       "expo-audio",
       "expo-font",
       [
@@ -47,8 +46,6 @@
           ]
         }
       ],
-      "expo-audio",
-      "expo-font",
       "expo-asset"
     ],
     "experiments": {

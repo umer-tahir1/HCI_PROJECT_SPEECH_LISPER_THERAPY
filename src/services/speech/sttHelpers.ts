@@ -8,6 +8,35 @@ export class SttUnavailableError extends Error {
   }
 }
 
+/**
+ * The phone has an on-device recogniser but its language model is not downloaded yet.
+ * This is temporary: a download has been requested, so try again on the next word.
+ */
+export class SttModelMissingError extends Error {
+  constructor() {
+    super('The offline speech model for this language is not downloaded yet.');
+    this.name = 'SttModelMissingError';
+  }
+}
+
+/** Android: "language-not-supported: Requested language is supported, but not yet downloaded." */
+export function isModelMissingError(message: string): boolean {
+  return /not yet downloaded|language-not-supported|language-unavailable/i.test(message);
+}
+
+/**
+ * Pick the on-device language: the preferred one if its offline model is installed,
+ * otherwise any installed English model (e.g. en-GB). Practice words sound the same.
+ * If no English model is installed, ask for the preferred one (its download is requested).
+ */
+export function chooseOnDeviceLocale(installed: string[], preferred = 'en-US'): string {
+  const norm = (l: string) => l.replace('_', '-').toLowerCase();
+  const hit = installed.find((l) => norm(l) === norm(preferred));
+  if (hit) return hit;
+  const anyEnglish = installed.find((l) => norm(l).startsWith('en'));
+  return anyEnglish ?? preferred;
+}
+
 /** Error codes that just mean "the child said nothing / nothing matched". */
 const QUIET_ERRORS = new Set(['no-speech', 'speech-timeout', 'aborted', 'interrupted']);
 export function isQuietError(code: string): boolean {

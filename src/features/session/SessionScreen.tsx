@@ -124,8 +124,10 @@ function SessionRunner({ child, settings }: { child: Child; settings: ChildSetti
           <View
             style={{
               flexDirection: 'row',
+              flexWrap: 'wrap', // three big buttons do not fit one row on a phone
               gap: spacing(2),
               justifyContent: 'center',
+              paddingHorizontal: spacing(2),
               marginBottom: spacing(3),
             }}
           >

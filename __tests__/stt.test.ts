@@ -1,7 +1,9 @@
 import {
   SttUnavailableError,
   averageVolume,
+  chooseOnDeviceLocale,
   chooseRecognizer,
+  isModelMissingError,
   isQuietError,
   pickTranscripts,
 } from '../src/services/speech/sttHelpers';
@@ -23,6 +25,23 @@ describe('stt helpers', () => {
   it('treats silence-like errors as quiet', () => {
     expect(isQuietError('no-speech')).toBe(true);
     expect(isQuietError('network')).toBe(false);
+  });
+
+  it('uses any installed English model when en-US is not downloaded', () => {
+    expect(chooseOnDeviceLocale(['en-GB'])).toBe('en-GB');
+    expect(chooseOnDeviceLocale(['fr-FR', 'en-US', 'en-GB'])).toBe('en-US');
+    expect(chooseOnDeviceLocale(['en_IN'])).toBe('en_IN');
+    expect(chooseOnDeviceLocale(['fr-FR'])).toBe('en-US'); // none installed: ask for en-US
+    expect(chooseOnDeviceLocale([])).toBe('en-US');
+  });
+
+  it('spots the "offline model not downloaded yet" error', () => {
+    expect(
+      isModelMissingError(
+        'language-not-supported: Requested language is supported, but not yet downloaded.',
+      ),
+    ).toBe(true);
+    expect(isModelMissingError('network: no connection')).toBe(false);
   });
   it('has a named unavailable error', () => {
     expect(new SttUnavailableError().name).toBe('SttUnavailableError');

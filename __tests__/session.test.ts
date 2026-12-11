@@ -10,7 +10,7 @@ import {
 import { defaultSettingsForTrack } from '../src/services/defaultSettings';
 import { createMockServices } from '../src/services/mocks';
 import { createMockStt, mockTts, type MockHearing } from '../src/services/mocks/speech';
-import { SttUnavailableError } from '../src/services/speech/sttHelpers';
+import { SttModelMissingError, SttUnavailableError } from '../src/services/speech/sttHelpers';
 import type { Child, SessionSummary, SttService, Track } from '../src/types';
 
 const tick = () => new Promise<void>((r) => setImmediate(r));
@@ -317,6 +317,29 @@ describe('parent assist mode and fallbacks', () => {
       await tick();
     }
     await run;
+    expect(t.events.finished).not.toBeNull();
+  });
+
+  it('asks a grown-up for one word only while the offline speech model is missing', async () => {
+    const t = await setup('general');
+    let calls = 0;
+    const stt: SttService = {
+      ...t.mock.stt,
+      listen: (opts) => {
+        calls += 1;
+        // First try: model still downloading. Afterwards the mic works again.
+        return calls === 1 ? Promise.reject(new SttModelMissingError()) : t.mock.stt.listen(opts);
+      },
+    };
+    t.mock.control.setScript(script('correct'));
+    const ctrl = t.make(stt);
+    const run = ctrl.start();
+    await waitFor(() => ctrl.getUi().phase === 'assist', 'assist for one word');
+    expect(ctrl.getUi().usingAssist).toBe(false);
+    ctrl.assistAnswer('correct');
+    await run;
+    expect(calls).toBeGreaterThan(1); // the microphone was tried again
+    expect(t.uis.filter((u) => u.phase === 'assist').length).toBeGreaterThan(0);
     expect(t.events.finished).not.toBeNull();
   });
 

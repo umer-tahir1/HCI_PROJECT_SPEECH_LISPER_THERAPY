@@ -3,14 +3,14 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **31%**
+## Overall: **33%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
-| 1 | Umer | In progress | 11 / 12 | 92% | — |
+| 1 | Umer (finished by Abbas) | Done — committed locally, **not yet merged into `main`** | 12 / 12 | 100% | 2026-12-11 |
 | 2 | Haris | Waiting for Phase 1 | 0 / 6 | 0% | — |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
@@ -19,7 +19,7 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 ---
 
 ## Phase 1 — Umer: Foundation + practice session
-- [ ] 1. Project setup (Expo, TS strict, Expo Router, all packages, config files, dev build runs)
+- [x] 1. Project setup (Expo, TS strict, Expo Router, all packages, config files, dev build runs)
 - [x] 2. Every file from master plan §3 exists (placeholders + final props)
 - [x] 3. Contracts: `src/types/*`, `src/config/tracks.ts`, `env.ts`
 - [x] 4. Theme (`src/theme/*`, full §4.6 API)
@@ -53,6 +53,9 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
 
+2026-12-11 · Abbas · Phase 1 finished: real Supabase checked (migrations 0001 + new 0002 grants applied; live test: sign up → profile row, create child + settings, session + attempt synced, signed-out and second parent see nothing — 5/5 pass); voice recognition checked on a phone by Abbas. Fixes: `0002_grants.sql` (table privileges for `authenticated`), speech uses any installed offline English model (en-GB if en-US missing) and asks Android to download one, a speech error now needs a grown-up for one word only (not the whole session), assist buttons wrap. Tests 115 pass, tsc + eslint clean · local commit
+2026-12-10 · Abbas · Dev build: `npx expo run:android` builds and installs on a Xiaomi (Android 13); Home with Play shows. Phone check on mocks: lisp/autism/both/general sessions run to Reward with different words, word counts and visuals; fast taps open Calm and "I am ready" resumes the same word; hold-to-stop exits. Fixes: Expo Go no longer crashes (MMKV and speech modules load only when present, `src/services/runtime.ts`), duplicate `app.json` plugins removed, `expo-dev-client` added, live Supabase test added · local commit
+
 2026-12-10 · Umer · Step 11 session screen: React-free controller (speak → listen → score → feedback → retry/help/next, Calm via silence or rapid taps, parent assist + fallback, press-and-hold exit, autosave per attempt, review words) + 24 end-to-end tests on mocks; Android bundle OK. Not yet run on a device · see git log
 2026-12-10 · Umer · Step 12 navigation: root layout (fonts, providers, bootstrap), §4.7 redirect, all group layouts, gated (parent), placeholder Home/Calm/Reward; `expo export --platform android` bundles OK · see git log
 2026-12-10 · Umer · Step 9 stores: auth/child/settings/session wired to services, useBootstrap hook, tests · see git log
@@ -72,8 +75,33 @@ Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done 
 ## Handoff notes
 When you finish a phase, write here: what is done, what is not done or has known issues, any earlier-phase files you edited, and anything the next person must know (for example: "Supabase keys were shared privately; put them in `.env`").
 
-### Phase 1 → Phase 2 (Umer writes)
-_Not yet._
+### Phase 1 → Phase 2 (Umer started it, Abbas finished it — 2026-12-11)
+
+**Status.** All 12 steps are built. Everything is committed on `umer/phase-1` **locally only**: it is not yet merged into `main` or pushed. Merge and push before Phase 2 starts (CLAUDE.md: the next person starts from `main`).
+
+**Done-when list (CLAUDE.md, Phase 1)**
+- [x] `npx expo run:android` builds; the app opens to Home with Play (Xiaomi, Android 13).
+- [x] A full session works on mocks for lisp, autism, both and general, with different words, word counts and visuals (checked on the phone).
+- [x] Calm and Reward: fast tapping opens Calm on the phone and "I am ready" goes back to the same word; finishing opens Reward with the summary. *Staying silent* opens Calm in the automated tests; it was not separately checked with the real microphone.
+- [x] Real Supabase: tables and RLS created, real services tested once (`__tests__/supabase.live.test.ts`, 5/5).
+- [x] Engine unit tests, `tsc` and `jest` pass (115 tests).
+- [ ] Pushed to `main` — not yet (see Status).
+
+**What you need to know**
+- **Run it:** mocks are on by default (`.env`: `EXPO_PUBLIC_USE_MOCKS=true`). Copy `.env.example` to `.env`. Supabase keys are shared privately.
+- **Expo Go** works on mocks with the scripted pretend child (`EXPO_PUBLIC_REAL_SPEECH=false`). The real microphone needs the dev build (`npx expo run:android`), because Expo Go has no speech-recognition or MMKV module. `src/services/runtime.ts` detects that and falls back (memory storage, no recogniser).
+- **Real microphone:** set `EXPO_PUBLIC_REAL_SPEECH=true`. Recognition is on-device only (voice never leaves the phone) unless the parent turns on `allowOnlineSpeech`. The phone needs an offline English speech model; the app uses any installed English one (e.g. en-GB) and otherwise asks Android to download it. Without a model, a grown-up answers that word with the Said it / Close / Try again buttons and the mic is tried again on the next word.
+- **Supabase:** run `supabase/migrations/0001_init.sql` **and** `0002_grants.sql` (new projects do not grant table access to signed-in users by themselves). "Confirm email" was turned off in the test project for the live test. Run the live test with `SUPABASE_LIVE_URL=… SUPABASE_LIVE_ANON_KEY=… npx jest supabase.live`.
+- **Building on Windows:** the Android SDK's ninja 1.10 fails on this project's long paths. Replace `%LOCALAPPDATA%\Android\Sdk\cmake\3.22.1\bin\ninja.exe` with ninja 1.12+ (long paths must be on in Windows). Use JDK 17 for `JAVA_HOME`.
+
+**Known issues (small, mostly for Phase 3 polish)**
+- Session screen: the sprout overlaps the progress dots; the status text overlaps the mic ring; the grown-up buttons overlap the bottom of the picture card.
+- Starter content is tiny (13 words), so some sessions are shorter than the track's `wordsPerSession`. Phase 2 replaces it.
+- Metro warns about a require cycle: `services/index.ts → speech/stt.ts → store/settingsStore.ts → services/index.ts`. Harmless today.
+- On Xiaomi phones the system shows "Silent mode is on" and the volume panel when listening starts (the speech service mutes its beep).
+- Phase 3, calibration screen: trigger the offline model download there (`androidTriggerOfflineModelDownload`) so it never pops up during a session.
+
+**Earlier-phase files changed while finishing Phase 1:** `src/services/speech/stt.ts`, `src/services/speech/sttHelpers.ts`, `src/services/local/kv.ts`, `src/services/runtime.ts` (new), `src/features/session/controller.ts`, `src/features/session/SessionScreen.tsx`, `app.json`, `package.json`, `supabase/migrations/0002_grants.sql` (new), tests in `__tests__/`. No contract (types, tracks, content API, theme API, routes, props) was changed.
 
 ### Phase 2 → Phase 3 (Haris writes)
 _Not yet._

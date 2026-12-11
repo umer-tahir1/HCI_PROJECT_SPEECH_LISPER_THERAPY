@@ -11,6 +11,7 @@ import {
 } from '../../engine/frustration';
 import { currentLevel, starsForSession } from '../../engine/mastery';
 import { SCHEDULE, planSession } from '../../engine/sessionPlanner';
+import { SttUnavailableError } from '../../services/speech/sttHelpers';
 import type {
   AttemptResult,
   Child,
@@ -184,9 +185,13 @@ export function createSessionController(
         return { ev: evaluate(word.word, transcripts, cfg), responseMs: now() - started };
       } catch (e) {
         if (e instanceof CancelSignal || e instanceof CalmSignal) throw e;
-        // No usable recogniser (or no permission): a grown-up helps for the rest of the session.
-        assistFallback = true;
-        set({ usingAssist: true });
+        // No recogniser at all: a grown-up helps for the rest of the session. Anything else
+        // (e.g. the offline model is still downloading, or a one-off recogniser error) only
+        // needs a grown-up for this word; the mic is tried again on the next word.
+        if (e instanceof SttUnavailableError) {
+          assistFallback = true;
+          set({ usingAssist: true });
+        }
       }
     }
     set({ phase: 'assist', cardState: 'idle', mood: 'idle', message: t.assistPrompt });
