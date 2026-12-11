@@ -52,7 +52,8 @@ function SessionRunner({ child, settings }: { child: Child; settings: ChildSetti
   }, []);
 
   const reader = child.ageBand === '6-10'; // 6–10: text and hints too. 1–5: spoken + pictured only.
-  const cardSize = height < 720 ? 'md' : 'lg';
+  // Big card only on tall screens, so the mascot, card, hint and mic never overlap.
+  const cardSize = height < 860 ? 'md' : 'lg';
   const assisting = ui.phase === 'assist';
 
   return (
@@ -72,9 +73,8 @@ function SessionRunner({ child, settings }: { child: Child; settings: ChildSetti
           </View>
         ) : null}
 
-        {/* Middle: the picture, with the mascot beside it. */}
-        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing(3) }}>
-          <Mascot mood={ui.mood} size={64} />
+        {/* Middle: the picture; under it the mouth tip, then the mascot with what is happening. */}
+        <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing(2) }}>
           {ui.card ? (
             <PictureCard
               card={ui.card}
@@ -85,15 +85,15 @@ function SessionRunner({ child, settings }: { child: Child; settings: ChildSetti
             />
           ) : null}
           {ui.mouthSound ? (
-            <View style={{ alignItems: 'center', gap: spacing(2) }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing(3) }}>
               <MouthGuide sound={ui.mouthSound} playing size={56} />
               {reader ? (
                 <Text
                   style={{
+                    flexShrink: 1,
                     fontFamily: font.body,
                     fontSize: font.size.md,
                     color: colors.text,
-                    textAlign: 'center',
                   }}
                 >
                   {t.mouthTip[ui.mouthSound]}
@@ -101,22 +101,26 @@ function SessionRunner({ child, settings }: { child: Child; settings: ChildSetti
               ) : null}
             </View>
           ) : null}
-          {/* Status line: visible for readers, always announced to screen readers. */}
-          <Text
-            accessibilityLiveRegion="polite"
-            style={
-              reader
-                ? {
-                    fontFamily: font.body,
-                    fontSize: font.size.lg,
-                    color: colors.text,
-                    textAlign: 'center',
-                  }
-                : { position: 'absolute', opacity: 0, height: 1, width: 1 }
-            }
-          >
-            {ui.message}
-          </Text>
+          {/* Status: the mascot shows the mood; readers also see the words. Always announced. */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing(2) }}>
+            <Mascot mood={ui.mood} size={48} />
+            <Text
+              accessibilityLiveRegion="polite"
+              style={
+                reader
+                  ? {
+                      flexShrink: 1,
+                      fontFamily: font.body,
+                      // Smaller while the mouth tip is also showing, so everything fits.
+                      fontSize: ui.mouthSound ? font.size.md : font.size.lg,
+                      color: colors.text,
+                    }
+                  : { position: 'absolute', opacity: 0, height: 1, width: 1 }
+              }
+            >
+              {ui.message}
+            </Text>
+          </View>
         </View>
 
         {/* Bottom: the mic is ALWAYS in this same spot. A grown-up's buttons sit just above it. */}
