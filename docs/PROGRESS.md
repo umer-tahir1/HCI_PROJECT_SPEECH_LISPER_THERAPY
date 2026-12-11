@@ -10,8 +10,8 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
-| 1 | Umer (finished by Abbas) | Done — committed locally, **not yet merged into `main`** | 12 / 12 | 100% | 2026-12-11 |
-| 2 | Haris | Waiting for Phase 1 | 0 / 6 | 0% | — |
+| 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
+| 2 | Haris | Not started | 0 / 6 | 0% | — |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
@@ -53,7 +53,9 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
 
-2026-12-11 · Abbas · Phase 1 finished: real Supabase checked (migrations 0001 + new 0002 grants applied; live test: sign up → profile row, create child + settings, session + attempt synced, signed-out and second parent see nothing — 5/5 pass); voice recognition checked on a phone by Abbas. Fixes: `0002_grants.sql` (table privileges for `authenticated`), speech uses any installed offline English model (en-GB if en-US missing) and asks Android to download one, a speech error now needs a grown-up for one word only (not the whole session), assist buttons wrap. Tests 115 pass, tsc + eslint clean · local commit
+2026-12-11 · Abbas · Phase 1 marked Done; `umer/phase-1` merged into `main` · see git log
+
+2026-12-11 · Abbas · Phase 1 finished: real Supabase checked (migrations 0001 + new 0002 grants applied; live test: sign up → profile row, create child + settings, session + attempt synced, signed-out and second parent see nothing — 5/5 pass); voice recognition checked on a phone by Abbas. Fixes: `0002_grants.sql` (table privileges for `authenticated`), speech uses any installed offline English model (en-GB if en-US missing) and asks Android to download one, a speech error now needs a grown-up for one word only (not the whole session), assist buttons wrap. Tests 115 pass, tsc + eslint clean · 5596d50
 2026-12-10 · Abbas · Dev build: `npx expo run:android` builds and installs on a Xiaomi (Android 13); Home with Play shows. Phone check on mocks: lisp/autism/both/general sessions run to Reward with different words, word counts and visuals; fast taps open Calm and "I am ready" resumes the same word; hold-to-stop exits. Fixes: Expo Go no longer crashes (MMKV and speech modules load only when present, `src/services/runtime.ts`), duplicate `app.json` plugins removed, `expo-dev-client` added, live Supabase test added · local commit
 
 2026-12-10 · Umer · Step 11 session screen: React-free controller (speak → listen → score → feedback → retry/help/next, Calm via silence or rapid taps, parent assist + fallback, press-and-hold exit, autosave per attempt, review words) + 24 end-to-end tests on mocks; Android bundle OK. Not yet run on a device · see git log
@@ -77,7 +79,7 @@ When you finish a phase, write here: what is done, what is not done or has known
 
 ### Phase 1 → Phase 2 (Umer started it, Abbas finished it — 2026-12-11)
 
-**Status.** All 12 steps are built. Everything is committed on `umer/phase-1` **locally only**: it is not yet merged into `main` or pushed. Merge and push before Phase 2 starts (CLAUDE.md: the next person starts from `main`).
+**Status.** All 12 steps are built. `umer/phase-1` is merged into `main` (2026-12-11). Phase 2 starts from `main`.
 
 **Done-when list (CLAUDE.md, Phase 1)**
 - [x] `npx expo run:android` builds; the app opens to Home with Play (Xiaomi, Android 13).
@@ -85,7 +87,7 @@ When you finish a phase, write here: what is done, what is not done or has known
 - [x] Calm and Reward: fast tapping opens Calm on the phone and "I am ready" goes back to the same word; finishing opens Reward with the summary. *Staying silent* opens Calm in the automated tests; it was not separately checked with the real microphone.
 - [x] Real Supabase: tables and RLS created, real services tested once (`__tests__/supabase.live.test.ts`, 5/5).
 - [x] Engine unit tests, `tsc` and `jest` pass (115 tests).
-- [ ] Pushed to `main` — not yet (see Status).
+- [x] Merged into `main`.
 
 **What you need to know**
 - **Run it:** mocks are on by default (`.env`: `EXPO_PUBLIC_USE_MOCKS=true`). Copy `.env.example` to `.env`. Supabase keys are shared privately.
