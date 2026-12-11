@@ -5,7 +5,7 @@ import { CHILD_IMAGES } from '../../src/components/child/images';
 import { BigButton, ScreenContainer } from '../../src/components/ui';
 import { LEVELS, getWord } from '../../src/content';
 import { TRACKS } from '../../src/config/tracks';
-import { ChildHeader, avatarEmoji, useSpokenIntro } from '../../src/features/child';
+import { ChildHeader, Avatar, useSpokenIntro } from '../../src/features/child';
 import {
   levelStates,
   masteredIds,
@@ -62,9 +62,7 @@ export default function Profile() {
     <ScreenContainer>
       <ChildHeader title="Me" />
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing(3) }}>
-        <Text style={{ fontSize: 96 }} accessibilityElementsHidden importantForAccessibility="no">
-          {avatarEmoji(child?.avatar)}
-        </Text>
+        <Avatar id={child?.avatar} size={120} />
         <Text
           accessibilityRole="header"
           style={{ fontFamily: font.heading, fontSize: font.size.xxl, color: colors.text }}

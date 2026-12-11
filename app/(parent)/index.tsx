@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 import { BigButton, ScreenContainer } from '../../src/components/ui';
-import { avatarEmoji } from '../../src/features/child';
+import { Avatar } from '../../src/features/child';
 import {
   BodyText,
   Disclaimer,
@@ -31,9 +31,7 @@ export default function Dashboard() {
         {child ? (
           <Section>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing(3) }}>
-              <Text style={{ fontSize: 40 }} importantForAccessibility="no">
-                {avatarEmoji(child.avatar)}
-              </Text>
+              <Avatar id={child.avatar} size={48} />
               <View style={{ flex: 1 }}>
                 <Text
                   style={{ fontFamily: font.heading, fontSize: font.size.lg, color: colors.text }}

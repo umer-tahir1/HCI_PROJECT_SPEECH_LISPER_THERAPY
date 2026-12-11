@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
 import { BreathingBubble } from '../../components/child';
 import { DEFAULT_BREATH_MS } from '../../components/child/BreathingBubble';
-import { BigButton, ScreenContainer } from '../../components/ui';
+import { BigButton, playSound, ScreenContainer } from '../../components/ui';
 import { Mascot } from '../../components/ui/Mascot';
 import { services } from '../../services';
 import { useSettingsStore } from '../../store/settingsStore';
@@ -32,6 +32,7 @@ export function CalmScreen() {
     const timers: ReturnType<typeof setTimeout>[] = [];
     // With sounds off the bubble and the words still guide the breathing, silently.
     const say = (text: string) => alive && soundOn && void services.tts.speak(text, { rate });
+    playSound('calm'); // one low, slow chime (silent when sounds are off)
     say(t.intro);
     for (let i = 0; i < GUIDED_BREATHS; i++) {
       timers.push(setTimeout(() => say(t.breatheIn), 2500 + i * DEFAULT_BREATH_MS));

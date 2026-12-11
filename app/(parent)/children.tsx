@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 import { BigButton, ScreenContainer } from '../../src/components/ui';
-import { avatarEmoji } from '../../src/features/child';
+import { Avatar } from '../../src/features/child';
 import { useOnboardingStore } from '../../src/features/onboarding';
 import { BodyText, ParentHeader, Section, TRACK_LABELS } from '../../src/features/parent';
 import { useChildStore } from '../../src/store/childStore';
@@ -22,9 +22,7 @@ export default function Children() {
           return (
             <Section key={c.id}>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing(3) }}>
-                <Text style={{ fontSize: 40 }} importantForAccessibility="no">
-                  {avatarEmoji(c.avatar)}
-                </Text>
+                <Avatar id={c.avatar} size={48} />
                 <View style={{ flex: 1 }}>
                   <Text
                     style={{ fontFamily: font.heading, fontSize: font.size.lg, color: colors.text }}

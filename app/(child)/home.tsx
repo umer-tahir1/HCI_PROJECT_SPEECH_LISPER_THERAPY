@@ -4,7 +4,7 @@ import { SproutGrowth, VisualSchedule } from '../../src/components/child';
 import { BigButton, ScreenContainer } from '../../src/components/ui';
 import { LEVELS } from '../../src/content';
 import { SCHEDULE } from '../../src/engine/sessionPlanner';
-import { avatarEmoji, useSpokenIntro } from '../../src/features/child';
+import { Avatar, useSpokenIntro } from '../../src/features/child';
 import {
   currentLevel,
   masteredIds,
@@ -37,9 +37,7 @@ export default function Home() {
   return (
     <ScreenContainer>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing(3) }}>
-        <Text style={{ fontSize: 44 }} accessibilityElementsHidden importantForAccessibility="no">
-          {avatarEmoji(child?.avatar)}
-        </Text>
+        <Avatar id={child?.avatar} size={56} />
         <Text
           accessibilityRole="header"
           numberOfLines={1}
@@ -107,7 +105,7 @@ export default function Home() {
           <View style={{ flex: 1 }}>
             <BigButton
               label="Me"
-              icon={<Text style={{ fontSize: font.size.lg }}>{avatarEmoji(child?.avatar)}</Text>}
+              icon={<Avatar id={child?.avatar} size={32} />}
               variant="soft"
               onPress={() => router.push('/(child)/profile')}
               accessibilityLabel="My page and stickers"

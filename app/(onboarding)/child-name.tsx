@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Text } from 'react-native';
 import { ChoiceTile } from '../../src/components/ui';
-import { avatarEmoji } from '../../src/features/child';
+import { avatarImage } from '../../src/features/child';
 import {
   Field,
   Notice,
@@ -67,7 +67,7 @@ export default function ChildName() {
           <ChoiceTile
             key={a.id}
             label={a.label}
-            emoji={avatarEmoji(a.id)}
+            image={avatarImage(a.id)}
             selected={draft.avatar === a.id}
             onPress={() => setAvatar(a.id)}
           />

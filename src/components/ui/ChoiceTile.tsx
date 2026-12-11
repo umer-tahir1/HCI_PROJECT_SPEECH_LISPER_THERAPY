@@ -1,6 +1,7 @@
 import { Image, Pressable, Text, View } from 'react-native';
 import { useTheme } from '../../theme';
 import type { ChoiceTileProps } from '../../types';
+import { playSound, tapFeel } from './feedback';
 
 /**
  * A big picture tile for one choice (age, track, favourite world…). The picked tile gets a
@@ -14,7 +15,11 @@ export function ChoiceTile({ label, image, emoji, selected, onPress }: ChoiceTil
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ selected }}
-      onPress={onPress}
+      onPress={() => {
+        if (!selected) playSound('tap');
+        tapFeel();
+        onPress();
+      }}
       style={({ pressed }) => ({
         flex: 1,
         minHeight: touch.child + 24,

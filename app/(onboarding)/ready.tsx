@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BigButton, Celebration, Mascot } from '../../src/components/ui';
-import { avatarEmoji } from '../../src/features/child';
+import { Avatar } from '../../src/features/child';
 import {
   buildChild,
   Notice,
@@ -75,9 +75,7 @@ export default function Ready() {
         ) : (
           <>
             <Mascot mood={state === 'done' ? 'cheer' : 'calm'} size={96} />
-            <Text style={{ fontSize: 88 }} importantForAccessibility="no">
-              {avatarEmoji(draft.avatar)}
-            </Text>
+            <Avatar id={draft.avatar} size={120} />
             {state === 'done' ? (
               <Text
                 accessibilityRole="header"
