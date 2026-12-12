@@ -55,7 +55,7 @@ Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done 
 
 2026-12-12 · Abbas · Voice setting now works (female/male Google voice stored on the phone, pitch fallback on other phones; tests); soft background music (looping music-box tune from make-sounds.mjs) in the child's world when Music is on: fades in/out, silent in sessions, Calm, the grown-up area and the background. Checked on phone with Zara. Phase 3 handoff note written · see git log
 
-2026-12-11 · Abbas · HCI sweep: contrast ≥4.5:1 in both palettes (lowest 4.64), no red/✗/buzzer, all touchables labelled; tested 1.3× text + Reduce Motion on phone (0 moving pixels). Fixes: Me screen scrolls, button labels stay one line, smaller session card with large text, add-a-child returns to Home so the grown-up area locks again, calibration wording. · see git log
+2026-12-12 · Abbas · HCI sweep: contrast ≥4.5:1 in both palettes (lowest 4.64), no red/✗/buzzer, all touchables labelled; tested 1.3× text + Reduce Motion on phone (0 moving pixels). Fixes: Me screen scrolls, button labels stay one line, smaller session card with large text, add-a-child returns to Home so the grown-up area locks again, calibration wording. · see git log
 
 2026-12-11 · Abbas · Phase 3 step 4: live on real Supabase (USE_MOCKS=false): sign-up → onboarding (Ali, 1-5, autism) → session → reward → dashboard, all rows checked in Supabase; offline (Wi-Fi + data off) reload, session and reward work, synced ~20 s after reconnect; second child Zara (lisp) bright with lisp words; fixes: sparkles moved off titles, no Back on Privacy after sign-up · see git log
 
