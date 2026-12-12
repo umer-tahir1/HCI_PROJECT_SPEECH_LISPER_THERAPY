@@ -12,7 +12,7 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
 | 2 | Haris (done by Abbas) | Done — on `haris/phase-2`, **not yet merged into `main`** | 6 / 6 | 100% | 2026-12-11 |
-| 3 | Abbas | In progress — on `abbas/phase-3` | 5 / 6 | 83% | — |
+| 3 | Abbas | In progress — on `abbas/phase-3`, only the release (step 6) is left | 5 / 6 | 83% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
@@ -52,6 +52,8 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-12 · Abbas · Voice setting now works (female/male Google voice stored on the phone, pitch fallback on other phones; tests); soft background music (looping music-box tune from make-sounds.mjs) in the child's world when Music is on: fades in/out, silent in sessions, Calm, the grown-up area and the background. Checked on phone with Zara. Phase 3 handoff note written · see git log
 
 2026-12-11 · Abbas · HCI sweep: contrast ≥4.5:1 in both palettes (lowest 4.64), no red/✗/buzzer, all touchables labelled; tested 1.3× text + Reduce Motion on phone (0 moving pixels). Fixes: Me screen scrolls, button labels stay one line, smaller session card with large text, add-a-child returns to Home so the grown-up area locks again, calibration wording. · see git log
 
@@ -161,3 +163,46 @@ When you finish a phase, write here: what is done, what is not done or has known
 - `src/services/mocks/index.ts`: the mock lisp child opens level 3 too, so the mock level data follows the real rules.
 - Tests: `__tests__/session.test.ts` now uses the full library instead of the 13 starter words.
 - No contract (`src/types/*`, `tracks.ts`, content API, theme API, routes, props) was changed.
+
+### Phase 3 status for the team (Abbas — 2026-12-12)
+
+**Status.** Steps 1–5 are built, tested on a Xiaomi phone (Android 13) and pushed on `abbas/phase-3`. **Step 6 (APK build on 2 phones + demo rehearsal) is not done yet**: the team reviews the branch first. Nothing is merged into `main` yet. When the team agrees: merge `haris/phase-2` into `main` first, then `abbas/phase-3`.
+
+**Done-when list (CLAUDE.md, Phase 3)**
+- [x] Sign up → onboard (Ali, 1-5, autism) → session → reward → parent dashboard with real data in Supabase (rows checked: profile, child, settings, sessions, attempts, word and level progress).
+- [x] A second child on the Lisp track (Zara) gets lisp words and thresholds and the bright UI.
+- [x] Works offline after login (Wi-Fi and data off: reload, session, reward) and syncs about 20 s after reconnecting.
+- [x] HCI checklist on every screen: contrast ≥ 4.5:1 in both palettes (lowest 4.64), no red/✗/buzzer, every touchable has a label and role, large phone text (1.3×) fits, Reduce Motion makes the app still.
+- [ ] APK installed on 2 phones and the demo runs. *(step 6, waiting for the team review)*
+- [x] `tsc`, `eslint` and `jest` pass (166 tests, 5 live tests skipped). [ ] Pushed to `main` (after review).
+
+**How to run this branch**
+- `git clone` / `git checkout abbas/phase-3`, `npm install`, copy `.env.example` to `.env` and fill in the Supabase URL and anon key (shared privately, never commit `.env`).
+- Real backend: `EXPO_PUBLIC_USE_MOCKS=false`. Real microphone: `EXPO_PUBLIC_REAL_SPEECH=true`. Mocks still work with `USE_MOCKS=true`.
+- A dev build is needed (`npx expo run:android`, see the Phase 1 notes for the Windows ninja/JDK fix), then `npx expo start --dev-client`.
+- Supabase test account: `soundsprout.test1@example.com` with children Ali (autism, 1-5), Zara (lisp, 6-10) and Sam (both, 6-10). Ask Abbas for the password. "Confirm email" is off in the Supabase project, so new sign-ups go straight in. The test account can be deleted before the real demo.
+
+**What is where**
+- Auth: `app/(auth)/*`, shared pieces in `src/features/onboarding/AuthUi.tsx` and `validate.ts` (kind tips, never red).
+- Onboarding: `app/(onboarding)/*` + `src/features/onboarding/` (`steps.ts` order and defaults, `onboardingStore.ts`, `strings.ts` for every text and spoken line, `OnboardingUi.tsx` frame with dots, Back, "Hear it again"). "Add a child" in the grown-up Children screen reuses it without privacy and gate intro.
+- Look and feel: `src/components/ui/*`. Sounds: `assets/sounds/` made by `node scripts/make-sounds.mjs` (soft sine chimes and the music loop, no files from the internet). Pictures and animal avatars: `node scripts/fetch-cards.mjs` (Fluent Emoji 3D, MIT). `src/components/ui/feedback.ts` has `playSound` (respects Sounds) and `tapFeel` (haptics only on full animation).
+- Music: `src/features/child/useBackgroundMusic.ts`, used once in `app/(child)/_layout.tsx`.
+- Voice setting: `src/services/speech/voices.ts` picks a Google voice by name (female `en-us-x-sfg…`, male `en-us-x-iom…`, offline voices first); other speech engines get a higher/lower pitch instead.
+
+**Decisions to know about**
+- **No Lottie files:** the team agreed to animate the Fluent 3D pictures with reanimated instead (Mascot moods, Celebration uses fast-confetti, sparkles when motion is reduced). Lottie is installed if someone wants to add files later.
+- **Music** is off by default for the autism and both tracks (`src/services/defaultSettings.ts`) and on for lisp and general. It never plays while the microphone listens.
+- `baselineVolume` from calibration is saved but nothing uses it yet (the spec only asks for saving it). If microphone permission is refused, the child is set to "Grown-up decides".
+
+**Known issues**
+- Dev build only: many quick reloads can make Supabase drop the login (the refresh token gets used twice); just sign in again. Expo's grey dev button covers the grown-ups button corner; it is not in a release build.
+- Metro warns about require cycles `services/index → speech/stt|tts → settingsStore → services/index`. Harmless (the store is read only when speaking or listening).
+- `src/components/child/LevelMap.tsx` has a stray local space edit on Abbas's PC that is intentionally not committed.
+
+**Earlier-phase files changed in Phase 3 (kept small):**
+- `app/(parent)/children.tsx`: "Add a child" button (starts onboarding in add mode). `app/(parent)/index.tsx`, `app/(child)/home.tsx`, `app/(child)/profile.tsx`: 3D avatar pictures; Me screen scrolls with large text.
+- `app/(child)/reward.tsx`: confetti Celebration. `src/features/calm/CalmScreen.tsx`: soft calm chime at the start. `app/(child)/_layout.tsx`: background music hook.
+- `src/features/session/SessionScreen.tsx`: smaller card when the phone uses large text.
+- `src/features/child/avatar.ts` (+ new `AvatarPicture.tsx`): avatar pictures. `src/services/speech/tts.ts` (+ new `voices.ts`): uses the Voice setting; the `TtsService` contract is unchanged.
+- `scripts/fetch-cards.mjs`: extra pictures (mouth guide, mascot badges) and animal avatars.
+- No contract (`src/types/*`, `tracks.ts`, content API, theme API, routes, component props) was changed.
