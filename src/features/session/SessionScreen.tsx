@@ -25,7 +25,7 @@ import { useSession } from './useSession';
 function SessionRunner({ child, settings }: { child: Child; settings: ChildSettings }) {
   const router = useRouter();
   const { colors, font, spacing } = useTheme();
-  const { height } = useWindowDimensions();
+  const { height, fontScale } = useWindowDimensions();
   const setLastSummary = useSessionStore((s) => s.setLastSummary);
 
   const session = useSession({
@@ -55,7 +55,10 @@ function SessionRunner({ child, settings }: { child: Child; settings: ChildSetti
   // Big card only on tall screens, so the mascot, card, hint and mic never overlap.
   const assisting = ui.phase === 'assist';
   // The grown-up's three buttons need room too: the card is a size smaller while they show.
-  const cardSize = height < 860 ? (assisting ? 'sm' : 'md') : assisting ? 'md' : 'lg';
+  // Smaller card on short phones, while the grown-up buttons show, and with large phone text
+  // (the words under the card take more room), so nothing overlaps.
+  const roomy = height >= 860 && fontScale <= 1.15;
+  const cardSize = roomy ? (assisting ? 'md' : 'lg') : assisting || fontScale > 1.15 ? 'sm' : 'md';
 
   return (
     <ScreenContainer background={ui.phase === 'break' ? 'calm' : 'default'}>

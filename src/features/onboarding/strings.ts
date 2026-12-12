@@ -131,8 +131,8 @@ export const ONBOARDING = {
   },
   calibration: {
     title: 'Let us hear the room',
-    say: 'Let us hear the room. Tap start, then stay quiet for three seconds.',
-    body: 'Tap start, then stay quiet for 3 seconds. This helps Sprout hear your child clearly.',
+    say: 'Let us hear the room. Tap the microphone, then stay quiet for three seconds.',
+    body: 'Tap the microphone, then stay quiet for 3 seconds. This helps Sprout hear your child clearly.',
     start: 'Tap the microphone',
     listening: 'Listening… shhh',
     done: 'All set! Sprout knows how quiet this room is.',

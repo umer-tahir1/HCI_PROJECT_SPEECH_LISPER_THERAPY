@@ -48,7 +48,7 @@ export function BigButton({
         {
           minHeight,
           minWidth: touch.min,
-          paddingHorizontal: spacing(6),
+          paddingHorizontal: size === 'md' ? spacing(4) : spacing(6),
           borderRadius: radius.lg,
           backgroundColor: bg,
           borderWidth: variant === 'soft' ? 2 : 0,
@@ -70,7 +70,16 @@ export function BigButton({
     >
       {icon ? <View>{icon}</View> : null}
       {label ? (
-        <Text style={{ color: fg, fontFamily: font.heading, fontSize: font.size.lg }}>{label}</Text>
+        // One line only: with large phone text the label shrinks a little instead of
+        // breaking in the middle of a word.
+        <Text
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          minimumFontScale={0.6}
+          style={{ flexShrink: 1, color: fg, fontFamily: font.heading, fontSize: font.size.lg }}
+        >
+          {label}
+        </Text>
       ) : null}
     </AnimatedPressable>
   );

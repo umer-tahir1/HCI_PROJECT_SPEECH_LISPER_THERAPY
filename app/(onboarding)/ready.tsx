@@ -31,6 +31,7 @@ export default function Ready() {
   const router = useRouter();
   const { colors, font, spacing } = useTheme();
   const draft = useOnboardingStore((s) => s.draft);
+  const mode = useOnboardingStore((s) => s.mode);
   const [state, setState] = useState<'saving' | 'done' | 'failed'>('saving');
   const [tip, setTip] = useState<string | null>(null);
   const name = draft.name.trim() || 'Your child';
@@ -101,7 +102,10 @@ export default function Ready() {
           size="xl"
           onPress={() => {
             services.tts.stop();
-            router.replace('/(child)/home' as Href);
+            // Adding a child started in the grown-up area: go back to the Home underneath, so
+            // the grown-up area closes and locks again (back must not reopen it without the gate).
+            if (mode === 'add') router.dismissTo('/(child)/home' as Href);
+            else router.replace('/(child)/home' as Href);
           }}
           accessibilityLabel={R.start}
         />
