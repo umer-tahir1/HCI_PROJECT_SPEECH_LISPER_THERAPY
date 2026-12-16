@@ -1,9 +1,11 @@
 import { Redirect, Stack } from 'expo-router';
+import { useBackgroundMusic } from '../../src/features/child';
 import { useAuthStore } from '../../src/store/authStore';
 
 export default function ChildLayout() {
   const ready = useAuthStore((s) => s.ready);
   const userId = useAuthStore((s) => s.userId);
+  useBackgroundMusic(); // soft music when "Music" is on (not in sessions or Calm)
   if (ready && !userId) return <Redirect href="/(onboarding)/splash" />;
 
   return (

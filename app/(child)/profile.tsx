@@ -1,11 +1,11 @@
 import { useRouter } from 'expo-router';
-import { Image, Text, View } from 'react-native';
+import { Image, ScrollView, Text, View } from 'react-native';
 import { SproutGrowth } from '../../src/components/child';
 import { CHILD_IMAGES } from '../../src/components/child/images';
 import { BigButton, ScreenContainer } from '../../src/components/ui';
 import { LEVELS, getWord } from '../../src/content';
 import { TRACKS } from '../../src/config/tracks';
-import { ChildHeader, avatarEmoji, useSpokenIntro } from '../../src/features/child';
+import { ChildHeader, Avatar, useSpokenIntro } from '../../src/features/child';
 import {
   levelStates,
   masteredIds,
@@ -61,10 +61,18 @@ export default function Profile() {
   return (
     <ScreenContainer>
       <ChildHeader title="Me" />
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing(3) }}>
-        <Text style={{ fontSize: 96 }} accessibilityElementsHidden importantForAccessibility="no">
-          {avatarEmoji(child?.avatar)}
-        </Text>
+      {/* Scrolls when the phone uses large text, so the button never covers anything. */}
+      <ScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: spacing(3),
+          paddingVertical: spacing(3),
+        }}
+      >
+        <Avatar id={child?.avatar} size={104} />
         <Text
           accessibilityRole="header"
           style={{ fontFamily: font.heading, fontSize: font.size.xxl, color: colors.text }}
@@ -76,7 +84,7 @@ export default function Profile() {
           {tile(CHILD_IMAGES.star, stars, stars === 1 ? 'star' : 'stars')}
           {tile(CHILD_IMAGES.gift, won, won === 1 ? 'sticker' : 'stickers')}
         </View>
-      </View>
+      </ScrollView>
       <View style={{ paddingBottom: spacing(4) }}>
         <BigButton
           label="My stickers"

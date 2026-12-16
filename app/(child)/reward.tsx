@@ -3,7 +3,7 @@ import { Image, ScrollView, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SproutGrowth, StarBurst, StickerTile } from '../../src/components/child';
 import { CHILD_IMAGES } from '../../src/components/child/images';
-import { BigButton, ScreenContainer } from '../../src/components/ui';
+import { BigButton, Celebration, ScreenContainer } from '../../src/components/ui';
 import { getWord } from '../../src/content';
 import { useSpokenIntro } from '../../src/features/child';
 import { masteredIds, rewardView, useChildProgress } from '../../src/features/rewards';
@@ -119,6 +119,7 @@ export default function Reward() {
           accessibilityLabel="Back to home"
         />
       </View>
+      <Celebration visible intensity="big" />
     </ScreenContainer>
   );
 }

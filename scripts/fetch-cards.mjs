@@ -196,6 +196,28 @@ export const EXTRAS = {
   sprout3: 'Tulip',
   sprout4: 'Sunflower',
   sprout5: 'Blossom',
+  // Mascot mood badges and mouth-guide faces (Phase 3)
+  thought: 'Thought balloon',
+  zzz: 'Zzz',
+  heart: 'Blue heart',
+  teeth: 'Beaming face with smiling eyes',
+  tongue: 'Face with tongue',
+  bee: 'Honeybee',
+  snake: 'Snake',
+};
+
+/** Animal friends the parent picks in onboarding (ids match Child.avatar). */
+export const AVATARS = {
+  fox: 'Fox',
+  panda: 'Panda',
+  owl: 'Owl',
+  bunny: 'Rabbit face',
+  cat: 'Cat face',
+  dog: 'Dog face',
+  bear: 'Bear',
+  lion: 'Lion',
+  frog: 'Frog',
+  koala: 'Koala',
 };
 
 /** People and body-part emoji have skin tones; we use the Default (neutral yellow) one. */
@@ -247,6 +269,7 @@ async function main() {
   const failed = [
     ...(await fetchAll('cards', CARDS, force)),
     ...(await fetchAll('rewards', EXTRAS, force)),
+    ...(await fetchAll('avatars', AVATARS, force)),
   ];
   if (failed.length) {
     console.error(`fetch-cards: could not download: ${failed.join(', ')}`);

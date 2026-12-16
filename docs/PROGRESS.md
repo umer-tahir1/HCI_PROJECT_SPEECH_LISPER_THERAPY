@@ -3,7 +3,7 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **67%**
+## Overall: **94%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
@@ -11,8 +11,8 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
-| 2 | Haris (done by Abbas) | Done — on `haris/phase-2`, **not yet merged into `main`** | 6 / 6 | 100% | 2026-12-11 |
-| 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
+| 2 | Haris (done by Abbas) | Done — merged into `main` | 6 / 6 | 100% | 2026-12-11 |
+| 3 | Abbas | Development done and merged into `main` (team approved); only the release (step 6) is left | 5 / 6 | 83% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
@@ -41,17 +41,31 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 - [x] 6. Tests (rewards + content integrity)
 
 ## Phase 3 — Abbas: Onboarding, look & feel, real backend, release
-- [ ] 1. Auth screens (sign-up, sign-in, forgot-password)
-- [ ] 2. Onboarding (11 screens + store/steps/strings)
-- [ ] 3. Design system polish (Mascot, MouthGuide, Celebration, AnimatedBackground, ChoiceTile, upgraded components, assets)
-- [ ] 4. Go live on real Supabase + offline test
-- [ ] 5. Final HCI sweep on every screen
+- [x] 1. Auth screens (sign-up, sign-in, forgot-password)
+- [x] 2. Onboarding (11 screens + store/steps/strings)
+- [x] 3. Design system polish (Mascot, MouthGuide, Celebration, AnimatedBackground, ChoiceTile, upgraded components, assets)
+- [x] 4. Go live on real Supabase + offline test
+- [x] 5. Final HCI sweep on every screen
 - [ ] 6. Release: APK on 2 phones + demo rehearsal
 
 ---
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-16 · Abbas · Team approved the review: `haris/phase-2` merged into `main`, then `abbas/phase-3`. Step 6 (APK + demo) still to do · see git log
+
+2026-12-12 · Abbas · Voice setting now works (female/male Google voice stored on the phone, pitch fallback on other phones; tests); soft background music (looping music-box tune from make-sounds.mjs) in the child's world when Music is on: fades in/out, silent in sessions, Calm, the grown-up area and the background. Checked on phone with Zara. Phase 3 handoff note written · see git log
+
+2026-12-12 · Abbas · HCI sweep: contrast ≥4.5:1 in both palettes (lowest 4.64), no red/✗/buzzer, all touchables labelled; tested 1.3× text + Reduce Motion on phone (0 moving pixels). Fixes: Me screen scrolls, button labels stay one line, smaller session card with large text, add-a-child returns to Home so the grown-up area locks again, calibration wording. · see git log
+
+2026-12-11 · Abbas · Phase 3 step 4: live on real Supabase (USE_MOCKS=false): sign-up → onboarding (Ali, 1-5, autism) → session → reward → dashboard, all rows checked in Supabase; offline (Wi-Fi + data off) reload, session and reward work, synced ~20 s after reconnect; second child Zara (lisp) bright with lisp words; fixes: sparkles moved off titles, no Back on Privacy after sign-up · see git log
+
+2026-12-11 · Abbas · Phase 3 step 3: animated Mascot (6 moods + badges), MouthGuide (s snake / z bee / th tongue), confetti Celebration, floating AnimatedBackground, squishy BigButton + light haptics, PictureCard state animations, mic invite ring, restyled ParentalGate, 3D animal avatars, soft generated sounds (scripts/make-sounds.mjs); all respect motion and sound settings; checked on phone · see git log
+
+2026-12-11 · Abbas · Phase 3 step 2: onboarding (splash, welcome, privacy, child name + animal, age, track, sensory from track defaults, interests, mic calibration, gate intro, ready saves the child); Add a child in the grown-up area; checked on phone with Ali (autism) and Zara (lisp) · see git log
+
+2026-12-11 · Abbas · Phase 3 step 1: sign-up, sign-in and forgot-password screens with kind tips (no red), next-key flow, show/hide password; checked on phone · see git log
 
 2026-12-11 · Abbas · Phase 2 HCI sweep: Home button 88 dp for ages 1-5, spoken intros and Calm voice respect Sounds off, whole-number chart scale; sign out checked; handoff note written · see git log
 
@@ -123,14 +137,14 @@ When you finish a phase, write here: what is done, what is not done or has known
 
 ### Phase 2 → Phase 3 (Haris's phase, done by Abbas — 2026-12-11)
 
-**Status.** All 6 steps are built, tested and pushed on `haris/phase-2`. It is **not merged into `main` yet**: the team decided to merge Phase 2 only when it is finished and approved.
+**Status.** All 6 steps are built, tested and pushed on `haris/phase-2`, and merged into `main` on 2026-12-16 after the team approved it.
 
 **Done-when list (CLAUDE.md, Phase 2)** — all checked on a Xiaomi phone (Android 13) with the dev build, on mocks with the scripted child:
 - [x] Home → Play → session → Reward works; the sticker book and level map update. Lisp child (Mia) and autism child (Ali): Ali's 2nd session turned *dog* and *ball* into stickers and opened level 2; both showed in the sticker book and on the map.
 - [x] Calm-Down Mode opens from a session (fast taps) and "I am ready" returns to the same session.
 - [x] The dashboard shows mock stats. Soft colours and "Grown-up decides" changed the next session on the phone; voice speed, adaptive off and grown-up mode are also covered by `__tests__/settingsEffect.test.ts`.
 - [x] HCI checklist (§7) swept on every Phase 2 screen (see notes below).
-- [x] `tsc`, `eslint` and `jest` pass (145 tests, 5 live tests skipped). [ ] Merged into `main` — waiting for approval.
+- [x] `tsc`, `eslint` and `jest` pass (145 tests, 5 live tests skipped). [x] Merged into `main` (2026-12-16, after team approval).
 
 **What is where**
 - Content: `src/content/*` (152 words, 10 categories, 10 levels), pictures in `assets/cards/` and `assets/rewards/`, both from `node scripts/fetch-cards.mjs` (Microsoft Fluent Emoji 3D, MIT). To add a word: add it to `CARDS` in the script, run it, then add it to `words.ts`, `images.ts` and a level.
@@ -151,3 +165,46 @@ When you finish a phase, write here: what is done, what is not done or has known
 - `src/services/mocks/index.ts`: the mock lisp child opens level 3 too, so the mock level data follows the real rules.
 - Tests: `__tests__/session.test.ts` now uses the full library instead of the 13 starter words.
 - No contract (`src/types/*`, `tracks.ts`, content API, theme API, routes, props) was changed.
+
+### Phase 3 status for the team (Abbas — 2026-12-12)
+
+**Status.** Steps 1–5 are built, tested on a Xiaomi phone (Android 13) and pushed on `abbas/phase-3`. **Step 6 (APK build on 2 phones + demo rehearsal) is not done yet**: the team reviews the branch first. The team reviewed it and on 2026-12-16 `haris/phase-2` was merged into `main`, then `abbas/phase-3`.
+
+**Done-when list (CLAUDE.md, Phase 3)**
+- [x] Sign up → onboard (Ali, 1-5, autism) → session → reward → parent dashboard with real data in Supabase (rows checked: profile, child, settings, sessions, attempts, word and level progress).
+- [x] A second child on the Lisp track (Zara) gets lisp words and thresholds and the bright UI.
+- [x] Works offline after login (Wi-Fi and data off: reload, session, reward) and syncs about 20 s after reconnecting.
+- [x] HCI checklist on every screen: contrast ≥ 4.5:1 in both palettes (lowest 4.64), no red/✗/buzzer, every touchable has a label and role, large phone text (1.3×) fits, Reduce Motion makes the app still.
+- [ ] APK installed on 2 phones and the demo runs. *(step 6, waiting for the team review)*
+- [x] `tsc`, `eslint` and `jest` pass (166 tests, 5 live tests skipped). [x] Merged into `main` (2026-12-16).
+
+**How to run this branch**
+- `git clone` / `git checkout abbas/phase-3`, `npm install`, copy `.env.example` to `.env` and fill in the Supabase URL and anon key (shared privately, never commit `.env`).
+- Real backend: `EXPO_PUBLIC_USE_MOCKS=false`. Real microphone: `EXPO_PUBLIC_REAL_SPEECH=true`. Mocks still work with `USE_MOCKS=true`.
+- A dev build is needed (`npx expo run:android`, see the Phase 1 notes for the Windows ninja/JDK fix), then `npx expo start --dev-client`.
+- Supabase test account: `soundsprout.test1@example.com` with children Ali (autism, 1-5), Zara (lisp, 6-10) and Sam (both, 6-10). Ask Abbas for the password. "Confirm email" is off in the Supabase project, so new sign-ups go straight in. The test account can be deleted before the real demo.
+
+**What is where**
+- Auth: `app/(auth)/*`, shared pieces in `src/features/onboarding/AuthUi.tsx` and `validate.ts` (kind tips, never red).
+- Onboarding: `app/(onboarding)/*` + `src/features/onboarding/` (`steps.ts` order and defaults, `onboardingStore.ts`, `strings.ts` for every text and spoken line, `OnboardingUi.tsx` frame with dots, Back, "Hear it again"). "Add a child" in the grown-up Children screen reuses it without privacy and gate intro.
+- Look and feel: `src/components/ui/*`. Sounds: `assets/sounds/` made by `node scripts/make-sounds.mjs` (soft sine chimes and the music loop, no files from the internet). Pictures and animal avatars: `node scripts/fetch-cards.mjs` (Fluent Emoji 3D, MIT). `src/components/ui/feedback.ts` has `playSound` (respects Sounds) and `tapFeel` (haptics only on full animation).
+- Music: `src/features/child/useBackgroundMusic.ts`, used once in `app/(child)/_layout.tsx`.
+- Voice setting: `src/services/speech/voices.ts` picks a Google voice by name (female `en-us-x-sfg…`, male `en-us-x-iom…`, offline voices first); other speech engines get a higher/lower pitch instead.
+
+**Decisions to know about**
+- **No Lottie files:** the team agreed to animate the Fluent 3D pictures with reanimated instead (Mascot moods, Celebration uses fast-confetti, sparkles when motion is reduced). Lottie is installed if someone wants to add files later.
+- **Music** is off by default for the autism and both tracks (`src/services/defaultSettings.ts`) and on for lisp and general. It never plays while the microphone listens.
+- `baselineVolume` from calibration is saved but nothing uses it yet (the spec only asks for saving it). If microphone permission is refused, the child is set to "Grown-up decides".
+
+**Known issues**
+- Dev build only: many quick reloads can make Supabase drop the login (the refresh token gets used twice); just sign in again. Expo's grey dev button covers the grown-ups button corner; it is not in a release build.
+- Metro warns about require cycles `services/index → speech/stt|tts → settingsStore → services/index`. Harmless (the store is read only when speaking or listening).
+- `src/components/child/LevelMap.tsx` has a stray local space edit on Abbas's PC that is intentionally not committed.
+
+**Earlier-phase files changed in Phase 3 (kept small):**
+- `app/(parent)/children.tsx`: "Add a child" button (starts onboarding in add mode). `app/(parent)/index.tsx`, `app/(child)/home.tsx`, `app/(child)/profile.tsx`: 3D avatar pictures; Me screen scrolls with large text.
+- `app/(child)/reward.tsx`: confetti Celebration. `src/features/calm/CalmScreen.tsx`: soft calm chime at the start. `app/(child)/_layout.tsx`: background music hook.
+- `src/features/session/SessionScreen.tsx`: smaller card when the phone uses large text.
+- `src/features/child/avatar.ts` (+ new `AvatarPicture.tsx`): avatar pictures. `src/services/speech/tts.ts` (+ new `voices.ts`): uses the Voice setting; the `TtsService` contract is unchanged.
+- `scripts/fetch-cards.mjs`: extra pictures (mouth guide, mascot badges) and animal avatars.
+- No contract (`src/types/*`, `tracks.ts`, content API, theme API, routes, component props) was changed.

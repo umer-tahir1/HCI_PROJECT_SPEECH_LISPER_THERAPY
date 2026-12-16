@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import { Text, View } from 'react-native';
+import { Image, Text, View } from 'react-native';
 import { useTheme } from '../../theme';
 import type { ParentalGateProps } from '../../types';
 import { BigButton } from './BigButton';
 import { makeGateQuestion } from './parentalGateQuestion';
 
+const LOCK = require('../../../assets/rewards/locked.png');
+
 // Simple adult question. Wrong answers just show a calm message and a new question.
 export function ParentalGate({ onPass, onCancel }: ParentalGateProps) {
-  const { colors, font, spacing } = useTheme();
+  const { colors, font, radius, spacing } = useTheme();
   const [q, setQ] = useState(() => makeGateQuestion());
   const [missed, setMissed] = useState(false);
 
@@ -31,6 +33,12 @@ export function ParentalGate({ onPass, onCancel }: ParentalGateProps) {
         backgroundColor: colors.background,
       }}
     >
+      <Image
+        source={LOCK}
+        style={{ width: 88, height: 88 }}
+        resizeMode="contain"
+        accessible={false}
+      />
       <Text
         accessibilityRole="header"
         style={{ fontFamily: font.heading, fontSize: font.size.xl, color: colors.text }}
@@ -40,14 +48,42 @@ export function ParentalGate({ onPass, onCancel }: ParentalGateProps) {
       <Text style={{ fontFamily: font.body, fontSize: font.size.md, color: colors.textMuted }}>
         Please answer to continue.
       </Text>
-      <Text
-        accessibilityLabel={`Question: ${q.prompt.replace('×', 'times').replace('=', 'equals')}`}
-        style={{ fontFamily: font.heading, fontSize: font.size.xxl, color: colors.text }}
+      <View
+        style={{
+          paddingVertical: spacing(4),
+          paddingHorizontal: spacing(8),
+          borderRadius: radius.lg,
+          borderWidth: 2,
+          borderColor: colors.border,
+          backgroundColor: colors.surface,
+        }}
       >
-        {q.prompt}
-      </Text>
+        <Text
+          accessibilityLabel={`Question: ${q.prompt.replace('×', 'times').replace('=', 'equals')}`}
+          style={{
+            fontFamily: font.heading,
+            fontSize: font.size.xxl,
+            lineHeight: font.size.xxl * 1.25,
+            color: colors.text,
+          }}
+        >
+          {q.prompt}
+        </Text>
+      </View>
       {missed ? (
-        <Text style={{ fontFamily: font.body, fontSize: font.size.md, color: colors.textMuted }}>
+        <Text
+          accessibilityLiveRegion="polite"
+          style={{
+            fontFamily: font.body,
+            fontSize: font.size.md,
+            color: colors.text,
+            backgroundColor: colors.gentle,
+            paddingVertical: spacing(2),
+            paddingHorizontal: spacing(4),
+            borderRadius: radius.md,
+            overflow: 'hidden',
+          }}
+        >
           Not quite. Here is a new one.
         </Text>
       ) : null}

@@ -9,3 +9,4 @@ export { MouthGuide } from './MouthGuide';
 export { ParentalGate } from './ParentalGate';
 export { Celebration } from './Celebration';
 export { ScreenContainer } from './ScreenContainer';
+export { playSound, tapFeel, type SoundName } from './feedback';
