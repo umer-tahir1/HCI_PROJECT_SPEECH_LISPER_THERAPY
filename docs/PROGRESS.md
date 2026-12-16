@@ -11,8 +11,8 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
-| 2 | Haris (done by Abbas) | Done — on `haris/phase-2`, **not yet merged into `main`** | 6 / 6 | 100% | 2026-12-11 |
-| 3 | Abbas | In progress — on `abbas/phase-3`, only the release (step 6) is left | 5 / 6 | 83% | — |
+| 2 | Haris (done by Abbas) | Done — merged into `main` | 6 / 6 | 100% | 2026-12-11 |
+| 3 | Abbas | Development done and merged into `main` (team approved); only the release (step 6) is left | 5 / 6 | 83% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
@@ -52,6 +52,8 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-16 · Abbas · Team approved the review: `haris/phase-2` merged into `main`, then `abbas/phase-3`. Step 6 (APK + demo) still to do · see git log
 
 2026-12-12 · Abbas · Voice setting now works (female/male Google voice stored on the phone, pitch fallback on other phones; tests); soft background music (looping music-box tune from make-sounds.mjs) in the child's world when Music is on: fades in/out, silent in sessions, Calm, the grown-up area and the background. Checked on phone with Zara. Phase 3 handoff note written · see git log
 
@@ -135,14 +137,14 @@ When you finish a phase, write here: what is done, what is not done or has known
 
 ### Phase 2 → Phase 3 (Haris's phase, done by Abbas — 2026-12-11)
 
-**Status.** All 6 steps are built, tested and pushed on `haris/phase-2`. It is **not merged into `main` yet**: the team decided to merge Phase 2 only when it is finished and approved.
+**Status.** All 6 steps are built, tested and pushed on `haris/phase-2`, and merged into `main` on 2026-12-16 after the team approved it.
 
 **Done-when list (CLAUDE.md, Phase 2)** — all checked on a Xiaomi phone (Android 13) with the dev build, on mocks with the scripted child:
 - [x] Home → Play → session → Reward works; the sticker book and level map update. Lisp child (Mia) and autism child (Ali): Ali's 2nd session turned *dog* and *ball* into stickers and opened level 2; both showed in the sticker book and on the map.
 - [x] Calm-Down Mode opens from a session (fast taps) and "I am ready" returns to the same session.
 - [x] The dashboard shows mock stats. Soft colours and "Grown-up decides" changed the next session on the phone; voice speed, adaptive off and grown-up mode are also covered by `__tests__/settingsEffect.test.ts`.
 - [x] HCI checklist (§7) swept on every Phase 2 screen (see notes below).
-- [x] `tsc`, `eslint` and `jest` pass (145 tests, 5 live tests skipped). [ ] Merged into `main` — waiting for approval.
+- [x] `tsc`, `eslint` and `jest` pass (145 tests, 5 live tests skipped). [x] Merged into `main` (2026-12-16, after team approval).
 
 **What is where**
 - Content: `src/content/*` (152 words, 10 categories, 10 levels), pictures in `assets/cards/` and `assets/rewards/`, both from `node scripts/fetch-cards.mjs` (Microsoft Fluent Emoji 3D, MIT). To add a word: add it to `CARDS` in the script, run it, then add it to `words.ts`, `images.ts` and a level.
@@ -166,7 +168,7 @@ When you finish a phase, write here: what is done, what is not done or has known
 
 ### Phase 3 status for the team (Abbas — 2026-12-12)
 
-**Status.** Steps 1–5 are built, tested on a Xiaomi phone (Android 13) and pushed on `abbas/phase-3`. **Step 6 (APK build on 2 phones + demo rehearsal) is not done yet**: the team reviews the branch first. Nothing is merged into `main` yet. When the team agrees: merge `haris/phase-2` into `main` first, then `abbas/phase-3`.
+**Status.** Steps 1–5 are built, tested on a Xiaomi phone (Android 13) and pushed on `abbas/phase-3`. **Step 6 (APK build on 2 phones + demo rehearsal) is not done yet**: the team reviews the branch first. The team reviewed it and on 2026-12-16 `haris/phase-2` was merged into `main`, then `abbas/phase-3`.
 
 **Done-when list (CLAUDE.md, Phase 3)**
 - [x] Sign up → onboard (Ali, 1-5, autism) → session → reward → parent dashboard with real data in Supabase (rows checked: profile, child, settings, sessions, attempts, word and level progress).
@@ -174,7 +176,7 @@ When you finish a phase, write here: what is done, what is not done or has known
 - [x] Works offline after login (Wi-Fi and data off: reload, session, reward) and syncs about 20 s after reconnecting.
 - [x] HCI checklist on every screen: contrast ≥ 4.5:1 in both palettes (lowest 4.64), no red/✗/buzzer, every touchable has a label and role, large phone text (1.3×) fits, Reduce Motion makes the app still.
 - [ ] APK installed on 2 phones and the demo runs. *(step 6, waiting for the team review)*
-- [x] `tsc`, `eslint` and `jest` pass (166 tests, 5 live tests skipped). [ ] Pushed to `main` (after review).
+- [x] `tsc`, `eslint` and `jest` pass (166 tests, 5 live tests skipped). [x] Merged into `main` (2026-12-16).
 
 **How to run this branch**
 - `git clone` / `git checkout abbas/phase-3`, `npm install`, copy `.env.example` to `.env` and fill in the Supabase URL and anon key (shared privately, never commit `.env`).
