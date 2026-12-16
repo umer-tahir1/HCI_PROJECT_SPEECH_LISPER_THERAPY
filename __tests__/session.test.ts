@@ -1,3 +1,4 @@
+import { LEVELS, getWord } from '../src/content';
 import { getTrackConfig } from '../src/config/tracks';
 import { createSessionController, type SessionUi } from '../src/features/session/controller';
 import {
@@ -164,10 +165,8 @@ describe('a full session on mocks', () => {
         .filter(Boolean)
         .map((c) => c!.id),
     );
-    expect([...lispWords].every((id) => ['sun', 'bus', 'sock'].includes(id))).toBe(true);
-    expect(
-      [...autismWords].some((id) => ['apple', 'banana', 'cat', 'dog', 'ball', 'car'].includes(id)),
-    ).toBe(true);
+    expect([...lispWords].every((id) => getWord(id).targetSounds.length > 0)).toBe(true);
+    expect([...autismWords].every((id) => LEVELS[0].wordIds.includes(id))).toBe(true);
     // autism plans fewer words than the lisp-style plans would (5 vs 8 per session), and never repeats.
     expect(autismWords.size).toBeLessThanOrEqual(getTrackConfig('autism').wordsPerSession);
   });
@@ -312,7 +311,7 @@ describe('parent assist mode and fallbacks', () => {
     const run = ctrl.start();
     await waitFor(() => ctrl.getUi().phase === 'assist', 'assist fallback');
     expect(ctrl.getUi().usingAssist).toBe(true);
-    for (let i = 0; i < 20 && !t.events.finished; i++) {
+    for (let i = 0; i < 80 && !t.events.finished; i++) {
       if (ctrl.getUi().phase === 'assist') ctrl.assistAnswer('close');
       await tick();
     }

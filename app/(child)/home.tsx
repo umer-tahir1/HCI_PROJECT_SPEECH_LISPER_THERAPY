@@ -1,18 +1,53 @@
 import { useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
+import { SproutGrowth, VisualSchedule } from '../../src/components/child';
 import { BigButton, ScreenContainer } from '../../src/components/ui';
+import { LEVELS } from '../../src/content';
+import { SCHEDULE } from '../../src/engine/sessionPlanner';
+import { avatarEmoji, useSpokenIntro } from '../../src/features/child';
+import {
+  currentLevel,
+  masteredIds,
+  sproutStage,
+  useChildProgress,
+  wordsToNextStage,
+} from '../../src/features/rewards';
 import { useChildStore } from '../../src/store/childStore';
 import { useTheme } from '../../src/theme';
 
-// PLACEHOLDER (Phase 1). Phase 2 replaces this with the real Home. Keep the same route.
+/**
+ * The child's start screen. Three choices only (Hick's Law): Play (biggest, at the bottom
+ * for the thumb), the level map and "Me". The grown-ups' button sits apart at the top.
+ */
 export default function Home() {
   const router = useRouter();
-  const { colors, font, spacing } = useTheme();
-  const { activeChild, children, setActiveChild } = useChildStore();
+  const { colors, font, radius, spacing } = useTheme();
+  const child = useChildStore((s) => s.activeChild);
+  const progress = useChildProgress(child?.id);
+
+  const mastered = masteredIds(progress.words).size;
+  const level = currentLevel(progress.levels);
+  const levelDef = LEVELS.find((l) => l.level === level);
+  const reader = child?.ageBand === '6-10';
+  const toGrow = wordsToNextStage(mastered);
+
+  // Ages 1-5 cannot read yet: say what to do.
+  useSpokenIntro(child && !reader ? `Hi ${child.name}! Tap the big Play button to start.` : null);
 
   return (
     <ScreenContainer>
-      <View style={{ flexDirection: 'row', justifyContent: 'flex-end' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing(3) }}>
+        <Text style={{ fontSize: 44 }} accessibilityElementsHidden importantForAccessibility="no">
+          {avatarEmoji(child?.avatar)}
+        </Text>
+        <Text
+          accessibilityRole="header"
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          style={{ flex: 1, fontFamily: font.heading, fontSize: font.size.xl, color: colors.text }}
+        >
+          {child ? `Hi ${child.name}!` : 'Hi!'}
+        </Text>
         <BigButton
           icon={<Text style={{ fontSize: font.size.lg }}>👪</Text>}
           size="md"
@@ -22,35 +57,36 @@ export default function Home() {
         />
       </View>
 
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing(4) }}>
-        <Text style={{ fontFamily: font.heading, fontSize: font.size.xxl, color: colors.text }}>
-          {activeChild ? `Hi ${activeChild.name}!` : 'Hi!'}
-        </Text>
-        {/* Dev-only: pick which mock child to play as (Phase 2 builds the real switcher). */}
-        {__DEV__ ? (
-          <View
-            style={{
-              flexDirection: 'row',
-              flexWrap: 'wrap',
-              gap: spacing(2),
-              justifyContent: 'center',
-            }}
-          >
-            {children.map((c) => (
-              <BigButton
-                key={c.id}
-                label={`${c.name} · ${c.track}`}
-                size="md"
-                variant={c.id === activeChild?.id ? 'secondary' : 'soft'}
-                onPress={() => setActiveChild(c.id)}
-                accessibilityLabel={`Play as ${c.name}, ${c.track} track`}
-              />
-            ))}
-          </View>
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing(3) }}>
+        <SproutGrowth stage={sproutStage(mastered)} />
+        {reader && progress.loaded ? (
+          <Text style={{ fontFamily: font.body, fontSize: font.size.md, color: colors.textMuted }}>
+            {toGrow > 0
+              ? `${toGrow} more ${toGrow === 1 ? 'word' : 'words'} to help Sprout grow`
+              : 'Sprout is in full bloom!'}
+          </Text>
         ) : null}
+        {levelDef ? (
+          <Text style={{ fontFamily: font.heading, fontSize: font.size.lg, color: colors.text }}>
+            Level {level} · {levelDef.title}
+          </Text>
+        ) : null}
+        {/* What a session looks like, so there are no surprises. */}
+        <View
+          style={{
+            alignSelf: 'stretch',
+            padding: spacing(2),
+            borderRadius: radius.lg,
+            backgroundColor: colors.surface,
+            borderWidth: 2,
+            borderColor: colors.border,
+          }}
+        >
+          <VisualSchedule steps={SCHEDULE} current={-1} />
+        </View>
       </View>
 
-      <View style={{ paddingBottom: spacing(6) }}>
+      <View style={{ gap: spacing(3), paddingBottom: spacing(4) }}>
         <BigButton
           label="Play"
           icon={<Text style={{ fontSize: font.size.xl }}>▶️</Text>}
@@ -58,6 +94,26 @@ export default function Home() {
           onPress={() => router.push('/(child)/session')}
           accessibilityLabel="Play"
         />
+        <View style={{ flexDirection: 'row', gap: spacing(3) }}>
+          <View style={{ flex: 1 }}>
+            <BigButton
+              label="Levels"
+              icon={<Text style={{ fontSize: font.size.lg }}>🗺️</Text>}
+              variant="soft"
+              onPress={() => router.push('/(child)/levels')}
+              accessibilityLabel="Level map"
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <BigButton
+              label="Me"
+              icon={<Text style={{ fontSize: font.size.lg }}>{avatarEmoji(child?.avatar)}</Text>}
+              variant="soft"
+              onPress={() => router.push('/(child)/profile')}
+              accessibilityLabel="My page and stickers"
+            />
+          </View>
+        </View>
       </View>
     </ScreenContainer>
   );

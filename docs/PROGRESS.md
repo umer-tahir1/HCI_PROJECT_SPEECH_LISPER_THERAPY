@@ -3,7 +3,7 @@
 > **Update this file as you go.** Tick a box as soon as a step is finished, recalculate the percentages, add a line to the **Work log**, and include the change in your next push.
 > The steps match the **Build** lists in `CLAUDE.md`.
 
-## Overall: **33%**
+## Overall: **67%**
 
 How to calculate it: each phase is worth 33.3% of the project, and each step inside a phase is an equal share of that phase.
 Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
@@ -11,7 +11,7 @@ Overall = (Phase 1 % + Phase 2 % + Phase 3 %) ÷ 3, rounded to a whole number.
 | Phase | Who | Status | Steps done | Phase % | Finished on |
 |---|---|---|---|---|---|
 | 1 | Umer (finished by Abbas) | Done | 12 / 12 | 100% | 2026-12-11 |
-| 2 | Haris | Not started | 0 / 6 | 0% | — |
+| 2 | Haris (done by Abbas) | Done — on `haris/phase-2`, **not yet merged into `main`** | 6 / 6 | 100% | 2026-12-11 |
 | 3 | Abbas | Waiting for Phase 2 | 0 / 6 | 0% | — |
 
 Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
@@ -33,12 +33,12 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 - [x] 12. Navigation: redirect logic, layouts, Home placeholder with Play
 
 ## Phase 2 — Haris: Child world, content, rewards, calm, parent area
-- [ ] 1. Full content library (fetch-cards script, images, words, categories, 10 levels)
-- [ ] 2. Child components (VisualSchedule, LevelNode, LevelMap, StickerTile, SproutGrowth, StarBurst, BreathingBubble, StatCard)
-- [ ] 3. Rewards logic (stars, stickers, Sprout growth, level unlocks)
-- [ ] 4. Child screens (home, levels, stickers, profile, reward, calm)
-- [ ] 5. Parent area (dashboard, children, child detail, settings, account)
-- [ ] 6. Tests (rewards + content integrity)
+- [x] 1. Full content library (fetch-cards script, images, words, categories, 10 levels)
+- [x] 2. Child components (VisualSchedule, LevelNode, LevelMap, StickerTile, SproutGrowth, StarBurst, BreathingBubble, StatCard)
+- [x] 3. Rewards logic (stars, stickers, Sprout growth, level unlocks)
+- [x] 4. Child screens (home, levels, stickers, profile, reward, calm)
+- [x] 5. Parent area (dashboard, children, child detail, settings, account)
+- [x] 6. Tests (rewards + content integrity)
 
 ## Phase 3 — Abbas: Onboarding, look & feel, real backend, release
 - [ ] 1. Auth screens (sign-up, sign-in, forgot-password)
@@ -52,6 +52,22 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
+
+2026-12-11 · Abbas · Phase 2 HCI sweep: Home button 88 dp for ages 1-5, spoken intros and Calm voice respect Sounds off, whole-number chart scale; sign out checked; handoff note written · see git log
+
+2026-12-11 · Abbas · Phase 2 step 6 tests: content integrity (every level word exists with an image file, lisp words contain s/z/th, enough words per level on every track, 10 levels/categories), rewards (13), parent dashboard helpers (6), settings changed in the parent area reach the next session (3). 145 pass · see git log
+
+2026-12-11 · Abbas · Phase 2 step 5 parent area (behind the gate): dashboard (headline, stat cards, said-clearly meters per sound with 'not practised yet', 7-day minutes bar chart with tap-to-read, disclaimer), children (play as / details), child/[id] (stats, mastered words, words to practise), settings (every ChildSettings field, track change and reset with confirm steps), account (privacy, disclaimer, sign out with confirm). Checked on phone: soft colours + grown-up decides carried into the next session; Ali (autism) session -> new stickers + level 2 -> sticker book and level map updated; track change and reset. Session screen: card shrinks while the grown-up buttons show · see git log
+
+2026-12-11 · Abbas · Phase 2 step 4 child screens: Home (Sprout, level, schedule preview, 3 choices: Play / Levels / Me, grown-ups button, spoken greeting for ages 1-5), Levels (garden path map, tap a level to see its words, Play on the current one), Me (avatar, name, Sprout, stars, stickers), Stickers (book by category, 3 per row, grey word on locked ones), Reward (praise, StarBurst, Sprout grows, new stickers, level opened, all spoken), Calm (src/features/calm: breathing bubble with spoken breaths, I am ready goes back). Checked on phone with Mia: Home -> Play -> session -> Reward, fast taps -> Calm -> back to the same session. Mock lisp child now opens level 3 consistently (mocks/index.ts) · see git log
+
+2026-12-11 · Abbas · Phase 2 step 3 rewards logic (src/features/rewards): Sprout stage from mastered words (0/3/8/15/25/40), sticker book pages per category for the child's track, level map states (level 1 always open), total stars, kind praise, rewardView for the Reward screen (spoken summary), useChildProgress hook; 13 tests · see git log
+
+2026-12-11 · Abbas · Phase 2 step 2 child components: VisualSchedule (pictures, current step outlined), LevelNode/LevelMap (garden path by stage, locks, stars), StickerTile (silhouette until won), SproutGrowth (6 stages, grows with animateTo), StarBurst (stars pop in; fade or still when motion is reduced/off), BreathingBubble (4 s in / 4 s out), StatCard; reward pictures in assets/rewards via fetch-cards. Session screen (Phase 1 file): mascot beside the status line and medium card on phones under 860 dp so nothing overlaps · see git log
+
+2026-12-11 · Abbas · Phase 2 step 1 content library: fetch-cards.mjs downloads 152 Fluent Emoji 3D cards (MIT); words.ts (152 words, 10 categories, s/z/th tagged), categories.ts, levels.ts (10 levels seed/sprout/bloom, 8+ words per list), images.ts; content integrity tests; checked on phone (Mia's lisp session shows new cards) · see git log
+
+2026-12-11 · Abbas · Phase 2 started (Abbas is doing Haris's phase), branch `haris/phase-2` created from `main` · see git log
 
 2026-12-11 · Abbas · Phase 1 marked Done; `umer/phase-1` merged into `main` · see git log
 
@@ -105,5 +121,33 @@ When you finish a phase, write here: what is done, what is not done or has known
 
 **Earlier-phase files changed while finishing Phase 1:** `src/services/speech/stt.ts`, `src/services/speech/sttHelpers.ts`, `src/services/local/kv.ts`, `src/services/runtime.ts` (new), `src/features/session/controller.ts`, `src/features/session/SessionScreen.tsx`, `app.json`, `package.json`, `supabase/migrations/0002_grants.sql` (new), tests in `__tests__/`. No contract (types, tracks, content API, theme API, routes, props) was changed.
 
-### Phase 2 → Phase 3 (Haris writes)
-_Not yet._
+### Phase 2 → Phase 3 (Haris's phase, done by Abbas — 2026-12-11)
+
+**Status.** All 6 steps are built, tested and pushed on `haris/phase-2`. It is **not merged into `main` yet**: the team decided to merge Phase 2 only when it is finished and approved.
+
+**Done-when list (CLAUDE.md, Phase 2)** — all checked on a Xiaomi phone (Android 13) with the dev build, on mocks with the scripted child:
+- [x] Home → Play → session → Reward works; the sticker book and level map update. Lisp child (Mia) and autism child (Ali): Ali's 2nd session turned *dog* and *ball* into stickers and opened level 2; both showed in the sticker book and on the map.
+- [x] Calm-Down Mode opens from a session (fast taps) and "I am ready" returns to the same session.
+- [x] The dashboard shows mock stats. Soft colours and "Grown-up decides" changed the next session on the phone; voice speed, adaptive off and grown-up mode are also covered by `__tests__/settingsEffect.test.ts`.
+- [x] HCI checklist (§7) swept on every Phase 2 screen (see notes below).
+- [x] `tsc`, `eslint` and `jest` pass (145 tests, 5 live tests skipped). [ ] Merged into `main` — waiting for approval.
+
+**What is where**
+- Content: `src/content/*` (152 words, 10 categories, 10 levels), pictures in `assets/cards/` and `assets/rewards/`, both from `node scripts/fetch-cards.mjs` (Microsoft Fluent Emoji 3D, MIT). To add a word: add it to `CARDS` in the script, run it, then add it to `words.ts`, `images.ts` and a level.
+- Child world: `src/components/child/*`, `src/features/rewards/` (Sprout stage = mastered words 0/3/8/15/25/40; stickers = mastered words), `src/features/calm/`, `src/features/child/` (shared header, spoken intros, avatar emoji), screens in `app/(child)/`.
+- Parent area: `src/features/parent/` + `app/(parent)/*`, behind the Parental Gate. Settings edit the playing child, or another child via `?childId=`.
+
+**For Phase 3 (Abbas)**
+- **Avatars:** `src/features/child/avatar.ts` maps avatar ids to emoji for now. When `assets/avatars/` exists, only that file needs to change.
+- **Adding a child** is not in the parent area: the Children screen says it happens in onboarding.
+- **Voice setting:** Settings saves `voice` (female/male), but `src/services/speech/tts.ts` does not use it yet (it was not used in Phase 1 either). Pick a matching voice there.
+- **Mascot:** still the Phase 1 placeholder. In the session it now sits next to the status text (small).
+- **Level map and Hick's Law:** the map can show up to 10 open levels. Only the current one is highlighted and has Play; the rest only show their words and stars.
+- **Real microphone:** for testing on mocks set `EXPO_PUBLIC_REAL_SPEECH=false` (scripted child). It is back to `true` in my `.env`.
+- **Dev build only:** Expo's grey floating dev button sits over the top-right corner (the grown-ups button). It does not exist in a release build.
+
+**Earlier-phase files changed in Phase 2 (kept small):**
+- `src/features/session/SessionScreen.tsx`: mascot beside the status line, mouth picture beside its tip, smaller card on phones under 860 dp and while the grown-up buttons show, so nothing overlaps.
+- `src/services/mocks/index.ts`: the mock lisp child opens level 3 too, so the mock level data follows the real rules.
+- Tests: `__tests__/session.test.ts` now uses the full library instead of the 13 starter words.
+- No contract (`src/types/*`, `tracks.ts`, content API, theme API, routes, props) was changed.
