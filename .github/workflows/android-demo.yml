@@ -1,0 +1,60 @@
+name: Android demo APK
+on:
+  push:
+    branches: [release/android-demo]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      EXPO_PUBLIC_USE_MOCKS: 'true'
+      EXPO_PUBLIC_REAL_SPEECH: 'true'
+      NODE_ENV: production
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0' 'ndk;27.1.12297006' 'cmake;3.30.5'
+      - run: npm ci --include=dev
+      - run: npx expo prebuild --platform android --no-install
+      - name: Build standalone phone and emulator APK
+        working-directory: android
+        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a,x86_64 --max-workers=2
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SoundSprout-offline-demo
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+  smoke:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SoundSprout-offline-demo
+      - name: Enable emulator acceleration
+        run: sudo chmod 666 /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          script: |
+            adb install app-release.apk
+            adb shell am start -W -n com.soundsprout.app/.MainActivity
+            sleep 20
+            adb shell pidof com.soundsprout.app
+            adb shell dumpsys activity activities | grep -E '(mResumedActivity|topResumedActivity).*com.soundsprout.app'
+            test -z "$(adb logcat -b crash -d -s AndroidRuntime:E | grep 'Process: com.soundsprout.app' || true)"
