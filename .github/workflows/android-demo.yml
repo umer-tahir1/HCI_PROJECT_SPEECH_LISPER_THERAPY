@@ -24,7 +24,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.30.5"'
       - run: npm ci --include=dev
       - run: npx expo prebuild --platform android --no-install
       - name: Build standalone phone and emulator APK
