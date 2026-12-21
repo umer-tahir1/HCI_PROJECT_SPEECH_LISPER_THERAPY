@@ -105,12 +105,13 @@ export function PictureCard({
   }));
   const frameStyle = useAnimatedStyle(() => ({ opacity: glow.value }));
   let wordOffset = 0;
-  const syllableLabels = card.syllables.map((syllable) => {
+  const syllableLabels: string[] = [];
+  for (const syllable of card.syllables) {
     const start = wordOffset;
     if (card.word[wordOffset] === ' ') wordOffset += 1;
     wordOffset += syllable.length;
-    return card.word.slice(start, wordOffset);
-  });
+    syllableLabels.push(card.word.slice(start, wordOffset));
+  }
   // No red anywhere: "close" and "retry" both use the gentle yellow.
   const borderColor =
     state === 'listening'
