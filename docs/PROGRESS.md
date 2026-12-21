@@ -53,6 +53,9 @@ Status values: `Not started` · `In progress` · `Done` · `Waiting for Phase N`
 ## Work log
 Newest at the top. One line per push: `YYYY-MM-DD HH:MM · who · what was done · commit hash`
 
+2026-12-22 · Interactive practice update. Added 20 illustrated words, Market Morning and Travel Treasures (levels 11–12), spoken word previews on the level map, and card entry and success animations with reduced-motion support. Added a phone-width web layout and `npm run web`. All 172 tests passed against local Supabase, including progress writes for levels 11 and 12. Apply `0003_extend_levels.sql` to the team's hosted database before deploying this update there. The earlier APK predates these additions.
+2026-12-22 · Android offline demo APK built from release/android-demo with mock data and real speech enabled. GitHub Actions installed and launched it on an Android 15 emulator and verified the app stayed in the foreground with no reported AndroidRuntime crash. [Build and emulator results](https://github.com/umer-tahir1/HCI_PROJECT_SPEECH_LISPER_THERAPY/actions/runs/50871897816). Live-backend APK, installation on two physical phones and the full demo rehearsal remain open.
+2026-12-21 · Release check on main at 954fe36. TypeScript and ESLint passed. Jest passed 166 tests and skipped 5 live tests. Android production JS and assets exported successfully. The signed APK, two-phone installation and demo rehearsal remain open.
 2026-12-16 · Abbas · Team approved the review: `haris/phase-2` merged into `main`, then `abbas/phase-3`. Step 6 (APK + demo) still to do · see git log
 
 2026-12-12 · Abbas · Voice setting now works (female/male Google voice stored on the phone, pitch fallback on other phones; tests); soft background music (looping music-box tune from make-sounds.mjs) in the child's world when Music is on: fades in/out, silent in sessions, Calm, the grown-up area and the background. Checked on phone with Zara. Phase 3 handoff note written · see git log
@@ -175,7 +178,7 @@ When you finish a phase, write here: what is done, what is not done or has known
 - [x] A second child on the Lisp track (Zara) gets lisp words and thresholds and the bright UI.
 - [x] Works offline after login (Wi-Fi and data off: reload, session, reward) and syncs about 20 s after reconnecting.
 - [x] HCI checklist on every screen: contrast ≥ 4.5:1 in both palettes (lowest 4.64), no red/✗/buzzer, every touchable has a label and role, large phone text (1.3×) fits, Reduce Motion makes the app still.
-- [ ] APK installed on 2 phones and the demo runs. *(step 6, waiting for the team review)*
+- [ ] APK installed on 2 phones and the demo runs. *(step 6; team review approved December 16)*
 - [x] `tsc`, `eslint` and `jest` pass (166 tests, 5 live tests skipped). [x] Merged into `main` (2026-12-16).
 
 **How to run this branch**

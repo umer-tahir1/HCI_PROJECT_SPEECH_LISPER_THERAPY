@@ -1,6 +1,27 @@
 // Word-card pictures: Microsoft Fluent Emoji 3D (MIT license), downloaded by
 // scripts/fetch-cards.mjs. One entry per word id.
 export const IMAGES = {
+  chestnut: require('../../assets/cards/chestnut.png'),
+  pretzel: require('../../assets/cards/pretzel.png'),
+  icecube: require('../../assets/cards/icecube.png'),
+  softserve: require('../../assets/cards/softserve.png'),
+  salt: require('../../assets/cards/salt.png'),
+  chopsticks: require('../../assets/cards/chopsticks.png'),
+  sweetpotato: require('../../assets/cards/sweetpotato.png'),
+  custard: require('../../assets/cards/custard.png'),
+  waffle: require('../../assets/cards/waffle.png'),
+  melon: require('../../assets/cards/melon.png'),
+  compass: require('../../assets/cards/compass.png'),
+  suitcase: require('../../assets/cards/suitcase.png'),
+  satellite: require('../../assets/cards/satellite.png'),
+  taxi: require('../../assets/cards/taxi.png'),
+  ski: require('../../assets/cards/ski.png'),
+  skate: require('../../assets/cards/skate.png'),
+  spaceship: require('../../assets/cards/spaceship.png'),
+  sail: require('../../assets/cards/sail.png'),
+  canoe: require('../../assets/cards/canoe.png'),
+  tram: require('../../assets/cards/tram.png'),
+
   accordion: require('../../assets/cards/accordion.png'),
   ambulance: require('../../assets/cards/ambulance.png'),
   apple: require('../../assets/cards/apple.png'),

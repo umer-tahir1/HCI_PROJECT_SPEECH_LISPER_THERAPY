@@ -107,7 +107,7 @@ describe('stickers', () => {
 describe('level map', () => {
   it('fills in missing levels as locked, with level 1 open', () => {
     const states = levelStates(LEVELS, []);
-    expect(states).toHaveLength(10);
+    expect(states).toHaveLength(LEVELS.length);
     expect(states[0].unlocked).toBe(true);
     expect(states.slice(1).every((s) => !s.unlocked)).toBe(true);
   });

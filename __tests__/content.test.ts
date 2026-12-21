@@ -21,8 +21,8 @@ const ALL_CATEGORIES: CategoryId[] = [
 const HAS_TARGET_SOUND = /s|z|th|c[eiy]|x/;
 
 describe('content library', () => {
-  it('has 10 levels, numbered 1-10, across seed / sprout / bloom', () => {
-    expect(LEVELS.map((l) => l.level)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  it('has 12 levels, numbered 1-12, across seed / sprout / bloom', () => {
+    expect(LEVELS.map((l) => l.level)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     expect(LEVELS.slice(0, 3).every((l) => l.stage === 'seed')).toBe(true);
     expect(LEVELS.slice(3, 7).every((l) => l.stage === 'sprout')).toBe(true);
     expect(LEVELS.slice(7).every((l) => l.stage === 'bloom')).toBe(true);
@@ -111,7 +111,7 @@ describe('content library', () => {
     expect(getLevelWords(1, 'both').map((w) => w.id)).toEqual(LEVELS[0].lispWordIds);
     expect(getLevelWords(1, 'autism').map((w) => w.id)).toEqual(LEVELS[0].wordIds);
     expect(getLevelWords(1, 'general').map((w) => w.id)).toEqual(LEVELS[0].wordIds);
-    expect(getLevelWords(11, 'lisp')).toEqual([]);
+    expect(getLevelWords(13, 'lisp')).toEqual([]);
   });
 
   it('getWord throws for unknown ids', () => {

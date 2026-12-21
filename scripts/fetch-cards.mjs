@@ -23,6 +23,27 @@ const ASSETS = join(dirname(fileURLToPath(import.meta.url)), '..', 'assets');
 
 /** card id (file name) -> Fluent emoji folder name */
 export const CARDS = {
+  chestnut: 'Chestnut',
+  pretzel: 'Pretzel',
+  icecube: 'Ice',
+  softserve: 'Soft ice cream',
+  salt: 'Salt',
+  chopsticks: 'Chopsticks',
+  sweetpotato: 'Roasted sweet potato',
+  custard: 'Custard',
+  waffle: 'Waffle',
+  melon: 'Melon',
+  compass: 'Compass',
+  suitcase: 'Luggage',
+  satellite: 'Satellite',
+  taxi: 'Taxi',
+  ski: 'Skis',
+  skate: 'Ice skate',
+  spaceship: 'Rocket',
+  sail: 'Sailboat',
+  canoe: 'Canoe',
+  tram: 'Tram',
+
   accordion: 'Accordion',
   ambulance: 'Ambulance',
   apple: 'Red apple',

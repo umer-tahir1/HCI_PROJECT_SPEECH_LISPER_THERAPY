@@ -5,6 +5,7 @@ import Animated, {
   Easing,
   useAnimatedStyle,
   useSharedValue,
+  withDelay,
   withRepeat,
   withSequence,
   withSpring,
@@ -37,6 +38,25 @@ export function PictureCard({
   const scale = useSharedValue(1);
   const tilt = useSharedValue(0);
   const glow = useSharedValue(1);
+
+  const slide = useSharedValue(0);
+  useEffect(() => {
+    cancelAnimation(slide);
+    slide.value = motion.enabled && !motion.reduced ? -box : 0;
+    slide.value = withTiming(0, { duration: 280 });
+    return () => cancelAnimation(slide);
+  }, [card.id, motion.enabled, motion.reduced, slide, box]);
+
+  const departure = useSharedValue(0);
+  useEffect(() => {
+    if (state === 'success' && motion.enabled && !motion.reduced) {
+      departure.value = withDelay(380, withTiming(box * 1.7, { duration: 340 }));
+      return () => {
+        cancelAnimation(departure);
+        departure.value = 0;
+      };
+    }
+  }, [state, motion.enabled, motion.reduced, departure, box]);
 
   // Each state has its own small, kind movement and sound. Nothing shakes "no".
   useEffect(() => {
@@ -77,9 +97,20 @@ export function PictureCard({
   }, [state, motion.enabled, motion.reduced, scale, tilt, glow]);
 
   const moveStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: scale.value }, { rotate: `${tilt.value}deg` }],
+    transform: [
+      { translateX: slide.value + departure.value },
+      { scale: scale.value },
+      { rotate: `${tilt.value}deg` },
+    ],
   }));
   const frameStyle = useAnimatedStyle(() => ({ opacity: glow.value }));
+  let wordOffset = 0;
+  const syllableLabels = card.syllables.map((syllable) => {
+    const start = wordOffset;
+    if (card.word[wordOffset] === ' ') wordOffset += 1;
+    wordOffset += syllable.length;
+    return card.word.slice(start, wordOffset);
+  });
   // No red anywhere: "close" and "retry" both use the gentle yellow.
   const borderColor =
     state === 'listening'
@@ -127,7 +158,7 @@ export function PictureCard({
         <Image source={card.image} style={{ width: box, height: box }} resizeMode="contain" />
         {showWord ? (
           <View style={{ flexDirection: 'row', marginTop: spacing(2) }}>
-            {card.syllables.map((syl, i) => (
+            {syllableLabels.map((syl, i) => (
               <Text
                 key={`${syl}-${i}`}
                 style={{

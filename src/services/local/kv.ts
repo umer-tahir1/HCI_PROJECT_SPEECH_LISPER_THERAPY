@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import type { createMMKV as CreateMMKV } from 'react-native-mmkv';
 import { hasMmkv } from '../runtime';
 
@@ -34,7 +35,7 @@ export function createMemoryKV(): KV {
 /** MMKV on a dev build or APK. In Expo Go (no MMKV native module) it falls back to memory. */
 export function createMmkvKV(id = 'soundsprout'): KV {
   // Loaded here, not at import, so a missing native module cannot crash the app at startup.
-  if (!hasMmkv()) {
+  if (Platform.OS !== 'web' && !hasMmkv()) {
     console.warn(
       `MMKV is not in this app (Expo Go). "${id}" is kept in memory only (resets on reload).`,
     );

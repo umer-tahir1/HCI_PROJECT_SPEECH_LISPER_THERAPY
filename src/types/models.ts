@@ -45,7 +45,7 @@ export interface WordCard {
   word: string; // 'elephant'
   syllables: string[]; // ['el','e','phant']
   category: CategoryId;
-  level: number; // 1..10
+  level: number; // one-based level number
   targetSounds: TargetSound[]; // [] if none
   image: number; // require('...png') result
 }

@@ -1,8 +1,8 @@
 import type { LevelDef } from '../types';
 
 /**
- * 10 levels, easy to hard: seed (1-3) short words, sprout (4-7) blends and two syllables,
- * bloom (8-10) long words.
+ * 12 levels, easy to hard: seed (1-3) short words, sprout (4-7) blends and two syllables,
+ * bloom (8-12) long words.
  * - wordIds (autism, general): the level's everyday words plus its first two s / z / th words.
  * - lispWordIds (lisp, both): 8 words with s, z or th.
  */
@@ -194,5 +194,50 @@ export const LEVELS: LevelDef[] = [
       'microscope',
       'telescope',
     ],
+  },
+  {
+    level: 11,
+    stage: 'bloom',
+    title: 'Market Morning',
+    wordIds: [
+      'chestnut',
+      'pretzel',
+      'icecube',
+      'softserve',
+      'salt',
+      'chopsticks',
+      'sweetpotato',
+      'custard',
+      'waffle',
+      'melon',
+    ],
+    lispWordIds: [
+      'chestnut',
+      'pretzel',
+      'icecube',
+      'softserve',
+      'salt',
+      'chopsticks',
+      'sweetpotato',
+      'custard',
+    ],
+  },
+  {
+    level: 12,
+    stage: 'bloom',
+    title: 'Travel Treasures',
+    wordIds: [
+      'compass',
+      'suitcase',
+      'satellite',
+      'taxi',
+      'ski',
+      'skate',
+      'spaceship',
+      'sail',
+      'canoe',
+      'tram',
+    ],
+    lispWordIds: ['compass', 'suitcase', 'satellite', 'taxi', 'ski', 'skate', 'spaceship', 'sail'],
   },
 ];
