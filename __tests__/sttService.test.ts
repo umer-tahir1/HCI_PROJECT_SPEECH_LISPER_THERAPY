@@ -71,7 +71,7 @@ describe('stt.listen', () => {
     let done = false;
     void stt.listen({ targetWord: 'sun', timeoutMs: 6000 }).then(() => (done = true));
     await settle();
-    await jest.advanceTimersByTimeAsync(8000);
+    await jest.advanceTimersByTimeAsync(10000);
     expect(done).toBe(true);
     expect(mockNative.abort).toHaveBeenCalled();
   });
@@ -80,7 +80,7 @@ describe('stt.listen', () => {
     const first = stt.listen({ targetWord: 'sun' });
     await settle();
     stt.stop();
-    await jest.advanceTimersByTimeAsync(2000);
+    await jest.advanceTimersByTimeAsync(4000);
     await first;
     const second = stt.listen({ targetWord: 'sock' });
     await settle();

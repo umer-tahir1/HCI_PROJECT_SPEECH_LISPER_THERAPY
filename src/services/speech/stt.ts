@@ -20,6 +20,7 @@ import {
 const LANGUAGE = 'en-US'; // preferred; any installed English model is used if this one is missing
 const ON_DEVICE_SERVICE = 'com.google.android.as'; // Google's on-device recogniser on Android
 const VOLUME_INTERVAL_MS = 100;
+const STOP_GRACE_MS = 3000; // time for a slow phone to give its final result after a stop
 const volumeListeners = new Set<(v: number) => void>();
 
 // The native module is loaded on first use, not at import. Expo Go does not ship it, so there
@@ -91,6 +92,32 @@ function recognizer() {
   return chooseRecognizer(support(), allowOnline);
 }
 
+// Goes up on every stop(), so a run that is still looking up its language never opens the mic.
+let stopCount = 0;
+// Ends the run that is using the mic now; null when the mic is closed.
+let endActiveRun: (() => void) | null = null;
+
+/**
+ * Returns a function that ends a run: it asks for the final result, so words already said are
+ * kept. If the recogniser does not finish in time, the run is aborted and `finish` is called.
+ */
+function createStopper(finish: () => void) {
+  let grace: ReturnType<typeof setTimeout> | undefined;
+  const end = () => {
+    if (grace) return;
+    grace = setTimeout(() => {
+      native()?.abort();
+      finish();
+    }, STOP_GRACE_MS);
+    mod().stop();
+  };
+  const clear = () => {
+    if (grace) clearTimeout(grace);
+    if (endActiveRun === end) endActiveRun = null;
+  };
+  return { end, clear };
+}
+
 /** Start one recognition run, returning a cleanup that removes every listener. */
 function run(
   options: Parameters<typeof SpeechModuleType.start>[0],
@@ -134,9 +161,11 @@ export const stt: SttService = {
     const mode = recognizer();
     if (mode === 'none') return Promise.reject(new SttUnavailableError());
 
+    const stopsBefore = stopCount;
     return localeFor(mode).then(
       (lang) =>
         new Promise((resolve, reject) => {
+          if (stopCount !== stopsBefore) return resolve({ transcripts: [], durationMs: 0 });
           const startedAt = Date.now();
           let transcripts: string[] = [];
           let settled = false;
@@ -147,11 +176,13 @@ export const stt: SttService = {
             if (settled) return;
             settled = true;
             if (timer) clearTimeout(timer);
+            stopper.clear();
             cleanup();
             if (error) reject(error);
             else resolve({ transcripts, durationMs: Date.now() - startedAt });
           };
 
+          const stopper = createStopper(finish);
           cleanup = run(
             {
               lang,
@@ -177,7 +208,8 @@ export const stt: SttService = {
               },
             },
           );
-          timer = setTimeout(() => mod().stop(), timeoutMs);
+          endActiveRun = stopper.end;
+          timer = setTimeout(stopper.end, timeoutMs);
         }),
     );
   },
@@ -195,9 +227,11 @@ export const stt: SttService = {
     const mode = recognizer();
     if (mode === 'none') return Promise.resolve({ baselineVolume: 0 });
 
+    const stopsBefore = stopCount;
     return localeFor(mode).then(
       (lang) =>
         new Promise((resolve) => {
+          if (stopCount !== stopsBefore) return resolve({ baselineVolume: 0 });
           const readings: number[] = [];
           let settled = false;
           let cleanup: () => void = () => {};
@@ -207,10 +241,12 @@ export const stt: SttService = {
             if (settled) return;
             settled = true;
             if (timer) clearTimeout(timer);
+            stopper.clear();
             cleanup();
             resolve({ baselineVolume: averageVolume(readings) });
           };
 
+          const stopper = createStopper(finish);
           cleanup = run(
             {
               lang,
@@ -221,12 +257,15 @@ export const stt: SttService = {
             },
             { onVolume: (v) => readings.push(v), onEnd: finish, onFatal: finish },
           );
-          timer = setTimeout(() => mod().stop(), durationMs);
+          endActiveRun = stopper.end;
+          timer = setTimeout(stopper.end, durationMs);
         }),
     );
   },
 
   stop() {
-    native()?.abort();
+    stopCount += 1;
+    if (endActiveRun) endActiveRun();
+    else native()?.abort();
   },
 };
