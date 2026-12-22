@@ -12,7 +12,8 @@ const PULL_EVERY_MS = 60_000;
  */
 export function createChildRepo(deps: RepoDeps): ChildRepo {
   const { kv, sink, puller, now } = deps;
-  let lastPull = 0;
+  // The latest download per parent. Every list() waits for it, so none returns too early.
+  const pulls = new Map<string, { at: number; done: Promise<void> }>();
 
   async function requireUser(): Promise<string> {
     const userId = await deps.getUserId();
@@ -20,17 +21,22 @@ export function createChildRepo(deps: RepoDeps): ChildRepo {
     return userId;
   }
 
+  async function pull(userId: string): Promise<void> {
+    const remote = await puller.pullChildren(userId).catch(() => null);
+    if (!remote) return;
+    kv.setJSON(K.children(userId), remote.children);
+    for (const s of remote.settings) kv.setJSON(K.settings(s.childId), s);
+  }
+
   return {
     async list() {
       const userId = await requireUser();
-      if (Date.now() - lastPull > PULL_EVERY_MS) {
-        lastPull = Date.now();
-        const remote = await puller.pullChildren(userId).catch(() => null);
-        if (remote) {
-          kv.setJSON(K.children(userId), remote.children);
-          for (const s of remote.settings) kv.setJSON(K.settings(s.childId), s);
-        }
+      let latest = pulls.get(userId);
+      if (!latest || Date.now() - latest.at > PULL_EVERY_MS) {
+        latest = { at: Date.now(), done: pull(userId) };
+        pulls.set(userId, latest);
       }
+      await latest.done;
       return kv.getJSON<Child[]>(K.children(userId), []);
     },
 
