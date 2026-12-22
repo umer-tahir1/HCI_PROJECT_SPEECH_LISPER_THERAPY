@@ -16,8 +16,8 @@ Problems found in the audit of `954fe36`, fixed one at a time.
 
 | # | Fix | Branch | Status |
 |---|---|---|---|
-| 4 | Tapping the mic keeps the child's word | `fix/mic-tap` | To do |
-| 3 | A returning parent on a new phone goes to Home | `fix/new-phone-sign-in` | To do |
-| 1 | Privacy text matches what the app does | `fix/privacy-text` | To do |
+| 4 | Tapping the mic keeps the child's word | `fix/mic-tap` | Merged into `fixes`; phone check open |
+| 3 | A returning parent on a new phone goes to Home | `fix/new-phone-sign-in` | Merged into `fixes`; phone check open |
+| 1 | Privacy text matches what the app does | `fix/privacy-text` | Merged into `fixes`; phone check open |
 | 5 | Sync never loses a child or progress | `fix/sync-loss` | Not started |
 | 2 | EAS `preview` build has its settings | `fix/eas-preview` | Needs Supabase values |
