@@ -45,15 +45,15 @@ export const ONBOARDING = {
   },
   privacy: {
     title: 'Safe and private',
-    say: 'Your child’s voice stays on this phone. We only save scores.',
+    say: 'Your child’s voice stays on this phone, unless you turn on online speech recognition. We never save recordings.',
     points: [
       {
         emoji: '🔒',
-        text: 'Your child’s voice stays on this phone. It is never recorded or sent.',
+        text: 'Your child’s voice is never recorded. It stays on this phone, unless you turn on online speech recognition in Settings.',
       },
       {
         emoji: '📊',
-        text: 'Only scores and which words were practised are saved to your account.',
+        text: 'Saved to your account: your child’s name, animal, age group, practice type, interests, settings, practised words and scores.',
       },
       { emoji: '📷', text: 'No camera. No ads.' },
     ],
