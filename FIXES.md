@@ -53,6 +53,35 @@ Problems found in the audit of `954fe36`, fixed one at a time.
 - **Found:** `eas.json` sets no `EXPO_PUBLIC_*` value for `preview`, and `app.json` has no EAS project id. Without values the app stops at start with "Supabase is not configured".
 - **Plan:** link the project and set the values in EAS. Needs the Supabase values.
 
+## UI findings
+
+Checked on 2026-12-22 in a web copy of the app with mock data, by real clicks. Sizes: 360×640 and 412×915, at normal text and at 1.3× text with Reduce Motion. Screenshots are in `audit/ui/` (local only). Nothing here is fixed yet.
+
+| # | Problem | Where | Rule (master plan §7) | Severity |
+|---|---|---|---|---|
+| U1 | The parental gate can be passed by guessing. Tapping the first answer up to 3 times opened it in 10 of 12 tries (about 70% expected). A wrong answer gives a new question at once, with no limit | `src/components/ui/ParentalGate.tsx:16-22` | 10 | High |
+| U2 | Reward, 360×640: the Home button cuts off the new stickers, and nothing shows that the page scrolls | `app/(child)/reward.tsx:33-41` | 3, 8 | Medium |
+| U3 | Me, 360×640: the star and sticker totals are hidden behind "My stickers". At 360×740 they are partly hidden | `app/(child)/profile.tsx:65-74` | 3, 8 | Medium |
+| U4 | 1.3× text on 360×640: the main button covers content on Welcome, Home (ages 6-10) and Calm. These pages do not scroll. Welcome also loses the top of the mascot | `app/(onboarding)/welcome.tsx:24-25`, `app/(child)/home.tsx:58`, `src/features/calm/CalmScreen.tsx:51` | 12 | Medium |
+| U5 | Session plan: a finished step has a contrast of 2.37:1 (4.5:1 needed). Labels are 12 dp and can shrink to about 8 dp | `src/components/child/VisualSchedule.tsx:56`, `:67-70` | 12 | Low |
+| U6 | "Hold to stop" is 64 dp high for ages 1-5 (88 dp needed). It can be deliberate, because it is the exit | `src/features/session/HoldToExit.tsx:30-31` | 1 | Low |
+| U7 | Radio choices set `selected` and not `checked`. axe-core reports this on the sensory screen. Confirm with TalkBack | `src/features/parent/ParentUi.tsx:166-168` | 12 | Low |
+
+**Suggested fixes**
+- U1: ask the parent to type the answer, or add a wait after 2 wrong answers. No package or contract change.
+- U2, U3: make the Sprout and avatar smaller on short screens, so the result fits.
+- U4: put the content above the button in a `ScrollView`, as `profile.tsx` does.
+- U5: raise the opacity and use the small text size. U6: use `touch.child`. U7: add `checked`.
+
+**What works**
+- All 26 screens opened at both sizes with no console error. No red, ✗ or "wrong" was found.
+- These flows passed: sign out and in, full onboarding to a new child, sessions for the lisp and autism children, fast taps to Calm and back to the same word, short tap and long hold on exit, and settings that change the next session.
+- Automatic checks found no other small button, missing name or low contrast, apart from disabled buttons.
+
+**Web copy only, not counted:** shortened titles such as "My lev…" (the phone shrinks the text), "Show" at the edge of the password box, and green switch knobs.
+
+**Not proved:** real microphone, spoken instructions, confetti (replaced by a stub), Android fonts and layout, TalkBack and speed. The mock microphone does not use the code of fix 4.
+
 ## Not planned now
 
 | Finding | Reason |
@@ -75,4 +104,5 @@ Problems found in the audit of `954fe36`, fixed one at a time.
 - [ ] Say a word, then tap the mic at once: the word counts.
 - [ ] Sign in on a second phone: Home opens, not onboarding.
 - [ ] Read the privacy text at normal and 1.3× text size: nothing is cut off.
+- [ ] Open Welcome, Home, Calm, Reward and Me on the smallest phone, at normal and 1.3× text size (U2-U4).
 - [ ] Rebuild the demo APK: the one from 2026-12-21 does not contain these fixes.
