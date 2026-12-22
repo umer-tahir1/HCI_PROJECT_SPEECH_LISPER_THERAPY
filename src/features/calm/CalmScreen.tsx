@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { BreathingBubble } from '../../components/child';
 import { DEFAULT_BREATH_MS } from '../../components/child/BreathingBubble';
 import { BigButton, playSound, ScreenContainer } from '../../components/ui';
@@ -48,7 +48,17 @@ export function CalmScreen() {
 
   return (
     <ScreenContainer background="calm">
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing(5) }}>
+      {/* Scrolls when the phone uses large text, so the button never covers anything. */}
+      <ScrollView
+        persistentScrollbar
+        style={{ flex: 1 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: spacing(5),
+        }}
+      >
         <Mascot mood="calm" size={64} />
         <Text
           accessibilityRole="header"
@@ -73,8 +83,8 @@ export function CalmScreen() {
         >
           {breath >= GUIDED_BREATHS ? t.whenReady : t.followBubble}
         </Text>
-      </View>
-      <View style={{ paddingBottom: spacing(4) }}>
+      </ScrollView>
+      <View style={{ paddingTop: spacing(3), paddingBottom: spacing(4) }}>
         <BigButton
           label={t.ready}
           size="xl"

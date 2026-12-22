@@ -1,5 +1,5 @@
 import { type Href, useRouter } from 'expo-router';
-import { Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { BigButton, Mascot } from '../../src/components/ui';
@@ -22,7 +22,16 @@ export default function Welcome() {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: colors.background, padding: spacing(5) }}>
-      <View style={{ flex: 1, justifyContent: 'center', gap: spacing(5) }}>
+      {/* Scrolls when the phone uses large text, so the button never covers anything. */}
+      <ScrollView
+        persistentScrollbar
+        style={{ flex: 1 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: 'center',
+          gap: spacing(5),
+        }}
+      >
         <View style={{ alignItems: 'center', gap: spacing(2) }}>
           <Mascot mood="happy" size={112} />
           <Text
@@ -80,8 +89,8 @@ export default function Welcome() {
             </Animated.View>
           ))}
         </View>
-      </View>
-      <View style={{ gap: spacing(2) }}>
+      </ScrollView>
+      <View style={{ gap: spacing(2), paddingTop: spacing(3) }}>
         <BigButton
           label={W.start}
           size="lg"

@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { Text, View } from 'react-native';
+import { ScrollView, Text, View } from 'react-native';
 import { SproutGrowth, VisualSchedule } from '../../src/components/child';
 import { BigButton, ScreenContainer } from '../../src/components/ui';
 import { LEVELS } from '../../src/content';
@@ -55,7 +55,17 @@ export default function Home() {
         />
       </View>
 
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing(3) }}>
+      {/* Scrolls when the phone uses large text, so the button never covers anything. */}
+      <ScrollView
+        persistentScrollbar
+        style={{ flex: 1 }}
+        contentContainerStyle={{
+          flexGrow: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: spacing(3),
+        }}
+      >
         <SproutGrowth stage={sproutStage(mastered)} />
         {reader && progress.loaded ? (
           <Text style={{ fontFamily: font.body, fontSize: font.size.md, color: colors.textMuted }}>
@@ -82,9 +92,9 @@ export default function Home() {
         >
           <VisualSchedule steps={SCHEDULE} current={-1} />
         </View>
-      </View>
+      </ScrollView>
 
-      <View style={{ gap: spacing(3), paddingBottom: spacing(4) }}>
+      <View style={{ gap: spacing(3), paddingTop: spacing(3), paddingBottom: spacing(4) }}>
         <BigButton
           label="Play"
           icon={<Text style={{ fontSize: font.size.xl }}>▶️</Text>}
