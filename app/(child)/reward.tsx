@@ -31,6 +31,7 @@ export default function Reward() {
   return (
     <ScreenContainer background="celebrate">
       <ScrollView
+        persistentScrollbar // many new stickers: shows that there is more below
         style={{ flex: 1 }}
         contentContainerStyle={{
           flexGrow: 1,

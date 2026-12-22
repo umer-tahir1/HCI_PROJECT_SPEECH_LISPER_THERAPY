@@ -1,6 +1,5 @@
 import { render, screen } from '@testing-library/react-native';
 import { createElement } from 'react';
-import * as RN from 'react-native';
 import { StyleSheet } from 'react-native';
 import { SproutGrowth } from '../src/components/child/SproutGrowth';
 import { StarBurst } from '../src/components/child/StarBurst';
@@ -13,10 +12,11 @@ jest.mock('../src/store/childStore', () => ({
   useChildStore: (pick: (s: unknown) => unknown) => pick({ activeChild: null }),
 }));
 
-const setWindow = (height: number, fontScale = 1) =>
-  jest
-    .spyOn(RN, 'useWindowDimensions')
-    .mockReturnValue({ width: 360, height, scale: 2, fontScale });
+const mockWindow = { width: 360, height: 640, scale: 2, fontScale: 1 };
+jest.mock('react-native/Libraries/Utilities/useWindowDimensions', () => ({
+  __esModule: true,
+  default: () => mockWindow,
+}));
 
 /** Height of the tallest picture inside the element with this label. */
 function tallest(label: RegExp): number {
@@ -32,8 +32,6 @@ function tallest(label: RegExp): number {
   return Math.max(...heights);
 }
 
-afterEach(() => jest.restoreAllMocks());
-
 describe('short screens', () => {
   it('counts small phones, and bigger ones with large text, as short', () => {
     expect(isShortScreen(640, 1)).toBe(true);
@@ -44,7 +42,7 @@ describe('short screens', () => {
   });
 
   it('Sprout and the stars get smaller, so Reward and Me fit', async () => {
-    setWindow(640);
+    mockWindow.height = 640;
     await render(createElement(SproutGrowth, { stage: 1 }));
     expect(tallest(/^Your sprout/)).toBeLessThanOrEqual(80);
     await render(createElement(StarBurst, { stars: 2 }));
@@ -52,7 +50,7 @@ describe('short screens', () => {
   });
 
   it('keeps the full size on a normal phone', async () => {
-    setWindow(915);
+    mockWindow.height = 915;
     await render(createElement(SproutGrowth, { stage: 1 }));
     expect(tallest(/^Your sprout/)).toBe(146);
   });
