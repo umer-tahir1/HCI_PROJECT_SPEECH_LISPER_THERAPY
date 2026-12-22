@@ -38,7 +38,7 @@
       [
         "expo-speech-recognition",
         {
-          "microphonePermission": "SoundSprout listens to your child say words. Audio stays on the phone and is never saved.",
+          "microphonePermission": "SoundSprout listens to your child say words. Audio is never saved.",
           "speechRecognitionPermission": "SoundSprout uses speech recognition on the phone to check practice words.",
           "androidSpeechServicePackages": [
             "com.google.android.tts",

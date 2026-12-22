@@ -7,6 +7,7 @@ import {
   ConfirmCard,
   Disclaimer,
   ParentHeader,
+  PRIVACY_NOTE,
   Section,
 } from '../../src/features/parent';
 import { services } from '../../src/services';
@@ -23,10 +24,7 @@ export default function Account() {
       <View style={{ gap: spacing(4), paddingBottom: spacing(6) }}>
         <ParentHeader title="Account" />
         <Section title="Privacy">
-          <BodyText>
-            Your child&apos;s voice never leaves this phone. Only scores and which words were
-            practised are saved to your account. No recordings, no transcripts.
-          </BodyText>
+          <BodyText>{PRIVACY_NOTE}</BodyText>
         </Section>
         <Section title="About SoundSprout">
           <Disclaimer />
