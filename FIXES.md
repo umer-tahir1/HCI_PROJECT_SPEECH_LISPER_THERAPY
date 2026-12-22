@@ -19,6 +19,9 @@ Problems found in the audit of `954fe36`, fixed one at a time.
 | 4 | Tapping the mic keeps the child's word | `fix/mic-tap` | Merged into `fixes`; phone check open |
 | 3 | A returning parent on a new phone goes to Home | `fix/new-phone-sign-in` | Merged into `fixes`; phone check open |
 | 1 | Privacy text matches what the app does | `fix/privacy-text` | Merged into `fixes`; phone check open |
+| U1 | The parental gate cannot be guessed | `fix/gate-guess` | Merged into `fixes`; visual check open |
+| U2, U3 | Reward and Me fit on a short screen | `fix/short-screens` | Merged into `fixes`; visual check open |
+| U4 | Content scrolls above the main button | `fix/large-text` | Merged into `fixes`; visual check open |
 | 5 | Sync never loses a child or progress | `fix/sync-loss` | Not started |
 | 2 | EAS `preview` build has its settings | `fix/eas-preview` | Needs Supabase values |
 
@@ -55,7 +58,7 @@ Problems found in the audit of `954fe36`, fixed one at a time.
 
 ## UI findings
 
-Checked on 2026-12-22 in a web copy of the app with mock data, by real clicks. Sizes: 360×640 and 412×915, at normal text and at 1.3× text with Reduce Motion. Screenshots are in `audit/ui/` (local only). Nothing here is fixed yet.
+Checked on 2026-12-22 in a web copy of the app with mock data, by real clicks. Sizes: 360×640 and 412×915, at normal text and at 1.3× text with Reduce Motion. Screenshots are in `audit/ui/` (local only). U1 to U4 are fixed on `fixes`; the line numbers below are from before the fix. U5 to U7 are open.
 
 | # | Problem | Where | Rule (master plan §7) | Severity |
 |---|---|---|---|---|
@@ -67,10 +70,13 @@ Checked on 2026-12-22 in a web copy of the app with mock data, by real clicks. S
 | U6 | "Hold to stop" is 64 dp high for ages 1-5 (88 dp needed). It can be deliberate, because it is the exit | `src/features/session/HoldToExit.tsx:30-31` | 1 | Low |
 | U7 | Radio choices set `selected` and not `checked`. axe-core reports this on the sensory screen. Confirm with TalkBack | `src/features/parent/ParentUi.tsx:166-168` | 12 | Low |
 
+**Fixed**
+- U1: the parent types the answer. There are no answer buttons to tap. **Test:** `__tests__/parentalGate.test.ts`. **Commit:** `add4a76`.
+- U2, U3: on short screens, or with large text, the Sprout, stars, animal and totals are smaller, and the scroll bar stays visible on Android. **Test:** `__tests__/shortScreen.test.ts`. **Commit:** `3ab37ee`.
+- U4: the content of Welcome, Home and Calm scrolls; the main button keeps its place. **Test:** `__tests__/largeText.test.ts`. **Commit:** `97b3d5c`.
+- The tests prove the sizes and the structure. The new screens have not been looked at yet.
+
 **Suggested fixes**
-- U1: ask the parent to type the answer, or add a wait after 2 wrong answers. No package or contract change.
-- U2, U3: make the Sprout and avatar smaller on short screens, so the result fits.
-- U4: put the content above the button in a `ScrollView`, as `profile.tsx` does.
 - U5: raise the opacity and use the small text size. U6: use `touch.child`. U7: add `checked`.
 
 **What works**
@@ -104,5 +110,6 @@ Checked on 2026-12-22 in a web copy of the app with mock data, by real clicks. S
 - [ ] Say a word, then tap the mic at once: the word counts.
 - [ ] Sign in on a second phone: Home opens, not onboarding.
 - [ ] Read the privacy text at normal and 1.3× text size: nothing is cut off.
+- [ ] Parental gate: the number keyboard opens and does not cover the answer box or OK.
 - [ ] Open Welcome, Home, Calm, Reward and Me on the smallest phone, at normal and 1.3× text size (U2-U4).
 - [ ] Rebuild the demo APK: the one from 2026-12-21 does not contain these fixes.
