@@ -15,10 +15,6 @@ import {
 import { useChildStore } from '../../src/store/childStore';
 import { useTheme } from '../../src/theme';
 
-/**
- * The child's start screen. Three choices only (Hick's Law): Play (biggest, at the bottom
- * for the thumb), the level map and "Me". The grown-ups' button sits apart at the top.
- */
 export default function Home() {
   const router = useRouter();
   const { colors, font, radius, spacing } = useTheme();
@@ -93,6 +89,16 @@ export default function Home() {
           accessibilityLabel="Play"
         />
         <View style={{ flexDirection: 'row', gap: spacing(3) }}>
+          <View style={{ flex: 1 }}>
+            <BigButton
+              label="Games"
+              icon={<Text>🎮</Text>}
+              size="md"
+              variant="secondary"
+              onPress={() => router.push('/(child)/games')}
+              accessibilityLabel="Word games"
+            />
+          </View>
           <View style={{ flex: 1 }}>
             <BigButton
               label="Levels"

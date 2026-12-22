@@ -1,3 +1,4 @@
+import { resetGames } from '../../features/games/games';
 import type { Child, ChildRepo, ChildSettings } from '../../types';
 import { newId } from '../ids';
 import { K } from '../local/keys';
@@ -91,6 +92,8 @@ export function createChildRepo(deps: RepoDeps): ChildRepo {
       for (const key of [K.settings, K.sessions, K.attempts, K.wordProgress, K.levelProgress]) {
         kv.remove(key(id));
       }
+
+      resetGames(id);
       // The server removes settings, sessions, attempts and progress through ON DELETE CASCADE.
       sink.enqueue({ table: 'children', kind: 'delete', match: { id } });
     },

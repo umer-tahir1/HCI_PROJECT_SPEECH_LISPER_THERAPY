@@ -1,3 +1,4 @@
+import { resetGames } from '../../features/games/games';
 import { getWord } from '../../content';
 import { applyAttempt, currentLevel, unlocksNextLevel } from '../../engine/mastery';
 import type {
@@ -214,6 +215,8 @@ export function createProgressRepo(deps: RepoDeps): ProgressRepo {
     },
 
     async resetChild(childId) {
+      resetGames(childId);
+
       for (const key of [K.sessions, K.attempts, K.wordProgress, K.levelProgress]) {
         kv.remove(key(childId));
       }
