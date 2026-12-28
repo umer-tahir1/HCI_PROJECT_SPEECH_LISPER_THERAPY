@@ -44,6 +44,9 @@ function Round({
   const [message, setMessage] = useState(game.goal as string);
   const epoch = useRef(0);
   const busy = useRef(false);
+  // Asking for the microphone briefly pauses the app on Android (even when it is already
+  // allowed). That pause must not count as "the child left", or listening never starts.
+  const askingMic = useRef(false);
   const awarded = useRef(-1);
   const word = deck[score];
   const searching = game.id === 'treasure' && !found;
@@ -57,7 +60,7 @@ function Round({
   useFocusEffect(
     useCallback(() => {
       const subscription = AppState.addEventListener('change', (s) => {
-        if (s !== 'active') stop();
+        if (s !== 'active' && !askingMic.current) stop();
       });
       return () => {
         subscription.remove();
@@ -98,10 +101,16 @@ function Round({
     try {
       const available = await services.stt.isAvailable();
       if (token !== epoch.current) return;
-      if (
-        !(available.onDevice || (settings.allowOnlineSpeech && available.online)) ||
-        !(await services.stt.requestPermission())
-      ) {
+      let allowed = false;
+      if (available.onDevice || (settings.allowOnlineSpeech && available.online)) {
+        askingMic.current = true;
+        try {
+          allowed = await services.stt.requestPermission();
+        } finally {
+          askingMic.current = false;
+        }
+      }
+      if (!allowed) {
         if (token === epoch.current) {
           setAssist(true);
           setMessage('A grown-up can listen and choose the result.');
