@@ -4,6 +4,7 @@ import Animated, { FadeIn, ZoomIn } from 'react-native-reanimated';
 import { useTheme } from '../../theme';
 import type { SproutGrowthProps } from '../../types';
 import { SPROUT_IMAGES } from './images';
+import { useShortScreen } from './useShortScreen';
 
 const STAGE_NAMES = [
   'a tiny seedling',
@@ -20,6 +21,7 @@ const STAGE_NAMES = [
  */
 export function SproutGrowth({ stage, animateTo }: SproutGrowthProps) {
   const { colors, motion, spacing } = useTheme();
+  const scale = useShortScreen() ? 0.5 : 1;
   const target = Math.max(0, Math.min(5, animateTo ?? stage));
   const [shown, setShown] = useState(motion.enabled ? stage : target);
 
@@ -29,7 +31,7 @@ export function SproutGrowth({ stage, animateTo }: SproutGrowthProps) {
     return () => clearTimeout(t);
   }, [shown, target, motion.enabled]);
 
-  const size = 96 + shown * 10;
+  const size = (96 + shown * 10) * scale;
   const grew = shown !== stage;
   const entering =
     !motion.enabled || !grew
@@ -45,7 +47,7 @@ export function SproutGrowth({ stage, animateTo }: SproutGrowthProps) {
       accessibilityLabel={`Your sprout is ${STAGE_NAMES[shown]}${grew ? ', it grew!' : ''}`}
       style={{ alignItems: 'center', gap: spacing(2) }}
     >
-      <View style={{ height: 96 + 5 * 10, justifyContent: 'flex-end' }}>
+      <View style={{ height: (96 + 5 * 10) * scale, justifyContent: 'flex-end' }}>
         <Animated.Image
           key={shown}
           entering={entering}

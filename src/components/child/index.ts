@@ -6,3 +6,4 @@ export { SproutGrowth } from './SproutGrowth';
 export { StarBurst } from './StarBurst';
 export { BreathingBubble } from './BreathingBubble';
 export { StatCard } from './StatCard';
+export { useShortScreen } from './useShortScreen';

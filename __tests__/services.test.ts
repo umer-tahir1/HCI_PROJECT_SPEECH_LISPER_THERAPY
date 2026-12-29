@@ -79,6 +79,42 @@ describe('childRepo (local-first)', () => {
       match: { id: c.id },
     });
   });
+  describe('on a new phone', () => {
+    const saved = (parentId: string): Child => ({
+      ...newChild(),
+      id: `child-of-${parentId}`,
+      parentId,
+      createdAt: '2026-12-01T00:00:00.000Z',
+    });
+    function newPhone() {
+      const { deps } = makeDeps();
+      let user = 'user-1';
+      const pullChildren = jest.fn(async (id: string) => {
+        await new Promise((r) => setTimeout(r, 10)); // the download takes a moment
+        return { children: [saved(id)], settings: [] };
+      });
+      const repo = createChildRepo({
+        ...deps,
+        getUserId: async () => user,
+        puller: { ...noopPuller, pullChildren },
+      });
+      return { repo, pullChildren, signInAs: (id: string) => (user = id) };
+    }
+
+    it('every list() waits for the download that is already running', async () => {
+      const { repo, pullChildren } = newPhone();
+      const [first, second] = await Promise.all([repo.list(), repo.list()]);
+      expect(first).toEqual([saved('user-1')]);
+      expect(second).toEqual([saved('user-1')]);
+      expect(pullChildren).toHaveBeenCalledTimes(1);
+    });
+    it('a second parent gets their own download straight away', async () => {
+      const { repo, signInAs } = newPhone();
+      await repo.list();
+      signInAs('user-2');
+      expect(await repo.list()).toEqual([saved('user-2')]);
+    });
+  });
   it('asks the parent to sign in when nobody is signed in', async () => {
     const { deps } = makeDeps(null);
     await expect(createChildRepo(deps).list()).rejects.toThrow(/sign in/i);

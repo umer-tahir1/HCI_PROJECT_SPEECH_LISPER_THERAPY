@@ -11,6 +11,6 @@ export {
 } from './ParentUi';
 export { SoundMeters } from './SoundMeters';
 export { StatsPanel } from './StatsPanel';
-export { DISCLAIMER, SOUND_LABELS, TRACK_LABELS } from './strings';
+export { DISCLAIMER, PRIVACY_NOTE, SOUND_LABELS, TRACK_LABELS } from './strings';
 export { useChildSettings } from './useChildSettings';
 export { useChildStats } from './useChildStats';

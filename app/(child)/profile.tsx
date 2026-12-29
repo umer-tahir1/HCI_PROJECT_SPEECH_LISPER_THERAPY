@@ -1,6 +1,6 @@
 import { useRouter } from 'expo-router';
 import { Image, ScrollView, Text, View } from 'react-native';
-import { SproutGrowth } from '../../src/components/child';
+import { SproutGrowth, useShortScreen } from '../../src/components/child';
 import { CHILD_IMAGES } from '../../src/components/child/images';
 import { BigButton, ScreenContainer } from '../../src/components/ui';
 import { LEVELS, getWord } from '../../src/content';
@@ -21,6 +21,7 @@ import { useTheme } from '../../src/theme';
 export default function Profile() {
   const router = useRouter();
   const { colors, font, radius, spacing } = useTheme();
+  const short = useShortScreen();
   const child = useChildStore((s) => s.activeChild);
   const progress = useChildProgress(child?.id);
 
@@ -40,15 +41,23 @@ export default function Profile() {
       accessibilityLabel={`${value} ${label}`}
       style={{
         flex: 1,
+        flexDirection: short ? 'row' : 'column',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        columnGap: spacing(2),
         alignItems: 'center',
-        padding: spacing(3),
+        padding: spacing(short ? 2 : 3),
         borderRadius: radius.lg,
         borderWidth: 2,
         borderColor: colors.border,
         backgroundColor: colors.surface,
       }}
     >
-      <Image source={image} style={{ width: 44, height: 44 }} resizeMode="contain" />
+      <Image
+        source={image}
+        style={{ width: short ? 32 : 44, height: short ? 32 : 44 }}
+        resizeMode="contain"
+      />
       <Text style={{ fontFamily: font.heading, fontSize: font.size.xl, color: colors.text }}>
         {value}
       </Text>
@@ -63,19 +72,24 @@ export default function Profile() {
       <ChildHeader title="Me" />
       {/* Scrolls when the phone uses large text, so the button never covers anything. */}
       <ScrollView
+        persistentScrollbar
         style={{ flex: 1 }}
         contentContainerStyle={{
           flexGrow: 1,
           alignItems: 'center',
           justifyContent: 'center',
-          gap: spacing(3),
-          paddingVertical: spacing(3),
+          gap: spacing(short ? 1 : 3),
+          paddingVertical: spacing(short ? 1 : 3),
         }}
       >
-        <Avatar id={child?.avatar} size={104} />
+        <Avatar id={child?.avatar} size={short ? 64 : 104} />
         <Text
           accessibilityRole="header"
-          style={{ fontFamily: font.heading, fontSize: font.size.xxl, color: colors.text }}
+          style={{
+            fontFamily: font.heading,
+            fontSize: short ? font.size.xl : font.size.xxl,
+            color: colors.text,
+          }}
         >
           {child?.name ?? ''}
         </Text>

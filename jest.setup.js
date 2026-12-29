@@ -15,3 +15,37 @@ jest.mock('react-native-mmkv', () => ({
     };
   },
 }));
+
+// Reanimated needs its native side; in Jest the animated parts are plain, still components.
+jest.mock('react-native-reanimated', () => {
+  const { Image, Text, View } = require('react-native');
+  const { useRef } = require('react');
+  const effect = new Proxy({}, { get: () => () => effect }); // FadeIn.delay(1).duration(2)
+  const same = (v) => v;
+  return {
+    __esModule: true,
+    default: { Image, Text, View, createAnimatedComponent: same },
+    useSharedValue: (value) =>
+      useRef({
+        value,
+        get() {
+          return this.value;
+        },
+        set(v) {
+          this.value = v;
+        },
+      }).current,
+    useAnimatedStyle: (style) => style(),
+    withSpring: same,
+    withTiming: same,
+    withRepeat: same,
+    withDelay: (_, v) => v,
+    withSequence: same,
+    cancelAnimation: () => {},
+    Easing: { inOut: same, in: same, out: same, ease: same, sin: same, quad: same, linear: same },
+    FadeIn: effect,
+    FadeOut: effect,
+    FadeInDown: effect,
+    ZoomIn: effect,
+  };
+});
