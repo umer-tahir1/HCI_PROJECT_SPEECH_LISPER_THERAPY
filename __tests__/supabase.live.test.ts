@@ -8,6 +8,8 @@
  * It needs the migration applied and "Confirm email" turned off in Auth settings
  * (or SUPABASE_LIVE_EMAIL / SUPABASE_LIVE_PASSWORD of an already confirmed user).
  */
+import * as http from 'node:http';
+import * as https from 'node:https';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { defaultSettingsForTrack } from '../src/services/defaultSettings';
 import { createMemoryKV } from '../src/services/local/kv';
@@ -29,8 +31,6 @@ jest.setTimeout(60_000);
  */
 const nodeFetch: typeof fetch = (input, init) =>
   new Promise((resolve, reject) => {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const https = require('https') as typeof import('https');
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     const headers: Record<string, string> = {};
     const h = init?.headers;
@@ -38,7 +38,8 @@ const nodeFetch: typeof fetch = (input, init) =>
       (h as Headers).forEach((v, k) => (headers[k] = v));
     } else if (Array.isArray(h)) h.forEach(([k, v]) => (headers[k] = v));
     else if (h) Object.assign(headers, h);
-    const req = https.request(url, { method: init?.method ?? 'GET', headers }, (res) => {
+    const transport = url.startsWith('http://') ? http : https;
+    const req = transport.request(url, { method: init?.method ?? 'GET', headers }, (res) => {
       const chunks: Buffer[] = [];
       res.on('data', (c: Buffer) => chunks.push(c));
       res.on('end', () => {
@@ -165,6 +166,16 @@ live('real Supabase (live)', () => {
     expect(a.data?.[0]).toMatchObject({ child_id: childId, word_id: 'sun', result: 'close' });
     // Privacy: no audio or transcript columns exist.
     expect(Object.keys(a.data![0]).some((k) => /audio|transcript/i.test(k))).toBe(false);
+  });
+
+  it('saves progress for the two new practice levels', async () => {
+    const { data, error } = await client
+      .from('level_progress')
+      .upsert([11, 12].map((level) => ({ child_id: childId, level, unlocked: true })))
+      .select('level')
+      .order('level');
+    expect(error).toBeNull();
+    expect(data).toEqual([{ level: 11 }, { level: 12 }]);
   });
 
   it('RLS: a signed-out client sees none of this data', async () => {

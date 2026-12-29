@@ -1,9 +1,10 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Image, ScrollView, Text, View } from 'react-native';
+import { Image, Platform, Pressable, ScrollView, Text, View } from 'react-native';
 import { LevelMap } from '../../src/components/child';
 import { CHILD_IMAGES } from '../../src/components/child/images';
 import { BigButton, ScreenContainer } from '../../src/components/ui';
+import { env } from '../../src/config/env';
 import { LEVELS, getLevelWords } from '../../src/content';
 import { ChildHeader, useSpokenIntro } from '../../src/features/child';
 import {
@@ -17,7 +18,7 @@ import { useChildStore } from '../../src/store/childStore';
 import { useSettingsStore } from '../../src/store/settingsStore';
 import { useTheme } from '../../src/theme';
 
-/** The garden path of 10 levels. Tap an open level to see its words. */
+/** The garden path of practice levels. Tap an open level to see its words. */
 export default function Levels() {
   const router = useRouter();
   const { colors, font, radius, spacing } = useTheme();
@@ -27,13 +28,16 @@ export default function Levels() {
   const progress = useChildProgress(child?.id);
   const states = levelStates(LEVELS, progress.levels);
   const now = currentLevel(progress.levels);
-  const [picked, setPicked] = useState<number | null>(null);
+  const { previewLevel } = useLocalSearchParams<{ previewLevel?: string }>();
+  const [picked, setPicked] = useState<number | null>(() =>
+    Platform.OS === 'web' && env.useMocks ? Number(previewLevel) || null : null,
+  );
 
   useSpokenIntro(child?.ageBand === '1-5' ? 'Here is your garden path.' : null);
 
   const pickedDef = LEVELS.find((l) => l.level === picked);
   const pickedState = states.find((s) => s.level === picked);
-  const preview = pickedDef && child ? getLevelWords(pickedDef.level, child.track).slice(0, 4) : [];
+  const preview = pickedDef && child ? getLevelWords(pickedDef.level, child.track) : [];
 
   const select = (level: number) => {
     setPicked(level);
@@ -98,17 +102,28 @@ export default function Levels() {
           >
             Level {pickedDef.level} · {pickedDef.title}
           </Text>
-          <View style={{ flexDirection: 'row', justifyContent: 'center', gap: spacing(2) }}>
-            {preview.map((w) => (
-              <Image
-                key={w.id}
-                source={w.image}
-                accessibilityLabel={w.word}
-                style={{ width: 56, height: 56 }}
-                resizeMode="contain"
-              />
+          <ScrollView
+            horizontal
+            style={{ flexGrow: 0 }}
+            contentContainerStyle={{ gap: spacing(2) }}
+          >
+            {preview.map((word) => (
+              <Pressable
+                key={word.id}
+                accessibilityRole="button"
+                accessibilityLabel={`Hear ${word.word}`}
+                disabled={!soundOn}
+                onPress={() => {
+                  services.tts.stop();
+                  void services.tts.speak(word.word, { rate });
+                }}
+                style={{ alignItems: 'center', padding: spacing(1) }}
+              >
+                <Image source={word.image} style={{ width: 56, height: 56 }} resizeMode="contain" />
+                <Text style={{ color: colors.text, fontFamily: font.body }}>{word.word}</Text>
+              </Pressable>
             ))}
-          </View>
+          </ScrollView>
           {pickedDef.level === now ? (
             <BigButton
               label="Play"

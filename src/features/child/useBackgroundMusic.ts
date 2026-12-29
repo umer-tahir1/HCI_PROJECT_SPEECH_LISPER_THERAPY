@@ -18,7 +18,7 @@ const MUSIC = require('../../../assets/sounds/music.wav');
 const LOUDNESS = 0.3; // the file itself is already quiet
 const FADE_MS = 1500;
 const FADE_STEP_MS = 75;
-const QUIET_SCREENS = ['session', 'calm'];
+const QUIET_SCREENS = ['session', 'calm', 'games'];
 
 let player: AudioPlayer | null = null;
 let fade: ReturnType<typeof setInterval> | null = null;
