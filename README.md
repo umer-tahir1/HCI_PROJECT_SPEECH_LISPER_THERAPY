@@ -4,7 +4,7 @@
 
 ![Ali's practice screen in soft colours beside Mia's in bright colours. Ali gets 5 words with 2.5 second pauses. Mia gets 8 words with 1 second pauses and a mouth tip.](docs/media/hero.jpg)
 
-[Visit the website](https://umer-tahir1.github.io/HCI_PROJECT_SPEECH_LISPER_THERAPY/) | [Get the Android demo](https://github.com/umer-tahir1/HCI_PROJECT_SPEECH_LISPER_THERAPY/actions/runs/52422713384) (GitHub sign-in needed) | [HCI evidence](docs/HCI_EVIDENCE.md) | [Cognitive walkthrough](docs/WALKTHROUGH.md)
+[Visit the website](https://umer-tahir1.github.io/HCI_PROJECT_SPEECH_LISPER_THERAPY/) | [Get the Android demo](https://github.com/umer-tahir1/HCI_PROJECT_SPEECH_LISPER_THERAPY/actions/workflows/android-demo.yml) (open the newest green build; GitHub sign-in needed) | [HCI evidence](docs/HCI_EVIDENCE.md) | [Cognitive walkthrough](docs/WALKTHROUGH.md)
 
 CS337 HCI project by Umer Tahir, Ibrahim, Abbas and Haris.
 
@@ -161,7 +161,7 @@ The rules are in [`src/engine`](src/engine), with [automated tests](__tests__/en
 **How we validated it**
 - **Cognitive walkthrough** with three personas and four tasks. It found five new problems. [Read the walkthrough](docs/WALKTHROUGH.md).
 - **UI test** of all 26 screens on two screen sizes. It showed that the parental gate could be guessed in 10 of 12 tries, so we changed it to a typed answer.
-- **189 automated tests**, including colour contrast, touch sizes and the calm rules.
+- **192 automated tests**, including colour contrast, touch sizes and the calm rules.
 
 Measured against our own 13 rules, the app meets 8 and partly meets 5. [See the proof for each rule](docs/HCI_EVIDENCE.md). No child, parent or therapist has tested it yet. That is the most important next step.
 

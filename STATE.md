@@ -3,14 +3,12 @@
 Updated: 2026-12-29. Details of every finding and fix are in `FIXES.md`.
 
 ## Showcase and APK (2026-12-29, newest; replaces older lines that disagree)
-- `fixes` is merged into `origin/main` (`d2fc481`). Proof: `git log --oneline -1 origin/main`
-- New demo APK from `d8d1cc6` is ready: Actions run 52422713384, build and emulator launch passed. Not tested on a physical phone.
-- README, `docs/HCI_EVIDENCE.md`, `docs/WALKTHROUGH.md`, `site/` and `docs/media/` are on local branch `docs/showcase`, not pushed. Proof: `git log --oneline origin/main..docs/showcase`
-- Tests on the same app code: 189 passed, 6 skipped. Proof: `npx jest`
-- Screenshots come from the temporary remote branch `tmp/showcase-shots` (user approved it). Delete it after approval.
+- `main` is at `f4a0e40`: pull requests 1 (`fixes`), 2 (`tmp/showcase-shots`, by accident a temporary branch) and 3 (demo keeps progress) are merged. Proof: `git log --oneline origin/main`
+- `docs/showcase` holds the README, HCI evidence, walkthrough (draft), `site/` and `docs/media/`. It also removes the temporary `shots/`, `scripts/shots.mjs` and `shots.yml` from `main`. The user approved the push and the pull request.
+- APK run 52426938934 (`d873bfb`, keeps progress) was still building at the last check. Run 52422713384 (`d8d1cc6`) passed. Neither is tested on a physical phone.
 - Mia's Reward page is blank in the web version: confetti fails with `XYWHRect`. Not checked on a phone.
 - User decisions: README plus website, real app screenshots, cognitive walkthrough with personas. No outside person has used the app; do not present simulated feedback as real.
-- Open: team checks the walkthrough, approval to push and open a pull request, an admin turns on GitHub Pages (source: GitHub Actions).
+- Open: team checks the walkthrough, team merges the pull request, an admin turns on GitHub Pages (source: GitHub Actions).
 
 ## Now
 - GitHub `main` is at `d2fc481`: pull request #1 merged `fixes` (six fixes) on 2026-12-29. Proof: `git log --oneline -1 origin/main`
