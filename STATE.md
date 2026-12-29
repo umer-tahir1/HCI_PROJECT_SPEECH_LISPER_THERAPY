@@ -2,6 +2,14 @@
 
 Updated: 2026-12-29. Details of every finding and fix are in `FIXES.md`.
 
+## Showcase and APK (2026-12-29, newest; replaces older lines that disagree)
+- `fixes` is merged into `origin/main`. Proof: `git rev-list --left-right --count origin/main...fixes` gives `1 0`
+- With user approval, `fixes` (`d8d1cc6`) was pushed to `release/android-demo` to build a new APK. Run 52422713384 was still in progress at the last check. Proof: `curl -s https://api.github.com/repos/umer-tahir1/HCI_PROJECT_SPEECH_LISPER_THERAPY/actions/runs/52422713384`
+- README and website design is on local branch `docs/showcase`, not pushed. Proof: `git log --oneline origin/main..docs/showcase`
+- User decisions: README plus website, real app screenshots, cognitive walkthrough with personas. No outside person has used the app; do not present simulated feedback as real.
+- Waiting for the user: approval of the design, approval to push a temporary screenshot branch, and team names and course details. After approval, write the plan.
+- GitHub Pages needs a repository admin to turn it on.
+
 ## Now
 - Work is on the local branch `fixes`. `main` is at `95df9db`, the same as GitHub, and is merged into `fixes` (`84a2ac2`, no conflicts). The fixes are not pushed. Proof: `git log --oneline main..fixes`
 - Merged into `fixes`: 4 mic tap, 3 new-phone sign-in, 1 privacy text, U1 parental gate, U2 and U3 short screens, U4 large text. Proof: `git log --merges --oneline main..fixes`
