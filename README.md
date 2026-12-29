@@ -4,7 +4,7 @@
 
 ![Ali's practice screen in soft colours beside Mia's in bright colours. Ali gets 5 words with 2.5 second pauses. Mia gets 8 words with 1 second pauses and a mouth tip.](docs/media/hero.jpg)
 
-[Visit the website](https://umer-tahir1.github.io/HCI_PROJECT_SPEECH_LISPER_THERAPY/) | [Get the Android demo](https://github.com/umer-tahir1/HCI_PROJECT_SPEECH_LISPER_THERAPY/actions/workflows/android-demo.yml) (open the newest green build; GitHub sign-in needed) | [HCI evidence](docs/HCI_EVIDENCE.md) | [Cognitive walkthrough](docs/WALKTHROUGH.md)
+[Visit the website](https://mibrahim2027.github.io/soundsprout/) | [Get the Android demo](https://github.com/umer-tahir1/HCI_PROJECT_SPEECH_LISPER_THERAPY/actions/workflows/android-demo.yml) (open the newest green build; GitHub sign-in needed) | [HCI evidence](docs/HCI_EVIDENCE.md) | [Cognitive walkthrough](docs/WALKTHROUGH.md)
 
 CS337 HCI project by Umer Tahir, Ibrahim, Abbas and Haris.
 
