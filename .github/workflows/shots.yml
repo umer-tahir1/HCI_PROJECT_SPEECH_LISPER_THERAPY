@@ -1,0 +1,37 @@
+name: Showcase screenshots (temporary)
+on:
+  push:
+    branches: [tmp/showcase-shots]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      EXPO_PUBLIC_USE_MOCKS: 'true'
+      EXPO_PUBLIC_REAL_SPEECH: 'false'
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --include=dev
+      - run: npx expo export --platform web --output-dir dist
+      - run: npm i --no-save --legacy-peer-deps playwright serve
+      - run: npx playwright install --with-deps chromium
+      - name: Take pictures
+        run: |
+          npx serve -s dist -l 4173 >/dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:4173 >/dev/null && break; sleep 1; done
+          rm -rf shots && node scripts/shots.mjs 2>&1 | tee /tmp/log.txt
+          cp /tmp/log.txt shots/log.txt
+      - name: Save pictures on this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f shots
+          git commit -m "tmp: screenshots" && git push

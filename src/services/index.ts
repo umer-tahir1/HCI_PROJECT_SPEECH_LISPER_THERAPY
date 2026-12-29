@@ -39,7 +39,10 @@ function createRealServices(): Services {
   };
 }
 
-/** Real Supabase when EXPO_PUBLIC_USE_MOCKS is not "true"; instant in-memory mocks otherwise. */
+/** Real Supabase when EXPO_PUBLIC_USE_MOCKS is not "true"; sample data kept on this phone otherwise. */
 export const services: Services = env.useMocks
-  ? createMockServices(env.useRealSpeech ? { tts, stt } : undefined)
+  ? createMockServices(
+      env.useRealSpeech ? { tts, stt } : undefined,
+      createMmkvKV('soundsprout-demo'),
+    )
   : createRealServices();
