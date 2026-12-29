@@ -23,7 +23,7 @@ Updated: 2026-12-29. Details of every finding and fix are in `FIXES.md`.
 4. Item 2, EAS `preview` settings: needs the Supabase values from the user.
 5. Phone checks at the end of `FIXES.md`: not done. Also check on a phone that the demo keeps progress after the app closes.
 6. Home now shows four choices (Play, Games, Levels, Me); the limit in master plan §7 is three. Not discussed with the team yet.
-7. APK with saved progress: the build from `d873bfb` started on 2026-12-29 at 01:40 UTC, result not checked yet. Proof: GitHub Actions run 52426938934
+7. APK with saved progress is ready, from `d873bfb`: build and emulator start test passed on 2026-12-29. Install it on two phones and do the phone checks. Proof: GitHub Actions run 52426938934
 8. APK with the real backend: needs the Supabase values as GitHub Actions secrets. Not approved yet.
 
 ## Rules from the user
