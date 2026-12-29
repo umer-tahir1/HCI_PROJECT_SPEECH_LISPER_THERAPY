@@ -3,12 +3,17 @@
 Updated: 2026-12-29. Details of every finding and fix are in `FIXES.md`.
 
 ## Showcase and APK (2026-12-29, newest; replaces older lines that disagree)
-- `main` is at `f4a0e40`: pull requests 1 (`fixes`), 2 (`tmp/showcase-shots`, by accident a temporary branch) and 3 (demo keeps progress) are merged. Proof: `git log --oneline origin/main`
-- `docs/showcase` holds the README, HCI evidence, walkthrough (draft), `site/` and `docs/media/`. It also removes the temporary `shots/`, `scripts/shots.mjs` and `shots.yml` from `main`. The user approved the push and the pull request.
-- APK run 52426938934 (`d873bfb`, keeps progress) was still building at the last check. Run 52422713384 (`d8d1cc6`) passed. Neither is tested on a physical phone.
+- `main` is at `687f00d`: pull requests 5 (README website link), 4 (`docs/showcase`) and pull requests 1 (`fixes`), 2 (`tmp/showcase-shots`, by accident a temporary branch) and 3 (demo keeps progress) are merged. Proof: `git log --oneline origin/main`
+- `docs/showcase` holds the README, HCI evidence, walkthrough (draft), `site/` and `docs/media/`. It also removes the temporary `shots/`, `scripts/shots.mjs` and `shots.yml` from `main`. Pull request 4 into `main` is merged; `tmp/showcase-shots` is deleted. Proof: `git ls-remote --heads origin`
+- Checks on the merged app code: 192 tests pass, 6 skipped; typecheck and lint pass. Proof: `npx jest -w 2`, `npx tsc --noEmit`, `npx eslint .`
+- APK run 52426938934 (`d873bfb`, keeps progress) passed the build and the emulator launch test. Not tested on a physical phone. Proof: the Android demo APK page in GitHub Actions
+- `SoundSprout - HCI Project Presentation.pdf` is exported from the user's 9-slide deck. The user wants the deck in the root folder; it is not in Git (not made in this session). Proof: `pdfinfo "SoundSprout - HCI Project Presentation.pdf"`
+- Slide 1 does not list Ibrahim, and slide 5 and the README describe emotional intelligence differently. Waiting for the user.
 - Mia's Reward page is blank in the web version: confetti fails with `XYWHRect`. Not checked on a phone.
 - User decisions: README plus website, real app screenshots, cognitive walkthrough with personas. No outside person has used the app; do not present simulated feedback as real.
-- Open: team checks the walkthrough, team merges the pull request, an admin turns on GitHub Pages (source: GitHub Actions).
+- Website run 52442254918 failed at `configure-pages`: GitHub Pages is off (`has_pages: false`) and the site gives 404. Only `umer-tahir1` is admin; the other three have write access. The page files are complete. Proof: `curl -s https://api.github.com/repos/umer-tahir1/HCI_PROJECT_SPEECH_LISPER_THERAPY/actions/runs/52442254918/jobs`
+- The website is live from the user's own public repository `mibrahim2027/soundsprout` (branch `gh-pages`, a copy of `site/` and its pictures; later changes to `site/` need a new copy). The README on `main` links to this address (pull request 5, merged). Proof: `curl -sI https://mibrahim2027.github.io/soundsprout/`
+- Open: team checks the walkthrough, someone checks the README diagrams on GitHub, an admin turns on GitHub Pages (source: GitHub Actions).
 
 ## Now
 - GitHub `main` is at `d2fc481`: pull request #1 merged `fixes` (six fixes) on 2026-12-29. Proof: `git log --oneline -1 origin/main`
