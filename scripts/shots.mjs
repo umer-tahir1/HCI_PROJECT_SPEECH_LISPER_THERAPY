@@ -85,11 +85,11 @@ const child = (name) => async (h) => {
   await h.btn('Level map').click();
   await h.wait(1200);
   await h.shot('levels');
-  await h.btn('Back').click();
+  await h.btn('Back to home').click();
   await h.btn('My page and stickers').click();
   await h.wait(1200);
   await h.shot('me');
-  await h.btn('Back').click();
+  await h.btn('Back to home').click();
   await h.btn('Play').click();
   await follow(h, 120);
   await h.wait(2500);
@@ -166,7 +166,7 @@ await Promise.all([
       await h.wait(700);
       for (let i = 0; i < 8; i++) {
         await h.shot('round');
-        const target = await h.page.getByText(/^Find the /).filter({ visible: true }).last()
+        const target = await h.page.getByText(/^Find the \w+$/).filter({ visible: true }).last()
           .innerText({ timeout: 500 }).catch(() => null);
         if (target) await h.btn(target.replace('Find the ', '')).click();
         const say = h.btn('Say the word');
