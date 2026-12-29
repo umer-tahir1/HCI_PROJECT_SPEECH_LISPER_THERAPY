@@ -7,7 +7,7 @@ Updated: 2026-12-29. Details of every finding and fix are in `FIXES.md`.
 - `docs/showcase` holds the README, HCI evidence, walkthrough (draft), `site/` and `docs/media/`. It also removes the temporary `shots/`, `scripts/shots.mjs` and `shots.yml` from `main`. Pull request 4 into `main` is merged; `tmp/showcase-shots` is deleted. Proof: `git ls-remote --heads origin`
 - Checks on the merged app code: 192 tests pass, 6 skipped; typecheck and lint pass. Proof: `npx jest -w 2`, `npx tsc --noEmit`, `npx eslint .`
 - APK run 52426938934 (`d873bfb`, keeps progress) passed the build and the emulator launch test. Not tested on a physical phone. Proof: the Android demo APK page in GitHub Actions
-- `SoundSprout - HCI Project Presentation.pdf` is exported from the user's 9-slide deck. The user wants the deck in the root folder; it is not in Git (not made in this session). Proof: `pdfinfo "SoundSprout - HCI Project Presentation.pdf"`
+- `SoundSprout - HCI Project Presentation.pptx` (the user's deck) is in the root folder and in Git. The PDF export is not in Git; a copy is in the parent folder. Proof: `git ls-files "*.pptx"`
 - Slide 1 does not list Ibrahim, and slide 5 and the README describe emotional intelligence differently. Waiting for the user.
 - Mia's Reward page is blank in the web version: confetti fails with `XYWHRect`. Not checked on a phone.
 - User decisions: README plus website, real app screenshots, cognitive walkthrough with personas. No outside person has used the app; do not present simulated feedback as real.
