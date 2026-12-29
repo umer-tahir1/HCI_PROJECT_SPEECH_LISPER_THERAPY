@@ -3,12 +3,14 @@
 Updated: 2026-12-29. Details of every finding and fix are in `FIXES.md`.
 
 ## Showcase and APK (2026-12-29, newest; replaces older lines that disagree)
-- `fixes` is merged into `origin/main`. Proof: `git rev-list --left-right --count origin/main...fixes` gives `1 0`
-- With user approval, `fixes` (`d8d1cc6`) was pushed to `release/android-demo` to build a new APK. Run 52422713384 was still in progress at the last check. Proof: `curl -s https://api.github.com/repos/umer-tahir1/HCI_PROJECT_SPEECH_LISPER_THERAPY/actions/runs/52422713384`
-- README and website design is on local branch `docs/showcase`, not pushed. Proof: `git log --oneline origin/main..docs/showcase`
+- `fixes` is merged into `origin/main` (`d2fc481`). Proof: `git log --oneline -1 origin/main`
+- New demo APK from `d8d1cc6` is ready: Actions run 52422713384, build and emulator launch passed. Not tested on a physical phone.
+- README, `docs/HCI_EVIDENCE.md`, `docs/WALKTHROUGH.md`, `site/` and `docs/media/` are on local branch `docs/showcase`, not pushed. Proof: `git log --oneline origin/main..docs/showcase`
+- Tests on the same app code: 189 passed, 6 skipped. Proof: `npx jest`
+- Screenshots come from the temporary remote branch `tmp/showcase-shots` (user approved it). Delete it after approval.
+- Mia's Reward page is blank in the web version: confetti fails with `XYWHRect`. Not checked on a phone.
 - User decisions: README plus website, real app screenshots, cognitive walkthrough with personas. No outside person has used the app; do not present simulated feedback as real.
-- Waiting for the user: approval of the design, approval to push a temporary screenshot branch, and team names and course details. After approval, write the plan.
-- GitHub Pages needs a repository admin to turn it on.
+- Open: team checks the walkthrough, approval to push and open a pull request, an admin turns on GitHub Pages (source: GitHub Actions).
 
 ## Now
 - Work is on the local branch `fixes`. `main` is at `95df9db`, the same as GitHub, and is merged into `fixes` (`84a2ac2`, no conflicts). The fixes are not pushed. Proof: `git log --oneline main..fixes`

@@ -20,9 +20,9 @@
 - Reader on GitHub dark mode: diagrams and transparent pictures stay readable.
 
 ## Tasks
-- [ ] **1. Capture.** `tmp/showcase-shots`: `scripts/shots.mjs` and `.github/workflows/shots.yml` export the web app on sample data, drive it at 412×915 and commit pictures to `shots/` on that branch. Pass: every scene has pictures, and I have looked at each chosen one.
-- [ ] **2. Media.** Copy the chosen pictures to `docs/media/`, named by use case and step. Add the opening picture and two diagrams (decision loop, data flow). Pass: each file under 300 KB, text readable.
-- [ ] **3. Evidence.** `docs/HCI_EVIDENCE.md` (13 rules, each with app behaviour, screen, code or test link) and `docs/WALKTHROUGH.md` (three personas, tasks, the four standard walkthrough questions, findings, fixes, open problems). Pass: every code link exists and every claim is confirmed in code.
-- [ ] **4. README.** Sections in the spec's order, with the graded-item table first. Pass: `node scripts/check-links.mjs` reports 0 broken.
-- [ ] **5. Website.** `site/index.html`, `site/style.css`, `.github/workflows/pages.yml` (publishes only from `main`). Pass: screenshots at 360 and 1280 px, plus the review focus checks.
-- [ ] **6. Final check.** Link check, `npx tsc --noEmit`, `npx eslint .`, `npx jest`; update `STATE.md` and `docs/PROGRESS.md`. Then ask for approval to push and open a pull request, and to delete the temporary branch.
+- [x] **1. Capture.** `tmp/showcase-shots`: `scripts/shots.mjs` and `.github/workflows/shots.yml` export the web app on sample data, drive it at 412×915 and commit pictures to `shots/` on that branch. Pass: every scene has pictures, and I have looked at each chosen one.
+- [x] **2. Media.** Copy the chosen pictures to `docs/media/`, named by use case and step. Add the opening picture and two diagrams (decision loop, data flow). Pass: each file under 300 KB, text readable.
+- [x] **3. Evidence.** `docs/HCI_EVIDENCE.md` (13 rules, each with app behaviour, screen, code or test link) and `docs/WALKTHROUGH.md` (three personas, tasks, the four standard walkthrough questions, findings, fixes, open problems). Pass: every code link exists and every claim is confirmed in code.
+- [x] **4. README.** Sections in the spec's order, with the graded-item table first. Pass: `node scripts/check-links.mjs` reports 0 broken.
+- [x] **5. Website.** `site/index.html`, `site/style.css`, `.github/workflows/pages.yml` (publishes only from `main`). Pass: screenshots at 360 and 1280 px, plus the review focus checks.
+- [x] **6. Final check.** Link check, `npx tsc --noEmit`, `npx eslint .`, `npx jest`; update `STATE.md` and `docs/PROGRESS.md`. Then ask for approval to push and open a pull request, and to delete the temporary branch.
