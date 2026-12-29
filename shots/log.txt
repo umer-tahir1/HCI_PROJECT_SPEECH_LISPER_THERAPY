@@ -1,18 +1,10 @@
 [setup] ok, 7 pictures
 [calm] ok, 7 pictures
-[ali] FAILED: locator.click: Timeout 12000ms exceeded.
-Call log:
-  - waiting for getByRole('button', { name: 'Back', exact: true }).visible().last()
-
-[mia] FAILED: locator.click: Timeout 12000ms exceeded.
-Call log:
-  - waiting for getByRole('button', { name: 'Back', exact: true }).visible().last()
-
+[ali] ok, 19 pictures
+[mia] page error: Cannot read properties of undefined (reading 'XYWHRect')
+[mia] ok, 34 pictures
 [parent-tall] ok, 3 pictures
 [parent] ok, 3 pictures
 [game-train] ok, 9 pictures
+[game-hunt] ok, 10 pictures
 [game-swing] ok, 10 pictures
-[game-hunt] FAILED: locator.click: Timeout 12000ms exceeded.
-Call log:
-  - waiting for getByRole('button', { name: 'picture, then say its name to collect it.', exact: true }).visible().last()
-
