@@ -1,0 +1,18 @@
+[setup] ok, 7 pictures
+[calm] ok, 7 pictures
+[ali] FAILED: locator.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Back', exact: true }).visible().last()
+
+[mia] FAILED: locator.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Back', exact: true }).visible().last()
+
+[parent-tall] ok, 3 pictures
+[parent] ok, 3 pictures
+[game-train] ok, 9 pictures
+[game-swing] ok, 10 pictures
+[game-hunt] FAILED: locator.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'picture, then say its name to collect it.', exact: true }).visible().last()
+
