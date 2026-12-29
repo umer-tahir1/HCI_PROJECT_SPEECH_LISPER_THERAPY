@@ -35,14 +35,14 @@ The user also requires real app screenshots on both.
 ## Use cases
 Each is a strip of real screens with one caption per step.
 1. Ali, autism track: a calm, predictable session
-2. Zara, lisp track: practising s, z and th
+2. Mia, lisp track: practising s, z and th
 3. Ali becomes frustrated: Calm-Down Mode and back to the same word
 4. A parent sets up a child, reads progress and changes a setting
 5. A child practises through the three games
 
 ## Look
 - **Main idea:** one word card seen by two children, the same screen side by side in the soft and the bright palette. This is the one bold element; the rest stays quiet.
-- **Colour:** the app's tokens from `src/theme/palettes.ts`. Ali's parts use the soft palette and Zara's use the bright one, so colour carries meaning.
+- **Colour:** the app's tokens from `src/theme/palettes.ts`. Ali's parts use the soft palette and Mia's use the bright one, so colour carries meaning.
 - **Type:** Baloo 2 for headings and Nunito for text, as in the app.
 - **Website layout:** left-aligned. The two children run as two parallel columns on wide screens and stack on phones.
 - **Motion:** only a switch the visitor uses to change the child. Reduced motion is respected.
