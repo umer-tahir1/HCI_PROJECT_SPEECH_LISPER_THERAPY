@@ -17,7 +17,7 @@ Updated: 2026-12-29. Details of every finding and fix are in `FIXES.md`.
 
 ## Now
 - GitHub `main` is at `d2fc481`: pull request #1 merged `fixes` (six fixes) on 2026-12-29. Proof: `git log --oneline -1 origin/main`
-- Branch `fix/demo-progress` (local, not pushed, from `main`): the demo build keeps progress on the phone when the app closes. Proof: `git log --oneline origin/main..fix/demo-progress`
+- Branch `fix/demo-progress` (from `main`, pushed at `d873bfb`, not merged into `main`): the demo build keeps progress on the phone when the app closes. Proof: `git log --oneline origin/main..fix/demo-progress`
 - Checks on `842114a`: typecheck and lint pass; 192 tests pass, 6 skipped. Proof: `npx tsc --noEmit`, `npx eslint app src __tests__`, `npx jest -w 2`
 - `parentalGate.test.ts` failed once while the typecheck ran at the same time, then passed alone and in a full run. Cause not proved; probably load.
 - New demo APK (mock data, real microphone) from `d8d1cc6`: build and emulator start test passed. It has the games and the six fixes, but not the saved progress. Proof: GitHub Actions run 52422713384
@@ -36,7 +36,7 @@ Updated: 2026-12-29. Details of every finding and fix are in `FIXES.md`.
 4. Item 2, EAS `preview` settings: needs the Supabase values from the user.
 5. Phone checks at the end of `FIXES.md`: not done. Also check on a phone that the demo keeps progress after the app closes.
 6. Home now shows four choices (Play, Games, Levels, Me); the limit in master plan §7 is three. Not discussed with the team yet.
-7. Push `fix/demo-progress`, and push it to `release/android-demo` to start a new APK build: waiting for the user's approval.
+7. APK with saved progress is ready, from `d873bfb`: build and emulator start test passed on 2026-12-29. Install it on two phones and do the phone checks. Proof: GitHub Actions run 52426938934
 8. APK with the real backend: needs the Supabase values as GitHub Actions secrets. Not approved yet.
 
 ## Rules from the user
