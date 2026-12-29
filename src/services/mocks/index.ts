@@ -15,6 +15,8 @@ import { createMockStt, mockTts, type MockSttControl } from './speech';
 export { MOCK_CHILDREN, MOCK_USER_ID } from './data';
 export type { MockHearing, MockSttControl } from './speech';
 
+const SEEDED_KEY = 'demo:seeded';
+
 /** Back-dated practice history so the parent dashboard has something to show. */
 async function seedHistory(kv: KV, deps: Omit<RepoDeps, 'now'>) {
   const clock = { t: Date.now() };
@@ -79,9 +81,14 @@ export interface MockServices extends Services {
   sttControl: MockSttControl;
 }
 
-/** All services in memory: instant, no network, with one parent and one child per track. */
-export function createMockServices(speech?: Pick<Services, 'tts' | 'stt'>): MockServices {
-  const kv = createMemoryKV();
+/**
+ * Demo services: instant, no network, with one parent and one child per track. Data stays in
+ * memory, or in `kv` when one is given (the app passes the phone's storage).
+ */
+export function createMockServices(
+  speech?: Pick<Services, 'tts' | 'stt'>,
+  kv: KV = createMemoryKV(),
+): MockServices {
   const auth = createMockAuth(true);
   const deps: RepoDeps = {
     kv,
@@ -91,12 +98,17 @@ export function createMockServices(speech?: Pick<Services, 'tts' | 'stt'>): Mock
     now: () => new Date().toISOString(),
   };
 
-  kv.setJSON(K.children(MOCK_USER_ID), MOCK_CHILDREN);
-  for (const c of MOCK_CHILDREN) {
-    kv.setJSON(K.settings(c.id), { ...defaultSettingsForTrack(c.track), childId: c.id });
+  // Sample data is written once per phone. If the app closed before it was complete, start again.
+  // Progress calls wait for the history so nobody sees half-seeded data.
+  let seeded = Promise.resolve();
+  if (!kv.getJSON(SEEDED_KEY, false)) {
+    kv.keys().forEach((key) => kv.remove(key));
+    kv.setJSON(K.children(MOCK_USER_ID), MOCK_CHILDREN);
+    for (const c of MOCK_CHILDREN) {
+      kv.setJSON(K.settings(c.id), { ...defaultSettingsForTrack(c.track), childId: c.id });
+    }
+    seeded = seedHistory(kv, deps).then(() => kv.setJSON(SEEDED_KEY, true));
   }
-  // History is written first; progress calls wait for it so nobody sees half-seeded data.
-  const seeded = seedHistory(kv, deps);
   const realProgress = createProgressRepo(deps);
   const progress: ProgressRepo = {
     startSession: async (...a) => (await seeded, realProgress.startSession(...a)),
